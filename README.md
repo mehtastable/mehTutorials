@@ -1,0 +1,79 @@
+# meh.Tutorials
+
+A quick reference for programming, plus lessons to learn from. Search on the home page shows matching syntax from every guide straight away. A lesson series teaches one idea at a time and shows it in Python, C, C++, Java and Bash side by side; each language also has its own guide with exercises, reference topics and a printable cheat sheet.
+
+Every example on the site is a complete program that was compiled and run. The output shown is the real output.
+
+## What's here
+
+| Part | Where | What it is |
+|---|---|---|
+| 1. Foundations | `index.html#lessons` | 7 lessons from zero: first program, variables, decisions, loops, functions, lists, a small project |
+| 2. Everyday tasks | `index.html#compare` | 12 common jobs, side by side |
+| Guides | `python/`, `cpp/` (C and C++), `java/`, `bash/` | The same 7 lessons with exercises and solutions, then reference topics and a cheat sheet |
+
+Next parts and guides are listed as "planned" in `guides.js`.
+
+## Open it
+
+Double-click `index.html`. No install, server or build step. Fonts, code colors, and running Python, C, C++ or Java need an internet connection.
+
+## Running code on the page
+
+Every lesson has an editor. Python and Bash run in the visitor's browser. C, C++ and Java are sent to [Compiler Explorer](https://godbolt.org)'s public API, a free community service, which compiles and runs them; if it's down, those editors stop working but the rest of the site doesn't. Compiler versions are set in `CE` in `shared/core.js`.
+
+## Publish on GitHub Pages
+
+1. Create a public repository named **mehTutorials** under `mehtastable`, with no README.
+2. From this folder:
+   ```bash
+   git init -b main && git add . && git commit -m "meh.Tutorials"
+   git remote add origin https://github.com/mehtastable/mehTutorials.git
+   git push -u origin main
+   ```
+3. Repository → Settings → Pages → Deploy from a branch → `main`, `/ (root)` → Save.
+4. The site appears at https://mehtastable.github.io/mehTutorials/.
+
+Optional: move `tools/check-workflow.yml` to `.github/workflows/check.yml` to rerun every example and check every link weekly.
+
+## Add things
+
+**A reference topic:** add an entry to a file in `<guide>/content/`, then run `python3 tools/run_examples.py`.
+
+| Field | What it is |
+|---|---|
+| `id`, `title`, `cat`, `tags`, `sum` | URL slug, name, category (from the guide's `guide.js`), search words, one or two sentences |
+| `syn` | Rows of `[code, meaning]`. These also build the cheat sheet |
+| `code` | A complete program, in ``String.raw`...` `` so backslashes stay as typed. In the Bash guide use ``sh`...` `` and write `§{x}` for `${x}` |
+| `gotchas`, `docs`, `when`, `see` | Common mistakes, `[label, url]` links (at least one), when to use it, related ids |
+| `lang`, `std` | Only if different from the guide's language; a label such as `C++20` |
+| `norun` | Why it can't be tested here, such as "downloads packages" |
+| `desktop` | `true` to leave out the editor, for examples that only work on a real machine |
+
+**A lesson:** add an entry with the same `id` to every guide's `0-foundations.js`, with `lesson`, `steps`, `task` and `solution`. Then add the idea, the differences to notice and the C++ version to `series.js`.
+
+**An everyday task:** add an item to `compare.js`. The runner fails if the languages don't print the same thing.
+
+**A guide:** `python3 tools/new_guide.py sql "SQL"`, then set its status to `"live"` in `guides.js`. A language that isn't in `LANGS` in `tools/run_examples.py` also needs a line there saying how to run it, and one in `LANG` in `shared/core.js`.
+
+## Tools
+
+```bash
+python3 tools/run_examples.py            # compile and run everything, save outputs, rebuild search and lesson data
+python3 tools/run_examples.py java       # one guide
+python3 tools/run_examples.py --check    # change nothing; fail if any output differs
+python3 tools/check_links.py             # test every docs link
+python3 tools/new_guide.py --pages       # rebuild every index.html (after adding a content file)
+python3 tools/sync_aether.py             # update the Aether files from ../Aether_Kit
+```
+
+`run_examples.py` needs Node, Python 3.12+ with pytest, GCC 13+, JDK 21+ and Bash. On macOS, `gcc` is really Clang, so install GCC with Homebrew and run `CC=gcc-15 CXX=g++-15 python3 tools/run_examples.py` (use the version you have). Languages without a suitable compiler are skipped. Saved outputs come from Linux, so expect a few differences on macOS.
+
+## Files
+
+- `index.html`, `shared/hub.js`: home page, lesson series, everyday tasks
+- `guides.js`, `series.js`, `compare.js`: the guide list, the lesson series, the everyday tasks
+- `<guide>/guide.js`, `<guide>/content/`: a guide's settings and its entries
+- `shared/`: page header, guide engine, styles, and the editors: `run.js` (all languages), `py/` (Python in the browser), `bash/` (just-bash, a Bash simulator)
+- `lessons.js`, `search-index.js`, `<guide>/outputs.js`: generated by `run_examples.py`; don't edit
+- `aether/`, `brand/`: from the Aether kit; don't edit

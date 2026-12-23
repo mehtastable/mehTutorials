@@ -1,0 +1,10 @@
+{
+  "name": "meh.Tutorials",
+  "follows": 2,
+  "copy": [
+    { "from": "tokens/aether.css", "to": "aether/aether.css" },
+    { "from": "code/aether-code.css", "to": "aether/aether-code.css" },
+    { "from": "code/aether-code.js", "to": "aether/aether-code.js" }
+  ],
+  "run": ["{python}", "tools/sync_aether.py", "{kit}"]
+}
