@@ -6,22 +6,19 @@
   $("#app").innerHTML = `<div class="layout no-side"><main id="main" class="main" tabindex="-1"></main></div>`;
   $("#menu-btn").remove();
   const main = $("#main");
-  const doneIn = id => { try { return new Set(JSON.parse(store.get("mehtut-done-" + id)) || []); } catch { return new Set(); } };
-  const done = doneIn("series");
-  const lessonGrid = () => `<ol class="workflow lessons">${SERIES.map((s, i) => `<li${done.has(s.id) ? ' class="done"' : ""}><a href="#lesson/${s.id}"><i>${done.has(s.id) ? "✓ Done" : i + 1}</i><b>${esc(s.title)}</b><span>${esc(s.idea)}</span></a></li>`).join("")}</ol>`;
+  const lessonGrid = () => `<ol class="workflow lessons">${SERIES.map((s, i) => `<li><a href="#lesson/${s.id}"><i>${i + 1}</i><b>${esc(s.title)}</b><span>${esc(s.idea)}</span></a></li>`).join("")}</ol>`;
   // One card per course. Every course teaches the same lessons, in the same order.
-  function card({ glyph, name, desc, got, list, link }) {
-    const n = SERIES.filter(s => got.has(s.id)).length, next = SERIES.find(s => !got.has(s.id));
+  function card({ glyph, name, desc, list, link }) {
     return `<div class="guide-card course"><span class="glyph" aria-hidden="true">${esc(glyph)}</span><b><a href="${list}">${esc(name)}</a></b><span>${esc(desc)}</span>
-      <div class="progress"><progress max="${SERIES.length}" value="${n}" aria-label="${esc(name)}: lessons done"></progress><small>${n ? `${n} of ${SERIES.length} lessons done` : `${SERIES.length} lessons · beginner`}</small></div>
-      <div class="card-links"><a href="${next ? link(next.id) : list}">${!n ? "Start course" : next ? `Continue: ${esc(next.title)}` : "Finished: review"}</a></div></div>`;
+      <div class="progress"><small>${SERIES.length} lessons · beginner</small></div>
+      <div class="card-links"><a href="${SERIES.length ? link(SERIES[0].id) : list}">Start course</a></div></div>`;
   }
   function home() {
     main.innerHTML = `<div class="home"><section class="hero hero-hub"><p class="eyebrow">meh.Tutorials</p><h1>Learn the idea once, see it in every language<i>.</i></h1>
-        <p>Beginner courses in programming and data science. Each lesson teaches one idea with a small program you can run, then gives you an exercise and a solution. Your progress is saved in this browser.</p></section>
+        <p>Beginner courses in programming and data science. Each lesson teaches one idea with a small program you can run, then gives you an exercise and a solution.</p></section>
       <h2 id="courses">Courses</h2><div class="guide-grid">
-        ${card({ glyph: "{ }", name: "All languages, side by side", desc: "The same small program in Python, C, C++, Java and Bash, and what to notice about each.", got: done, list: "#lessons", link: id => "#lesson/" + id })}
-        ${GUIDES.map(g => card({ ...g, got: doneIn(g.id), list: `${g.id}/index.html`, link: id => `${g.id}/index.html#${id}` })).join("")}</div>
+        ${card({ glyph: "{ }", name: "All languages, side by side", desc: "The same small program in Python, C, C++, Java and Bash, and what to notice about each.", list: "#lessons", link: id => "#lesson/" + id })}
+        ${GUIDES.map(g => card({ ...g, list: `${g.id}/index.html`, link: id => `${g.id}/index.html#${id}` })).join("")}</div>
       <h2>Go further</h2><p class="lead">Courses with a site of their own.</p><div class="guide-grid">
         ${(window.TOPICS || []).map(t => `<div class="guide-card course"><span class="glyph" aria-hidden="true">${esc(t.glyph)}</span><b><a href="${MT.SITE(t.site)}${t.page}">${esc(t.name)}</a></b><span>${esc(t.desc)} ${esc(t.needs)}</span><div class="card-links"><a href="${MT.SITE(t.site)}${t.page}">Open course ↗</a></div></div>`).join("")}</div>
       <h2>Everyday tasks</h2><p class="lead">After the lessons: ${CMP.length} common jobs, solved in every language.</p>
@@ -30,10 +27,10 @@
     document.title = "meh.Tutorials";
   }
   function course() {
-    const next = SERIES.find(s => !done.has(s.id));
+    const next = SERIES[0];
     main.innerHTML = `<div class="home"><section class="hero hero-hub"><p class="eyebrow">Course</p><h1>All languages, side by side<i>.</i></h1>
         <p>Do the lessons in order. Each one shows the same program in five languages; show only the ones you care about.</p>
-        <div class="hero-actions">${next ? `<a class="btn primary" href="#lesson/${next.id}">${done.size ? `Continue: lesson ${SERIES.indexOf(next) + 1}` : "Start lesson 1"}</a>` : ""}<a class="btn ghost" href="#">All courses</a></div></section>
+        <div class="hero-actions">${next ? `<a class="btn primary" href="#lesson/${next.id}">Start lesson 1</a>` : ""}<a class="btn ghost" href="#">All courses</a></div></section>
       <h2>Lessons</h2>${lessonGrid()}</div>`;
     document.title = "All languages · meh.Tutorials";
   }
@@ -60,8 +57,7 @@
       <section class="sec sec-when"><h2>What to notice</h2><div class="when-box"><ul class="clean">${s.notice.map(n => `<li>${esc(n)}</li>`).join("")}</ul></div></section>
       ${langBar()}
       <div class="cmp-grid lesson-grid">${langs.map(l => block(l, by[l].code, by[l].out, `<button class="copy-btn" type="button" data-copy="${l}">Copy</button>`)).join("")}</div>
-      <section class="sec sec-task"><h2>Your turn</h2><div class="task"><p>${esc(task || "")}</p><div class="langs" id="try-langs" role="group" aria-label="Language for your answer">${LANGS.map(l => `<button type="button" data-try="${l}">${LANG[l].name}</button>`).join("")}</div><div class="try-host"></div><p class="try-note" id="try-help"></p>
-        <label class="mark"><input type="checkbox" id="mark-done"${done.has(id) ? " checked" : ""}> Mark lesson ${i + 1} as done</label></div></section>
+      <section class="sec sec-task"><h2>Your turn</h2><div class="task"><p>${esc(task || "")}</p><div class="langs" id="try-langs" role="group" aria-label="Language for your answer">${LANGS.map(l => `<button type="button" data-try="${l}">${LANG[l].name}</button>`).join("")}</div><div class="try-host"></div><p class="try-note" id="try-help"></p></div></section>
       <nav class="pager" aria-label="Previous and next"><span>${prev ? `<a href="#lesson/${prev.id}"><small>← Lesson ${i}</small>${esc(prev.title)}</a>` : ""}</span><span style="text-align:right">${next ? `<a href="#lesson/${next.id}"><small>Lesson ${i + 2} →</small>${esc(next.title)}</a>` : `<a href="#compare"><small>Next →</small>Everyday tasks</a>`}</span></nav></div>`;
     wireLangs(() => lesson(id));
     main.querySelectorAll("[data-copy]").forEach(b => b.onclick = () => copy(by[b.dataset.copy].code, b));
@@ -77,7 +73,6 @@
     main.querySelectorAll("[data-try]").forEach(b => b.onclick = () => pick(b.dataset.try));
     const last = store.get("mehtut-try-lang");
     pick(LANGS.includes(last) ? last : "python");
-    $("#mark-done").onchange = e => { e.target.checked ? done.add(id) : done.delete(id); store.set("mehtut-done-series", JSON.stringify([...done])); };
     highlight(main); document.title = `${s.title} · meh.Tutorials`;
   }
 
