@@ -3,5 +3,10 @@ window.GUIDE = {
   headline: "Learn C from zero",
   intro: "Seven short lessons in C. The side-by-side lessons on the home page show the same programs in C++.",
   footnote: "C examples compile as C17 and C++ examples as C++23 with GCC, with all common warnings turned on.",
+  tools: [
+    ["VS Code", "https://code.visualstudio.com/docs/languages/cpp", "Works everywhere. Needs a compiler: on a Mac, run xcode-select --install; on Ubuntu, sudo apt install build-essential."],
+    ["Visual Studio", "https://visualstudio.microsoft.com/downloads/", "Windows only. Choose Desktop development with C++, and the compiler comes with it."],
+    ["CLion", "https://www.jetbrains.com/clion/", "A full IDE for every system. Free for non-commercial use."],
+  ],
 };
 window.ENTRIES = [];

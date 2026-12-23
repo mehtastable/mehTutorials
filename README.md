@@ -53,7 +53,7 @@ Optional: move `tools/check-workflow.yml` to `.github/workflows/check.yml` to re
 
 **An everyday task:** add an item to `compare.js`. The runner fails if the languages don't print the same thing.
 
-**A topic site** (like meh.DataScience): each has its own repository and its own course, and appears under "Go further" through `TOPICS` in `guides.js`. Its course pages reuse the files in `shared/`; its `tools/course.py --engine` copies the current ones over. To start a new one, copy `course/` and `tools/course.py` from meh.DataScience, then change `site` in `course/guide.js` and write the lessons.
+**A topic site** (like meh.DataScience or meh.Embedded): each has its own repository and its own course, and appears under "Go further" through `TOPICS` in `guides.js`. Its course pages reuse the files in `shared/`; its `tools/course.py --engine` copies the current ones over. To start a new one, copy `course/` and `tools/course.py` from meh.DataScience, then change `site` in `course/guide.js` and write the lessons.
 
 **A language:** `python3 tools/new_guide.py javascript "JavaScript"`, then add it to `guides.js`. It also needs a line in `LANGS` in `tools/run_examples.py` saying how to run it, one in `LANG` in `shared/core.js`, and a starter program in `shared/run.js`.
 

@@ -6,7 +6,7 @@
   const G = window.GUIDE, own = !!G.site, SITE_NAME = own ? OWN.name : "meh.Reference";
   const REF = own ? `${root}/` : `${SITE("mehReference")}${G.id}/`, REF_LABEL = own ? `All of ${SITE_NAME}` : `${G.name} cheat sheet ↗`;
   const COURSES = own ? `${SITE("mehTutorials")}index.html` : `${root}/index.html`;
-  const OUT = window.OUTPUTS || {}, VERS = window.TOOLCHAIN || {};
+  const OUT = window.OUTPUTS || {}, VERS = window.TOOLCHAIN || {}, TESTED = window.TESTED || {}, BOARDS = { uno: "Uno", esp32: "ESP32" };
   const ENTRIES = window.ENTRIES.slice().sort((a, b) => a.lesson - b.lesson);
   const byId = Object.fromEntries(ENTRIES.map(e => [e.id, e]));
   const langOf = e => e.lang || G.lang;
@@ -33,7 +33,10 @@
   const LOCAL = {
     python: ["try.py", "python3 try.py"], c: ["try.c", "gcc -Wall try.c -o try && ./try"], java: ["Main.java", "java Main.java"], bash: ["try.sh", "bash try.sh"],
   };
+  // G.open: where to try the code when it can't run on this page, such as an online simulator.
+  const openHTML = () => `<p class="try-note">${esc(G.open.note)} ${G.open.links.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")}</p>`;
   function tryHTML(lang) {
+    if (G.open) return openHTML();
     const [file, cmd] = LOCAL[lang] || [];
     const local = file ? `save your answer as <code>${file}</code> and run <code>${esc(cmd)}</code> in a terminal` : "";
     return STARTER[lang] ? `<p class="try-note">Type your answer here and press Run. It's saved in this browser.${local ? ` To do it on your own machine, ${local}.` : ""}</p><div class="try-host"></div>` : "";
@@ -46,8 +49,9 @@
     const canRun = tested && !e.desktop && !!STARTER[langOf(e)];
     main.innerHTML = `<article>
       <div class="crumbs"><a href="#">${esc(G.name)}</a><span class="sep">/</span><span>Lesson ${e.lesson} of ${ENTRIES.length}</span>
-        ${G.id === "cpp" && /^c(pp)?$/.test(langOf(e)) ? `<em class="badge std">${L.name}</em>` : ""}${e.std ? `<em class="badge std">${esc(e.std)}</em>` : ""}</div>
+        ${G.id === "cpp" && /^c(pp)?$/.test(langOf(e)) ? `<em class="badge std">${L.name}</em>` : ""}${e.std ? `<em class="badge std">${esc(e.std)}</em>` : ""}${(e.boards || []).map(b => `<em class="badge std">${BOARDS[b]}</em>`).join("")}</div>
       <h1>${esc(e.title)}</h1><p class="summary">${esc(e.sum)}</p>
+      ${e.wire?.length ? `<section class="sec sec-docs"><h2>Connect</h2><div class="when-box">${list(e.wire)}</div></section>` : ""}
       ${e.steps?.length ? `<section class="sec sec-when"><h2>Step by step</h2><div class="when-box"><ol class="steps">${e.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol></div></section>` : ""}
       ${e.syn?.length ? `<section class="sec sec-params"><h2>Syntax at a glance</h2><table class="params">${rows(e.syn)}</table></section>` : ""}
       <section class="sec sec-code"><h2>Example</h2>
@@ -57,13 +61,13 @@
           <pre><code class="language-${L.hl}">${esc(e.code)}</code></pre><div class="runner-host" hidden></div></div></section>
       ${e.figure ? `<section class="sec sec-output"><h2>Chart</h2><img class="figure" src="figures/${e.id}.png" alt="${esc(e.figure)}"></section>` : ""}
       ${tested ? `<section class="sec sec-output"><h2>Output</h2><pre class="out">${esc(OUT[e.id] || "(no output)")}</pre>
-        <p class="how">Captured from a real run: ${esc(VERS[langOf(e)]?.version || "")} · <code>${esc(VERS[langOf(e)]?.command || "")}</code></p></section>` : ""}
+        <p class="how">Captured from a real run: ${TESTED[e.id] ? esc(TESTED[e.id]) : `${esc(VERS[langOf(e)]?.version || "")} · <code>${esc(VERS[langOf(e)]?.command || "")}</code>`}</p></section>` : ""}
       ${e.task ? `<section class="sec sec-task"><h2>Your turn</h2><div class="task"><p>${esc(e.task)}</p>${tryHTML(langOf(e))}<details><summary>Show a solution</summary>
         <pre><code class="language-${L.hl}">${esc(e.solution)}</code></pre>${OUT[e.id + "~solution"] ? `<p class="sol-out">Prints:</p><pre class="out">${esc(OUT[e.id + "~solution"])}</pre>` : ""}</details></div></section>` : ""}
       ${e.gotchas?.length ? `<section class="sec sec-gotchas"><h2>Gotchas</h2><div class="callout">${list(e.gotchas)}</div></section>` : ""}
       ${e.docs?.length ? `<section class="sec sec-docs"><h2>Docs &amp; sources</h2><ul class="docs">${e.docs.map(([l, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a></li>`).join("")}</ul></section>` : ""}
       ${e.see?.length ? `<p class="see">See also: ${e.see.map(s => `<a href="#${s}">${esc(byId[s].title)}</a>`).join(" · ")}</p>` : ""}
-      ${e.ref?.length ? `<p class="see">Look it up in ${esc(SITE_NAME)}: ${e.ref.map(([id, t]) => `<a href="${REF}index.html#${id}">${esc(t)}${own ? "" : " ↗"}</a>`).join(" · ")}</p>` : ""}
+      ${e.ref?.length ? `<p class="see">Look it up in ${esc(SITE_NAME)}: ${e.ref.map(r => r.length > 2 ? [`${root}/${r[0]}/index.html#${r[1]}`, r[2]] : [`${REF}index.html#${r[0]}`, r[1]]).map(([url, t]) => `<a href="${url}">${esc(t)}${own ? "" : " ↗"}</a>`).join(" · ")}</p>` : ""}
       ${own ? "" : `<p class="see">Same lesson, other languages: <a href="${root}/index.html#lesson/${e.id}">see it side by side</a></p>`}
       <nav class="pager" aria-label="Previous and next"><span>${prev ? `<a href="#${prev.id}"><small>← Previous</small>${esc(prev.title)}</a>` : ""}</span><span style="text-align:right">${next ? `<a href="#${next.id}"><small>Next →</small>${esc(next.title)}</a>` : ""}</span></nav>
     </article>`;
@@ -100,7 +104,8 @@
         <div class="hero-actions">${next ? `<a class="btn primary" href="#${next.id}">Start lesson 1</a>` : ""}${isPy ? `<a class="btn ghost" href="#playground">Playground</a>` : ""}<a class="btn ghost" href="${COURSES}">All courses</a></div></section>
       <h2>Lessons</h2><p class="lead">New to ${esc(G.name)}? Do these in order. Each one is short and ends with an exercise.</p>
       <ol class="workflow lessons">${ENTRIES.map(e => `<li><a href="#${e.id}"><i>${e.lesson}</i><b>${esc(e.title)}</b><span>${esc(e.sum)}</span></a></li>`).join("")}</ol>
-      <p class="lookup">${own ? `Ready for more? <a href="${REF}index.html">${esc(SITE_NAME)}</a> has every method, with examples.` : `Just need the syntax? <a href="${REF}index.html">Open the ${esc(G.name)} cheat sheet in meh.Reference</a>.`}</p>
+      ${G.tools ? `<h2>What to write your code in</h2><p class="lead">You can do every lesson on this page. To work on your own computer, pick one:</p><div class="scroll"><table class="guide"><tr><th>Program</th><th>Good to know</th></tr>${G.tools.map(([n, u, d]) => `<tr><td><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a></td><td>${esc(d)}</td></tr>`).join("")}</table></div><p class="lead" style="margin-top:12px">More about each one: <a href="${SITE("mehReference")}ides/index.html">IDEs in meh.Reference</a>.</p>` : ""}
+      <p class="lookup">${own ? `Ready for more? <a href="${REF}index.html">${esc(SITE_NAME)}</a> ${esc(G.site.more || "has every method, with examples.")}` : `Just need the syntax? <a href="${REF}index.html">Open the ${esc(G.name)} cheat sheet in meh.Reference</a>.`}</p>
       <p class="footnote">${esc(G.footnote)}</p></div>`;
     title("");
   }

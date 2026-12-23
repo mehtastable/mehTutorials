@@ -14,7 +14,7 @@ window.MT = (function () {
   const LANG = {
     python: { name: "Python", hl: "python", ext: "py" }, c: { name: "C", hl: "c", ext: "c" },
     cpp: { name: "C++", hl: "cpp", ext: "cpp" }, java: { name: "Java", hl: "java", ext: "java" },
-    bash: { name: "Bash", hl: "bash", ext: "sh" }, text: { name: "Text", hl: "plaintext", ext: "txt" },
+    bash: { name: "Bash", hl: "bash", ext: "sh" }, arduino: { name: "Arduino sketch", hl: "cpp", ext: "ino" }, verilog: { name: "SystemVerilog", hl: "verilog", ext: "sv" }, text: { name: "Text", hl: "plaintext", ext: "txt" },
   };
   const GUIDES = window.GUIDES || [];
   // The lookup sites (meh.Reference, meh.DataScience) are neighbors, both on GitHub Pages and in the projects folder.
