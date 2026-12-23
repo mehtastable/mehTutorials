@@ -74,7 +74,7 @@ def main():
         for g in sorted((p for p in ROOT.glob("*/guide.js") if (p.parent / "content").is_dir())):
             write_guide_page(g.parent.name, names.get(g.parent.name, g.parent.name))
         write_hub()
-        return print("Rebuilt every index.html. Now run tools/sync_aether.py (or run_examples.py) to refresh the cache tags.")
+        return print("Rebuilt every index.html. Now run tools/run_examples.py to refresh the cache tags.")
     if len(sys.argv) < 3:
         sys.exit(__doc__)
     gid, name, lang = sys.argv[1], sys.argv[2], (sys.argv[3:] or [sys.argv[1]])[0]
