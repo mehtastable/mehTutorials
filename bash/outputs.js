@@ -19,13 +19,5 @@ window.OUTPUTS = {
  "first-lists": "first: 21 last: 24\n23 is warm\n24 is warm\naverage: 21.75",
  "first-lists~solution": "9",
  "first-project": "Temperature report\n1: 18 cold\n2: 22 ok\n3: 27 hot\n4: 21 ok\naverage: 22.0",
- "first-project~solution": "hot readings: 1",
- "files-folders": "notes.txt\nreadme.txt\nsrc/main.c src/util.c\nfirst line\n2\nsrc",
- "find-files": "demo/a/one file.txt\ndemo/b/two.txt\nfolders: 3\nhello\nhi there\n2",
- "pipes-redirects": "most visited:\n/home 3\n3\nproblem: /missing (404)\nproblem: /home (500)\nsaved 1 error line",
- "text-tools": "attic,38\nserver,34\nserver is hot\nattic is hot\nmean 29\nrack,34\nDONE\n4:office,23",
- "quoting-expansion": "2 argument(s)\n1 argument(s)\nrun1.csv | /home/ada/data | csv\nrun1.json\nport: 8080\na+b-c a+b+c 5 a-b\nliteral $text expanded a-b-c",
- "bash-scripts": "usage: backup.sh FOLDER\nexit status 2\nnot a folder: nowhere\nexit status 1\ncopied 2 files\ncleaned up\nworked",
- "permissions": "-rw-r--r--\nnot executable yet\n-rwxr-xr-x\nit runs\n-rwx------",
- "processes": "started 2 background jobs\nfinished first\nfinished second\nstopped it\nno longer running"
+ "first-project~solution": "hot readings: 1"
 };

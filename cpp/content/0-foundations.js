@@ -2,7 +2,7 @@
 // "C++ Basics" is the next step after lesson 7.
 ENTRIES.push(
 {
-  id: "first-program", lesson: 1, lang: "c", title: "Your First Program", cat: "Foundations", tags: ["start", "install", "printf", "gcc", "compile"],
+  id: "first-program", lesson: 1, lang: "c", title: "Your First Program", tags: ["start", "install", "printf", "gcc", "compile"],
   sum: "Write it, compile it, run it. These lessons use C; all of it carries over to C++.",
   steps: [
     "Get a compiler. macOS: xcode-select --install. Ubuntu/Debian: sudo apt install build-essential. Windows: use WSL, then the Ubuntu command.",
@@ -30,10 +30,10 @@ int main(void)
     return 0;
 }`,
   gotchas: ["Changes do nothing until you compile again.", "A missing semicolon is often reported on the line after it.", "Read the first error first. The rest are often caused by it."],
-  docs: [["GCC: overall options", "https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html"], ["cppreference: main function (C)", "https://en.cppreference.com/w/c/language/main_function"]], see: ["c-program"],
+  docs: [["GCC: overall options", "https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html"], ["cppreference: main function (C)", "https://en.cppreference.com/w/c/language/main_function"]], ref: [["c-program", "Compile & Run a C Program"]],
 },
 {
-  id: "first-variables", lesson: 2, lang: "c", title: "Variables & Math", cat: "Foundations", tags: ["int", "double", "scanf", "beginner"],
+  id: "first-variables", lesson: 2, lang: "c", title: "Variables & Math", tags: ["int", "double", "scanf", "beginner"],
   sum: "Give values a type and a name.",
   steps: [
     "You must say what a variable holds: int for whole numbers, double for decimals, char for one character.",
@@ -70,10 +70,10 @@ int main(void)
     return 0;
 }`,
   gotchas: ["A variable you haven't given a value holds garbage. Set it when you create it.", "A wrong printf code, such as %d for a double, prints nonsense. -Wall warns you."],
-  docs: [["cppreference: arithmetic types (C)", "https://en.cppreference.com/w/c/language/arithmetic_types"], ["cppreference: printf", "https://en.cppreference.com/w/c/io/fprintf"]], see: ["c-types-printf"],
+  docs: [["cppreference: arithmetic types (C)", "https://en.cppreference.com/w/c/language/arithmetic_types"], ["cppreference: printf", "https://en.cppreference.com/w/c/io/fprintf"]], ref: [["c-types-printf", "Types, printf & scanf"]],
 },
 {
-  id: "first-decisions", lesson: 3, lang: "c", title: "Decisions with if", cat: "Foundations", tags: ["if", "else", "comparison", "beginner"],
+  id: "first-decisions", lesson: 3, lang: "c", title: "Decisions with if", tags: ["if", "else", "comparison", "beginner"],
   sum: "Run different code depending on a condition.",
   steps: [
     "The condition goes in parentheses, and the code it controls goes in { }.",
@@ -123,7 +123,7 @@ int main(void)
   docs: [["cppreference: if statement (C)", "https://en.cppreference.com/w/c/language/if"]],
 },
 {
-  id: "first-loops", lesson: 4, lang: "c", title: "Loops", cat: "Foundations", tags: ["for", "while", "repeat", "beginner"],
+  id: "first-loops", lesson: 4, lang: "c", title: "Loops", tags: ["for", "while", "repeat", "beginner"],
   sum: "Repeat work without copying code.",
   steps: [
     "for (int i = 0; i < 3; i++) has three parts: start, keep-going condition, and step.",
@@ -168,7 +168,7 @@ int main(void)
   docs: [["cppreference: for loop (C)", "https://en.cppreference.com/w/c/language/for"], ["cppreference: while loop (C)", "https://en.cppreference.com/w/c/language/while"]],
 },
 {
-  id: "first-functions", lesson: 5, lang: "c", title: "Functions", cat: "Foundations", tags: ["return", "parameter", "void", "beginner"],
+  id: "first-functions", lesson: 5, lang: "c", title: "Functions", tags: ["return", "parameter", "void", "beginner"],
   sum: "Name a piece of work so you can reuse it.",
   steps: [
     "The first word is the type of the result: int area(int w, int h) gives back an int. void means no result.",
@@ -216,10 +216,10 @@ int main(void)
     return 0;
 }`,
   gotchas: ["printf shows a value; return gives it to your program.", "If a function promises a result, every path must return one. -Wall warns when it doesn't."],
-  docs: [["cppreference: functions (C)", "https://en.cppreference.com/w/c/language/functions"]], see: ["c-pointers"],
+  docs: [["cppreference: functions (C)", "https://en.cppreference.com/w/c/language/functions"]], ref: [["c-pointers", "Pointers & Arrays"]],
 },
 {
-  id: "first-lists", lesson: 6, lang: "c", title: "Arrays", cat: "Foundations", tags: ["array", "index", "sizeof", "beginner"],
+  id: "first-lists", lesson: 6, lang: "c", title: "Arrays", tags: ["array", "index", "sizeof", "beginner"],
   sum: "Keep many values of the same type under one name.",
   steps: [
     "double temps[4] holds exactly four values. The size can't change.",
@@ -271,10 +271,10 @@ int main(void)
     return 0;
 }`,
   gotchas: ["i <= count goes one step too far. Use i < count.", "In C++, std::vector is a list that can grow and knows its own size."],
-  docs: [["cppreference: array declaration (C)", "https://en.cppreference.com/w/c/language/array"]], see: ["c-pointers", "vector-array"],
+  docs: [["cppreference: array declaration (C)", "https://en.cppreference.com/w/c/language/array"]], ref: [["c-pointers", "Pointers & Arrays"], ["vector-array", "vector, array & span"]],
 },
 {
-  id: "first-project", lesson: 7, lang: "c", title: "Project: Temperature Report", cat: "Foundations", tags: ["project", "practice", "beginner"],
+  id: "first-project", lesson: 7, lang: "c", title: "Project: Temperature Report", tags: ["project", "practice", "beginner"],
   sum: "Put lessons 1 to 6 together in one small program. Then choose: more C, or on to C++.",
   steps: [
     "Break the problem down: average the readings, label each one, print a report.",
@@ -337,5 +337,5 @@ int main(void)
     return 0;
 }`,
   gotchas: ["If count is 0, average divides by zero. Real programs check first."],
-  docs: [["cppreference: C language", "https://en.cppreference.com/w/c/language"]], see: ["c-pointers", "c-strings", "cpp-basics"],
+  docs: [["cppreference: C language", "https://en.cppreference.com/w/c/language"]], ref: [["c-pointers", "Pointers & Arrays"], ["c-strings", "C Strings"], ["cpp-basics", "C++ Basics: I/O, auto & Loops"]],
 });

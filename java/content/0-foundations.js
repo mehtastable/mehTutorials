@@ -1,7 +1,7 @@
 // Foundations: seven short lessons, in order. Same steps in every guide, so they can be compared.
 ENTRIES.push(
 {
-  id: "first-program", lesson: 1, title: "Your First Program", cat: "Foundations", tags: ["start", "install", "println", "jdk"],
+  id: "first-program", lesson: 1, title: "Your First Program", tags: ["start", "install", "println", "jdk"],
   sum: "Write it, run it, and learn which parts you can ignore for now.",
   steps: [
     "Install a JDK, version 21 or later (for example from adoptium.net), then check it: java --version.",
@@ -25,10 +25,10 @@ ENTRIES.push(
     }
 }`,
   gotchas: ["Java is case-sensitive: system.out or Println won't compile.", "\"2 + 3 is \" + 2 + 3 prints 23, because it joins from left to right. Put math in parentheses."],
-  docs: [["dev.java: getting started", "https://dev.java/learn/getting-started/"], ["Adoptium: Temurin JDK", "https://adoptium.net/"]], see: ["java-program"],
+  docs: [["dev.java: getting started", "https://dev.java/learn/getting-started/"], ["Adoptium: Temurin JDK", "https://adoptium.net/"]], ref: [["java-program", "Compile & Run a Java Program"]],
 },
 {
-  id: "first-variables", lesson: 2, title: "Variables & Math", cat: "Foundations", tags: ["int", "double", "String", "Scanner", "beginner"],
+  id: "first-variables", lesson: 2, title: "Variables & Math", tags: ["int", "double", "String", "Scanner", "beginner"],
   sum: "Give values a type and a name.",
   steps: [
     "Say what a variable holds: int for whole numbers, double for decimals, boolean for true or false, String for text.",
@@ -62,10 +62,10 @@ ENTRIES.push(
     }
 }`,
   gotchas: ["int x = 2.5; doesn't compile. Java won't drop decimals unless you ask: (int) 2.5.", "Text uses double quotes. Single quotes are for one character: 'A'."],
-  docs: [["dev.java: variables", "https://dev.java/learn/language-basics/variables/"]], see: ["java-types", "java-strings"],
+  docs: [["dev.java: variables", "https://dev.java/learn/language-basics/variables/"]], ref: [["java-types", "Primitives, Wrappers & Math"], ["java-strings", "Strings & Text Blocks"]],
 },
 {
-  id: "first-decisions", lesson: 3, title: "Decisions with if", cat: "Foundations", tags: ["if", "else", "comparison", "beginner"],
+  id: "first-decisions", lesson: 3, title: "Decisions with if", tags: ["if", "else", "comparison", "beginner"],
   sum: "Run different code depending on a condition.",
   steps: [
     "The condition goes in parentheses and must be true or false. The code it controls goes in { }.",
@@ -107,10 +107,10 @@ ENTRIES.push(
     }
 }`,
   gotchas: ["== on text checks whether it's the same object, not the same letters. Use equals.", "Always write the { }, even for one line."],
-  docs: [["dev.java: control flow statements", "https://dev.java/learn/language-basics/controlling-flow/"]], see: ["java-control-flow"],
+  docs: [["dev.java: control flow statements", "https://dev.java/learn/language-basics/controlling-flow/"]], ref: [["java-control-flow", "if, Loops & switch"]],
 },
 {
-  id: "first-loops", lesson: 4, title: "Loops", cat: "Foundations", tags: ["for", "while", "repeat", "beginner"],
+  id: "first-loops", lesson: 4, title: "Loops", tags: ["for", "while", "repeat", "beginner"],
   sum: "Repeat work without copying code.",
   steps: [
     "for (int i = 0; i < 3; i++) has three parts: start, keep-going condition, and step.",
@@ -148,10 +148,10 @@ ENTRIES.push(
     }
 }`,
   gotchas: ["for (...); with a semicolon right after it repeats nothing.", "If a loop never ends, press Ctrl+C to stop the program."],
-  docs: [["dev.java: control flow statements", "https://dev.java/learn/language-basics/controlling-flow/"]], see: ["java-control-flow"],
+  docs: [["dev.java: control flow statements", "https://dev.java/learn/language-basics/controlling-flow/"]], ref: [["java-control-flow", "if, Loops & switch"]],
 },
 {
-  id: "first-functions", lesson: 5, title: "Methods", cat: "Foundations", tags: ["method", "return", "static", "parameter", "beginner"],
+  id: "first-functions", lesson: 5, title: "Methods", tags: ["method", "return", "static", "parameter", "beginner"],
   sum: "Name a piece of work so you can reuse it. In Java, functions are called methods.",
   steps: [
     "static int area(int w, int h) gives back an int. void means no result.",
@@ -189,10 +189,10 @@ ENTRIES.push(
     }
 }`,
   gotchas: ["println shows a value; return gives it to your program.", "'missing return statement' means some path through the method doesn't return anything."],
-  docs: [["dev.java: defining methods", "https://dev.java/learn/classes-objects/defining-methods/"]], see: ["java-classes"],
+  docs: [["dev.java: defining methods", "https://dev.java/learn/classes-objects/defining-methods/"]], ref: [["java-classes", "Classes & Objects"]],
 },
 {
-  id: "first-lists", lesson: 6, title: "Lists", cat: "Foundations", tags: ["ArrayList", "add", "get", "beginner"],
+  id: "first-lists", lesson: 6, title: "Lists", tags: ["ArrayList", "add", "get", "beginner"],
   sum: "Keep many values under one name and loop over them.",
   steps: [
     "ArrayList is a list that can grow. The line import java.util.ArrayList; goes at the top of the file.",
@@ -239,10 +239,10 @@ public class Main {
     }
 }`,
   gotchas: ["IndexOutOfBoundsException means you asked for a position that isn't there. A list of 3 has positions 0, 1 and 2.", "Java also has arrays, int[], with a fixed size. Lists are easier to start with."],
-  docs: [["ArrayList (Java 21 API)", "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html"]], see: ["java-lists", "java-arrays"],
+  docs: [["ArrayList (Java 21 API)", "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html"]], ref: [["java-lists", "Lists & Sorting"], ["java-arrays", "Arrays"]],
 },
 {
-  id: "first-project", lesson: 7, title: "Project: Temperature Report", cat: "Foundations", tags: ["project", "practice", "beginner"],
+  id: "first-project", lesson: 7, title: "Project: Temperature Report", tags: ["project", "practice", "beginner"],
   sum: "Put lessons 1 to 6 together in one small program.",
   steps: [
     "Break the problem down: average the readings, label each one, print a report.",
@@ -302,5 +302,5 @@ public class Main {
     }
 }`,
   gotchas: ["%n in printf ends the line; %.1f shows one decimal."],
-  docs: [["dev.java: learn Java", "https://dev.java/learn/"]], see: ["java-classes", "java-strings", "java-maps"],
+  docs: [["dev.java: learn Java", "https://dev.java/learn/"]], ref: [["java-classes", "Classes & Objects"], ["java-strings", "Strings & Text Blocks"], ["java-maps", "Maps"]],
 });

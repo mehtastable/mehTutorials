@@ -15,7 +15,7 @@ import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FILES = sorted(ROOT.glob("*/content/*.js")) + [ROOT / "guides.js", ROOT / "README.md"]
-SKIP = re.compile(r"127\.0\.0\.1|localhost|example\.com|mehtastable\.github\.io/meh(Tutorials|DataScience)")
+SKIP = re.compile(r"127\.0\.0\.1|localhost|example\.com|mehtastable\.github\.io/meh(Tutorials|Reference)")
 UA = "Mozilla/5.0 (meh.Tutorials link check; +https://mehtastable.github.io/mehTutorials/)"
 
 

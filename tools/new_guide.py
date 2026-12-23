@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Create the folder for a new guide.
+"""Create the folder for a new language.
 
-    python3 tools/new_guide.py sql "SQL"            # language id used for highlighting defaults to the guide id
-    python3 tools/new_guide.py web "HTML / CSS" html
+    python3 tools/new_guide.py javascript "JavaScript"
 
-Then: write entries in <id>/content/, set the guide's status to "live" in guides.js, and run
-tools/run_examples.py. Existing guides are never overwritten. Pass --pages to rebuild index.html for every guide.
+Then: write the lessons in <id>/content/0-foundations.js, add the language to guides.js, and run
+tools/run_examples.py. Existing folders are never overwritten. Pass --pages to rebuild index.html for every language.
 """
 import pathlib
 import re
@@ -59,14 +58,14 @@ def write_guide_page(gid, name):
     scripts = ["../guides.js", "guide.js", *content, "outputs.js", "../shared/core.js",
                *(["../shared/py/worker.js", "../shared/py/runner.js"] if gid == "python" else []), "../shared/run.js", "../shared/guide.js"]
     (ROOT / gid / "index.html").write_text(
-        page(gid, name, f"{name} cheat sheet and field guide: syntax, tested examples with output, common mistakes and docs links.",
+        page(gid, name, f"Learn {name} from zero: short lessons with tested examples, exercises and solutions.",
              scripts, ".."), encoding="utf-8")
 
 
 def write_hub():
     (ROOT / "index.html").write_text(
-        page("", "", "Learn programming across languages: the same lessons in Python, C, C++, Java and Bash, side by side, plus cheat sheets with tested examples.",
-             ["guides.js", "search-index.js", "series.js", "lessons.js", "compare.js", "shared/core.js", "shared/py/worker.js", "shared/py/runner.js", "shared/run.js", "shared/hub.js"], "."), encoding="utf-8")
+        page("", "", "Beginner programming courses in Python, C, C++, Java and Bash: the same lessons in every language, with exercises you can run on the page.",
+             ["guides.js", "series.js", "lessons.js", "compare.js", "shared/core.js", "shared/py/worker.js", "shared/py/runner.js", "shared/run.js", "shared/hub.js"], "."), encoding="utf-8")
 
 
 def main():
@@ -80,28 +79,23 @@ def main():
         sys.exit(__doc__)
     gid, name, lang = sys.argv[1], sys.argv[2], (sys.argv[3:] or [sys.argv[1]])[0]
     if not re.fullmatch(r"[a-z][a-z0-9]*", gid):
-        sys.exit("The id must be lowercase letters and digits, e.g. sql")
+        sys.exit("The id must be lowercase letters and digits, e.g. javascript")
     d = ROOT / gid
     if d.exists():
         sys.exit(f"{d.name}/ already exists; nothing changed.")
     (d / "content").mkdir(parents=True)
     (d / "guide.js").write_text(f'''window.GUIDE = {{
   id: "{gid}", name: "{name}", lang: "{lang}",
-  headline: "{name}, the parts you look up",
-  intro: "One or two sentences about this guide.",
-  groups: [                                                  // sidebar groups; each category belongs to one group
-    {{ name: "Foundations", categories: ["Foundations"] }},
-    {{ name: "Basics", categories: ["Basics"] }},
-  ],
-  picks: [["You need ...", "Use this", "hello", "Because ..."]],
-  footnote: "Which versions this guide covers.",
+  headline: "Learn {name} from zero",
+  intro: "One or two sentences about these lessons.",
+  footnote: "Which version the examples use.",
 }};
 window.ENTRIES = [];
 ''', encoding="utf-8")
-    (d / "content" / "0-foundations.js").write_text('''// Short numbered lessons for beginners. Copy the seven steps from another guide.
+    (d / "content" / "0-foundations.js").write_text('''// Short numbered lessons for beginners. Copy the seven lessons from another language.
 ENTRIES.push(
 {
-  id: "first-steps", lesson: 1, title: "First Steps", cat: "Foundations", tags: ["start"],
+  id: "first-steps", lesson: 1, title: "First Steps",
   sum: "One sentence.",
   steps: ["What to install.", "What to type."],
   code: String.raw`print("hello")`,
@@ -111,21 +105,9 @@ ENTRIES.push(
   norun: "Placeholder lesson.",
 });
 ''', encoding="utf-8")
-    (d / "content" / "basics.js").write_text('''ENTRIES.push(
-{
-  id: "hello", title: "Hello", cat: "Basics", tags: ["start"],
-  sum: "One or two sentences.",
-  when: ["When to use it."],
-  syn: [["code", "what it does"]],
-  code: String.raw`print("hello")`,
-  gotchas: ["A common mistake."],
-  docs: [["Official docs", "https://example.com/"]],
-  norun: "Placeholder entry.",
-});
-''', encoding="utf-8")
     (d / "outputs.js").write_text("window.OUTPUTS = {};\nwindow.TOOLCHAIN = {};\n", encoding="utf-8")
     write_guide_page(gid, name)
-    print(f"Created {gid}/. Edit {gid}/guide.js and {gid}/content/basics.js, then set its status to \"live\" in guides.js.")
+    print(f"Created {gid}/. Edit {gid}/guide.js and {gid}/content/0-foundations.js, then add it to guides.js.")
 
 
 if __name__ == "__main__":

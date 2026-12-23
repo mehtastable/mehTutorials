@@ -13,15 +13,18 @@ window.MT = (function () {
     cpp: { name: "C++", hl: "cpp", ext: "cpp" }, java: { name: "Java", hl: "java", ext: "java" },
     bash: { name: "Bash", hl: "bash", ext: "sh" }, text: { name: "Text", hl: "plaintext", ext: "txt" },
   };
-  const live = (window.GUIDES || []).filter(g => g.status === "live");
+  const GUIDES = window.GUIDES || [];
+  // meh.Reference is the lookup site. The two are neighbors, both on GitHub Pages and in the projects folder.
+  const REF = `${root}/../mehReference/`;
 
   document.body.insertAdjacentHTML("afterbegin", `
   <header class="topbar">
     <button id="menu-btn" class="icon-btn" aria-label="Toggle menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     <a class="brand-lockup" href="${root}/index.html" aria-label="meh.Tutorials home"><img src="${root}/brand/meh-tutorials-lockup-dark.svg" alt="meh.Tutorials" width="196" height="38"></a>
     <div class="topbar-right">
-      ${live.map(g => `<a class="top-link${g.id === guide ? " here" : ""}" href="${root}/${g.id}/index.html"${g.id === guide ? ' aria-current="page"' : ""}>${esc(g.name)}</a>`).join("")}
-      <a class="top-link" href="${root}/index.html">Search</a><a class="top-link" href="${root}/index.html#lessons">Lessons</a><a class="top-link" href="${root}/index.html#compare">Everyday tasks</a>
+      ${GUIDES.map(g => `<a class="top-link${g.id === guide ? " here" : ""}" href="${root}/${g.id}/index.html"${g.id === guide ? ' aria-current="page"' : ""}>${esc(g.name)}</a>`).join("")}
+      <a class="top-link" href="${root}/index.html">Courses</a><a class="top-link" href="${root}/index.html#compare">Everyday tasks</a>
+      <a class="top-link" href="${REF}index.html">meh.Reference ↗</a>
       <a class="top-link wide" href="https://mehtastable.github.io/">mehtastable ↗</a>
       <div class="appearance">
         <button class="theme-btn" id="appearanceBtn" type="button" aria-expanded="false" aria-controls="appearancePanel" title="Theme and background">
@@ -97,21 +100,6 @@ window.MT = (function () {
   }
   function highlight(scope) { scope.querySelectorAll("pre code[class^=language-]").forEach(c => (c.innerHTML = AetherCode.html(c.textContent, c.className.slice(9)))); }
 
-  // Every search word must appear somewhere; matches in the title come first, then tags.
-  function search(items, q) {
-    const words = q.toLowerCase().split(/\s+/).filter(Boolean);
-    const score = e => {
-      const title = e.title.toLowerCase(), tags = (e.tags || []).join(" ").toLowerCase(), hay = (e.hay || "").toLowerCase();
-      let s = 0;
-      for (const w of words) {
-        if (title.split(/[^a-z0-9+#]+/).includes(w)) s += 12; else if (title.includes(w)) s += 8;
-        else if (tags.includes(w)) s += 5; else if (hay.includes(w)) s += 1; else return 0;
-      }
-      return s;
-    };
-    return items.map((e, i) => [score(e), i, e]).filter(x => x[0]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).map(x => x[2]);
-  }
-
   // Compiler Explorer link that carries the code in the URL (docs/API.md, /clientstate/). Same compiler versions as the tests.
   const CE = {
     c: { language: "c", id: "cg133", options: "-std=c17 -Wall -Wextra -pthread -lm" },
@@ -128,5 +116,5 @@ window.MT = (function () {
     const json = JSON.stringify(state).replace(/[\u007F-\uFFFF]/g, ch => "\\u" + ch.charCodeAt(0).toString(16).padStart(4, "0"));
     return "https://godbolt.org/clientstate/" + encodeURIComponent(btoa(json));
   }
-  return { CE, $, esc, store, root, guide, LANG, copy, highlight, search, explorerURL };
+  return { CE, REF, $, esc, store, root, guide, LANG, copy, highlight, explorerURL };
 })();

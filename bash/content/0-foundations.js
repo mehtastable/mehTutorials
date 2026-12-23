@@ -1,7 +1,7 @@
 // Foundations: the same seven lessons as the other guides. In sh`...`, §{ stands for dollar-brace (see guide.js).
 ENTRIES.push(
 {
-  id: "first-program", lesson: 1, title: "Your First Script", cat: "Foundations", tags: ["start", "terminal", "echo", "shebang", "chmod"],
+  id: "first-program", lesson: 1, title: "Your First Script", tags: ["start", "terminal", "echo", "shebang", "chmod"],
   sum: "Everything you type in a terminal can also go in a file and run as a script.",
   steps: [
     "Open a terminal. macOS and Linux have Bash already. On Windows, install WSL and use its terminal.",
@@ -18,10 +18,10 @@ echo "2 + 3 is $((2 + 3))"`,
   solution: sh`echo "Ada"
 echo $((12 * 12))`,
   gotchas: ["The macOS terminal uses zsh by default. Typing commands feels the same, but run scripts with bash so they behave as shown.", "'command not found' usually means a typo, or a program that isn't installed."],
-  docs: [["Bash manual: shell scripts", "https://www.gnu.org/software/bash/manual/html_node/Shell-Scripts.html"], ["Install WSL (Microsoft)", "https://learn.microsoft.com/en-us/windows/wsl/install"]], see: ["bash-scripts"],
+  docs: [["Bash manual: shell scripts", "https://www.gnu.org/software/bash/manual/html_node/Shell-Scripts.html"], ["Install WSL (Microsoft)", "https://learn.microsoft.com/en-us/windows/wsl/install"]], ref: [["bash-scripts", "Scripts That Fail Safely"]],
 },
 {
-  id: "first-variables", lesson: 2, title: "Variables & Math", cat: "Foundations", tags: ["variable", "quotes", "read", "awk", "beginner"],
+  id: "first-variables", lesson: 2, title: "Variables & Math", tags: ["variable", "quotes", "read", "awk", "beginner"],
   sum: "Store text, use it with $, and do whole-number math.",
   steps: [
     "count=4 stores a value. No spaces around the = sign.",
@@ -47,10 +47,10 @@ echo "7 / 2.0 = $(awk 'BEGIN { print 7 / 2.0 }')"`,
 fahrenheit=$((celsius * 9 / 5 + 32))
 echo "$celsius C is $fahrenheit F"`,
   gotchas: ["count = 4 with spaces tries to run a program named count.", "Single quotes keep everything as typed: '$count' prints $count.", "Use braces when text follows the name directly: \"${item}s\"."],
-  docs: [["Bash manual: shell parameters", "https://www.gnu.org/software/bash/manual/html_node/Shell-Parameters.html"], ["Bash manual: quoting", "https://www.gnu.org/software/bash/manual/html_node/Quoting.html"]], see: ["quoting-expansion"],
+  docs: [["Bash manual: shell parameters", "https://www.gnu.org/software/bash/manual/html_node/Shell-Parameters.html"], ["Bash manual: quoting", "https://www.gnu.org/software/bash/manual/html_node/Quoting.html"]], ref: [["quoting-expansion", "Quoting & Expansion"]],
 },
 {
-  id: "first-decisions", lesson: 3, title: "Decisions with if", cat: "Foundations", tags: ["if", "else", "test", "comparison", "beginner"],
+  id: "first-decisions", lesson: 3, title: "Decisions with if", tags: ["if", "else", "test", "comparison", "beginner"],
   sum: "Run different commands depending on a condition.",
   steps: [
     "Put the test in [[ ]], with a space on the inside of each pair of brackets.",
@@ -84,10 +84,10 @@ else
     echo "keep going"
 fi`,
   gotchas: ["[[$temp -gt 30]] without the spaces is an error.", "Inside [[ ]], > compares text, so 9 > 10 is true. Use -gt for numbers."],
-  docs: [["Bash manual: conditional expressions", "https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html"]], see: ["bash-scripts"],
+  docs: [["Bash manual: conditional expressions", "https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html"]], ref: [["bash-scripts", "Scripts That Fail Safely"]],
 },
 {
-  id: "first-loops", lesson: 4, title: "Loops", cat: "Foundations", tags: ["for", "while", "repeat", "beginner"],
+  id: "first-loops", lesson: 4, title: "Loops", tags: ["for", "while", "repeat", "beginner"],
   sum: "Repeat commands over numbers, words or files.",
   steps: [
     "for i in 0 1 2 runs the block once for each word in the list.",
@@ -117,10 +117,10 @@ echo "go"`,
     echo "7 x $n = $((7 * n))"
 done`,
   gotchas: ["{1..$n} doesn't work with a variable. Use for ((i = 1; i <= n; i++)).", "Press Ctrl+C to stop a loop that never ends."],
-  docs: [["Bash manual: looping constructs", "https://www.gnu.org/software/bash/manual/html_node/Looping-Constructs.html"]], see: ["pipes-redirects"],
+  docs: [["Bash manual: looping constructs", "https://www.gnu.org/software/bash/manual/html_node/Looping-Constructs.html"]], ref: [["pipes-redirects", "Pipes & Redirection"]],
 },
 {
-  id: "first-functions", lesson: 5, title: "Functions", cat: "Foundations", tags: ["function", "arguments", "local", "return", "beginner"],
+  id: "first-functions", lesson: 5, title: "Functions", tags: ["function", "arguments", "local", "return", "beginner"],
   sum: "Name a group of commands so you can reuse it.",
   steps: [
     "Inputs arrive as $1, $2 and so on. The parentheses after the name stay empty.",
@@ -156,10 +156,10 @@ echo "$(describe 3 4) $(describe 10 8)"`,
 
 echo "$(is_even 10) $(is_even 7)"`,
   gotchas: ["return only accepts a status from 0 to 255. It isn't for results; use echo.", "Without local, a function changes variables of the same name outside it."],
-  docs: [["Bash manual: shell functions", "https://www.gnu.org/software/bash/manual/html_node/Shell-Functions.html"]], see: ["bash-scripts"],
+  docs: [["Bash manual: shell functions", "https://www.gnu.org/software/bash/manual/html_node/Shell-Functions.html"]], ref: [["bash-scripts", "Scripts That Fail Safely"]],
 },
 {
-  id: "first-lists", lesson: 6, title: "Arrays", cat: "Foundations", tags: ["array", "list", "index", "beginner"],
+  id: "first-lists", lesson: 6, title: "Arrays", tags: ["array", "list", "index", "beginner"],
   sum: "Keep many values under one name.",
   steps: [
     "Parentheses make an array, with spaces between the items and no commas.",
@@ -193,10 +193,10 @@ for n in "§{numbers[@]}"; do
 done
 echo "$largest"`,
   gotchas: ["$temps alone gives only the first item.", "A position that isn't there gives empty text, not an error."],
-  docs: [["Bash manual: arrays", "https://www.gnu.org/software/bash/manual/html_node/Arrays.html"]], see: ["quoting-expansion"],
+  docs: [["Bash manual: arrays", "https://www.gnu.org/software/bash/manual/html_node/Arrays.html"]], ref: [["quoting-expansion", "Quoting & Expansion"]],
 },
 {
-  id: "first-project", lesson: 7, title: "Project: Temperature Report", cat: "Foundations", tags: ["project", "practice", "beginner"],
+  id: "first-project", lesson: 7, title: "Project: Temperature Report", tags: ["project", "practice", "beginner"],
   sum: "Put lessons 1 to 6 together in one small script.",
   steps: [
     "Break the problem down: average the readings, label each one, print a report.",
@@ -247,5 +247,5 @@ echo "average: $(average "§{readings[@]}")"`,
 readings=(18 22 27 21)
 echo "hot readings: $(count_hot "§{readings[@]}")"`,
   gotchas: ["With no readings, average divides by zero. Real scripts check $# first."],
-  docs: [["Bash reference manual", "https://www.gnu.org/software/bash/manual/"], ["ShellCheck: finds mistakes in scripts", "https://www.shellcheck.net/"]], see: ["files-folders", "pipes-redirects", "bash-scripts"],
+  docs: [["Bash reference manual", "https://www.gnu.org/software/bash/manual/"], ["ShellCheck: finds mistakes in scripts", "https://www.shellcheck.net/"]], ref: [["files-folders", "Files & Folders"], ["pipes-redirects", "Pipes & Redirection"], ["bash-scripts", "Scripts That Fail Safely"]],
 });

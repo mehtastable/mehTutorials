@@ -2,7 +2,7 @@
 // Lesson fields: lesson (number), steps (explanations), task (exercise), solution (tested like the example).
 ENTRIES.push(
 {
-  id: "first-program", lesson: 1, title: "Your First Program", cat: "Foundations", tags: ["start", "install", "print", "comment"],
+  id: "first-program", lesson: 1, title: "Your First Program", tags: ["start", "install", "print", "comment"],
   sum: "Print something, run it, and see what an error looks like.",
   steps: [
     "Install Python from python.org, then check it in a terminal: python3 --version (on Windows: py --version).",
@@ -22,7 +22,7 @@ print(12 * 12)`,
   docs: [["Python tutorial: an informal introduction", "https://docs.python.org/3/tutorial/introduction.html"], ["Download Python", "https://www.python.org/downloads/"]],
 },
 {
-  id: "first-variables", lesson: 2, title: "Variables & Math", cat: "Foundations", tags: ["int", "float", "string", "input", "beginner"],
+  id: "first-variables", lesson: 2, title: "Variables & Math", tags: ["int", "float", "string", "input", "beginner"],
   sum: "Give values a name so you can use and change them.",
   steps: [
     "name = value stores a value. You don't declare a type; Python works it out.",
@@ -46,10 +46,10 @@ print("average of 7 and 8:", (7 + 8) / 2)`,
 fahrenheit = celsius * 9 / 5 + 32
 print(f"{celsius} C is {fahrenheit} F")`,
   gotchas: ["'5' + 3 is an error: text and numbers don't mix. Use int('5') + 3.", "= stores a value; == asks whether two values are equal."],
-  docs: [["Using Python as a calculator", "https://docs.python.org/3/tutorial/introduction.html#using-python-as-a-calculator"], ["input()", "https://docs.python.org/3/library/functions.html#input"]], see: ["variables-types", "strings"],
+  docs: [["Using Python as a calculator", "https://docs.python.org/3/tutorial/introduction.html#using-python-as-a-calculator"], ["input()", "https://docs.python.org/3/library/functions.html#input"]], ref: [["variables-types", "Variables, Types & Numbers"], ["strings", "Strings & f-strings"]],
 },
 {
-  id: "first-decisions", lesson: 3, title: "Decisions with if", cat: "Foundations", tags: ["if", "else", "elif", "comparison", "beginner"],
+  id: "first-decisions", lesson: 3, title: "Decisions with if", tags: ["if", "else", "elif", "comparison", "beginner"],
   sum: "Run different code depending on a condition.",
   steps: [
     "A condition is something that's True or False, such as temp > 30.",
@@ -80,10 +80,10 @@ elif score >= 80:
 else:
     print("keep going")`,
   gotchas: ["Order matters: test the highest limit first, or the wrong branch matches.", "IndentationError means the lines in a block don't line up."],
-  docs: [["Tutorial: if statements", "https://docs.python.org/3/tutorial/controlflow.html#if-statements"]], see: ["control-flow"],
+  docs: [["Tutorial: if statements", "https://docs.python.org/3/tutorial/controlflow.html#if-statements"]], ref: [["control-flow", "if, for, while & match"]],
 },
 {
-  id: "first-loops", lesson: 4, title: "Loops", cat: "Foundations", tags: ["for", "while", "range", "repeat", "beginner"],
+  id: "first-loops", lesson: 4, title: "Loops", tags: ["for", "while", "range", "repeat", "beginner"],
   sum: "Repeat work without copying code.",
   steps: [
     "for i in range(3): runs the block with i set to 0, 1, 2. Counting starts at 0 and stops before 3.",
@@ -109,10 +109,10 @@ print("go")`,
   solution: String.raw`for n in range(1, 6):
     print(f"7 x {n} = {7 * n}")`,
   gotchas: ["If a while loop never ends, press Ctrl+C to stop it.", "Off by one is the classic mistake: range(5) doesn't include 5."],
-  docs: [["Tutorial: for statements and range()", "https://docs.python.org/3/tutorial/controlflow.html#for-statements"]], see: ["control-flow"],
+  docs: [["Tutorial: for statements and range()", "https://docs.python.org/3/tutorial/controlflow.html#for-statements"]], ref: [["control-flow", "if, for, while & match"]],
 },
 {
-  id: "first-functions", lesson: 5, title: "Functions", cat: "Foundations", tags: ["def", "return", "parameter", "beginner"],
+  id: "first-functions", lesson: 5, title: "Functions", tags: ["def", "return", "parameter", "beginner"],
   sum: "Name a piece of work so you can reuse it.",
   steps: [
     "def name(inputs): defines a function. Nothing runs until you call it.",
@@ -138,10 +138,10 @@ print(describe(3, 4), describe(10, 8))`,
 
 print(is_even(10), is_even(7))`,
   gotchas: ["print shows a value; return gives it to your program. A function without return gives back None.", "Define a function above the line that calls it."],
-  docs: [["Tutorial: defining functions", "https://docs.python.org/3/tutorial/controlflow.html#defining-functions"]], see: ["functions"],
+  docs: [["Tutorial: defining functions", "https://docs.python.org/3/tutorial/controlflow.html#defining-functions"]], ref: [["functions", "Functions & Arguments"]],
 },
 {
-  id: "first-lists", lesson: 6, title: "Lists", cat: "Foundations", tags: ["list", "append", "index", "beginner"],
+  id: "first-lists", lesson: 6, title: "Lists", tags: ["list", "append", "index", "beginner"],
   sum: "Keep many values under one name and loop over them.",
   steps: [
     "Square brackets make a list: [3, 5, 8].",
@@ -170,10 +170,10 @@ for n in numbers:
         largest = n
 print(largest)`,
   gotchas: ["IndexError: list index out of range means you asked for a position that isn't there. A list of 3 has positions 0, 1 and 2."],
-  docs: [["Tutorial: lists", "https://docs.python.org/3/tutorial/introduction.html#lists"]], see: ["lists-tuples", "dicts"],
+  docs: [["Tutorial: lists", "https://docs.python.org/3/tutorial/introduction.html#lists"]], ref: [["lists-tuples", "Lists & Tuples"], ["dicts", "Dictionaries"]],
 },
 {
-  id: "first-project", lesson: 7, title: "Project: Temperature Report", cat: "Foundations", tags: ["project", "practice", "beginner"],
+  id: "first-project", lesson: 7, title: "Project: Temperature Report", tags: ["project", "practice", "beginner"],
   sum: "Put lessons 1 to 6 together in one small program.",
   steps: [
     "Break the problem down: average the readings, label each one, print a report.",
@@ -210,5 +210,5 @@ print(f"average: {average(readings):.1f}")`,
 readings = [18.5, 22.0, 26.5, 21.0]
 print("hot readings:", count_hot(readings))`,
   gotchas: ["average([]) divides by zero. Real programs check for an empty list first."],
-  docs: [["Python tutorial", "https://docs.python.org/3/tutorial/index.html"]], see: ["dicts", "files-pathlib", "classes"],
+  docs: [["Python tutorial", "https://docs.python.org/3/tutorial/index.html"]], ref: [["dicts", "Dictionaries"], ["files-pathlib", "Files & Paths"], ["classes", "Classes & Inheritance"]],
 });
