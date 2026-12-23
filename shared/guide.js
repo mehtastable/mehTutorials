@@ -1,8 +1,12 @@
 // One language: lesson list, lesson pages, the Python playground, routing.
 // A language supplies window.GUIDE (guide.js), window.ENTRIES (content/*.js) and window.OUTPUTS (outputs.js, generated).
 (function () {
-  const { $, esc, store, root, REF, LANG, copy, highlight } = MT;
-  const G = window.GUIDE, OUT = window.OUTPUTS || {}, VERS = window.TOOLCHAIN || {};
+  const { $, esc, store, root, SITE, OWN, LANG, copy, highlight } = MT;
+  // Where "look it up" links go: this language in meh.Reference, or the topic site the course belongs to.
+  const G = window.GUIDE, own = !!G.site, SITE_NAME = own ? OWN.name : "meh.Reference";
+  const REF = own ? `${root}/` : `${SITE("mehReference")}${G.id}/`, REF_LABEL = own ? `All of ${SITE_NAME}` : `${G.name} cheat sheet ↗`;
+  const COURSES = own ? `${SITE("mehTutorials")}index.html` : `${root}/index.html`;
+  const OUT = window.OUTPUTS || {}, VERS = window.TOOLCHAIN || {};
   const ENTRIES = window.ENTRIES.slice().sort((a, b) => a.lesson - b.lesson);
   const byId = Object.fromEntries(ENTRIES.map(e => [e.id, e]));
   const langOf = e => e.lang || G.lang;
@@ -17,16 +21,16 @@
     <main id="main" class="main" tabindex="-1"></main></div>`;
   const nav = $("#nav"), main = $("#main"), sidebar = $("#sidebar");
   $("#menu-btn").onclick = () => sidebar.classList.toggle("open");
-  const title = t => (document.title = (t ? t + " · " : "") + `${G.name} · meh.Tutorials`);
+  const title = t => (document.title = (t ? t + " · " : "") + `${G.name} · ${OWN.name}`);
   const hashId = () => decodeURIComponent(location.hash.replace(/^#\/?/, "").replace(/\/try$/, ""));   // "#first-loops/try" opens at the exercise
 
   // ── Sidebar ──
   function renderNav() {
     const cur = hashId(), feat = (id, label) => `<a class="nav-link nav-feature${cur === id ? " active" : ""}" href="#${id}">${label} →</a>`;
-    nav.innerHTML = `<div class="nav-guides"><a href="${root}/index.html">All courses</a>${GUIDES.filter(g => g.id !== G.id).map(g => `<a href="${root}/${g.id}/index.html">${esc(g.name)}</a>`).join("")}</div>
+    nav.innerHTML = `<div class="nav-guides"><a href="${COURSES}">All courses</a>${(window.GUIDES || []).filter(g => g.id !== G.id).map(g => `<a href="${root}/${g.id}/index.html">${esc(g.name)}</a>`).join("")}</div>
       ${isPy ? feat("playground", "Playground") : ""}
       <div class="nav-items nav-lessons">${ENTRIES.map(e => `<a class="nav-link${e.id === cur ? " active" : ""}" href="#${e.id}">${done.has(e.id) ? "✓" : e.lesson + "."} ${esc(e.title)}</a>`).join("")}</div>
-      <a class="nav-link nav-feature" href="${REF}${G.id}/index.html">${esc(G.name)} cheat sheet ↗</a>`;
+      <a class="nav-link nav-feature" href="${REF}index.html">${esc(REF_LABEL)}</a>`;
   }
 
   // ── Entry page ──
@@ -55,6 +59,7 @@
         <div class="code-wrap"><div class="code-bar"><span>${L.name} · ${langOf(e) === "java" ? "Main.java" : langOf(e) === "bash" ? "terminal" : `${esc(e.id.replace(/-/g, "_"))}_demo.${L.ext}`}${tested ? ` <em class="badge ok">tested</em>` : ""}</span>
           <span class="code-actions">${canRun ? `<button class="run-open-btn" type="button">▶ Edit and run</button>` : ""}<button class="copy-btn" type="button">Copy</button></span></div>
           <pre><code class="language-${L.hl}">${esc(e.code)}</code></pre><div class="runner-host" hidden></div></div></section>
+      ${e.figure ? `<section class="sec sec-output"><h2>Chart</h2><img class="figure" src="figures/${e.id}.png" alt="${esc(e.figure)}"></section>` : ""}
       ${tested ? `<section class="sec sec-output"><h2>Output</h2><pre class="out">${esc(OUT[e.id] || "(no output)")}</pre>
         <p class="how">Captured from a real run: ${esc(VERS[langOf(e)]?.version || "")} · <code>${esc(VERS[langOf(e)]?.command || "")}</code></p></section>` : ""}
       ${e.task ? `<section class="sec sec-task"><h2>Your turn</h2><div class="task"><p>${esc(e.task)}</p>${tryHTML(langOf(e))}<details><summary>Show a solution</summary>
@@ -63,8 +68,8 @@
       ${e.gotchas?.length ? `<section class="sec sec-gotchas"><h2>Gotchas</h2><div class="callout">${list(e.gotchas)}</div></section>` : ""}
       ${e.docs?.length ? `<section class="sec sec-docs"><h2>Docs &amp; sources</h2><ul class="docs">${e.docs.map(([l, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a></li>`).join("")}</ul></section>` : ""}
       ${e.see?.length ? `<p class="see">See also: ${e.see.map(s => `<a href="#${s}">${esc(byId[s].title)}</a>`).join(" · ")}</p>` : ""}
-      ${e.ref?.length ? `<p class="see">Look it up in meh.Reference: ${e.ref.map(([id, t]) => `<a href="${REF}${G.id}/index.html#${id}">${esc(t)} ↗</a>`).join(" · ")}</p>` : ""}
-      <p class="see">Same lesson, other languages: <a href="${root}/index.html#lesson/${e.id}">see it side by side</a></p>
+      ${e.ref?.length ? `<p class="see">Look it up in ${esc(SITE_NAME)}: ${e.ref.map(([id, t]) => `<a href="${REF}index.html#${id}">${esc(t)}${own ? "" : " ↗"}</a>`).join(" · ")}</p>` : ""}
+      ${own ? "" : `<p class="see">Same lesson, other languages: <a href="${root}/index.html#lesson/${e.id}">see it side by side</a></p>`}
       <nav class="pager" aria-label="Previous and next"><span>${prev ? `<a href="#${prev.id}"><small>← Previous</small>${esc(prev.title)}</a>` : ""}</span><span style="text-align:right">${next ? `<a href="#${next.id}"><small>Next →</small>${esc(next.title)}</a>` : ""}</span></nav>
     </article>`;
     highlight(main);
@@ -99,10 +104,10 @@
   function renderHome() {
     const next = ENTRIES.find(e => !done.has(e.id));
     main.innerHTML = `<div class="home"><section class="hero"><p class="eyebrow">Course · ${esc(G.name)}</p><h1>${esc(G.headline)}<i>.</i></h1><p>${esc(G.intro)}</p>
-        <div class="hero-actions">${next ? `<a class="btn primary" href="#${next.id}">${done.size ? `Continue: lesson ${next.lesson}` : "Start lesson 1"}</a>` : ""}${isPy ? `<a class="btn ghost" href="#playground">Playground</a>` : ""}<a class="btn ghost" href="${root}/index.html">All courses</a></div></section>
+        <div class="hero-actions">${next ? `<a class="btn primary" href="#${next.id}">${done.size ? `Continue: lesson ${next.lesson}` : "Start lesson 1"}</a>` : ""}${isPy ? `<a class="btn ghost" href="#playground">Playground</a>` : ""}<a class="btn ghost" href="${COURSES}">All courses</a></div></section>
       <h2>Lessons</h2><p class="lead">New to ${esc(G.name)}? Do these in order. Each one is short and ends with an exercise.</p>
       <ol class="workflow lessons">${ENTRIES.map(e => `<li${done.has(e.id) ? ' class="done"' : ""}><a href="#${e.id}"><i>${done.has(e.id) ? "✓ Done" : e.lesson}</i><b>${esc(e.title)}</b><span>${esc(e.sum)}</span></a></li>`).join("")}</ol>
-      <p class="lookup">Just need the syntax? <a href="${REF}${G.id}/index.html">Open the ${esc(G.name)} cheat sheet in meh.Reference</a>.</p>
+      <p class="lookup">${own ? `Ready for more? <a href="${REF}index.html">${esc(SITE_NAME)}</a> has every method, with examples.` : `Just need the syntax? <a href="${REF}index.html">Open the ${esc(G.name)} cheat sheet in meh.Reference</a>.`}</p>
       <p class="footnote">${esc(G.footnote)}</p></div>`;
     title("");
   }

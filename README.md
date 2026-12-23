@@ -24,7 +24,7 @@ Finished lessons are remembered in your browser. Nothing is sent anywhere.
 
 Double-click `index.html`. No install, server or build step. Fonts, code colors, and running Python, C, C++ or Java need an internet connection.
 
-Links to meh.Reference expect it next door: `../mehReference/`. That works on GitHub Pages and when both folders sit side by side on your computer.
+Links to meh.Reference and meh.DataScience expect them next door: `../mehReference/`, `../mehDataScience/`. That works on GitHub Pages and when the folders sit side by side on your computer.
 
 ## Running code on the page
 
@@ -52,6 +52,8 @@ Optional: move `tools/check-workflow.yml` to `.github/workflows/check.yml` to re
 | `norun`, `desktop` | Why it can't be tested; `true` to leave out the editor |
 
 **An everyday task:** add an item to `compare.js`. The runner fails if the languages don't print the same thing.
+
+**A topic site** (like meh.DataScience): each has its own repository and its own course, and appears under "Go further" through `TOPICS` in `guides.js`. Its course pages reuse the files in `shared/`; its `tools/course.py --engine` copies the current ones over. To start a new one, copy `course/` and `tools/course.py` from meh.DataScience, then change `site` in `course/guide.js` and write the lessons.
 
 **A language:** `python3 tools/new_guide.py javascript "JavaScript"`, then add it to `guides.js`. It also needs a line in `LANGS` in `tools/run_examples.py` saying how to run it, one in `LANG` in `shared/core.js`, and a starter program in `shared/run.js`.
 

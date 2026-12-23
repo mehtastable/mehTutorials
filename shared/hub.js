@@ -18,10 +18,12 @@
   }
   function home() {
     main.innerHTML = `<div class="home"><section class="hero hero-hub"><p class="eyebrow">meh.Tutorials</p><h1>Learn the idea once, see it in every language<i>.</i></h1>
-        <p>Beginner programming courses. Each lesson teaches one idea with a small program you can run, then gives you an exercise and a solution. Your progress is saved in this browser.</p></section>
+        <p>Beginner courses in programming and data science. Each lesson teaches one idea with a small program you can run, then gives you an exercise and a solution. Your progress is saved in this browser.</p></section>
       <h2 id="courses">Courses</h2><div class="guide-grid">
         ${card({ glyph: "{ }", name: "All languages, side by side", desc: "The same small program in Python, C, C++, Java and Bash, and what to notice about each.", got: done, list: "#lessons", link: id => "#lesson/" + id })}
         ${GUIDES.map(g => card({ ...g, got: doneIn(g.id), list: `${g.id}/index.html`, link: id => `${g.id}/index.html#${id}` })).join("")}</div>
+      <h2>Go further</h2><p class="lead">Courses with a site of their own.</p><div class="guide-grid">
+        ${(window.TOPICS || []).map(t => `<div class="guide-card course"><span class="glyph" aria-hidden="true">${esc(t.glyph)}</span><b><a href="${MT.SITE(t.site)}${t.page}">${esc(t.name)}</a></b><span>${esc(t.desc)} ${esc(t.needs)}</span><div class="card-links"><a href="${MT.SITE(t.site)}${t.page}">Open course ↗</a></div></div>`).join("")}</div>
       <h2>Everyday tasks</h2><p class="lead">After the lessons: ${CMP.length} common jobs, solved in every language.</p>
       <ol class="task-links">${CMP.map(t => `<li><a href="#compare/${t.id}">${esc(t.title)}</a></li>`).join("")}</ol>
       <p class="lookup">Just need the syntax? <a href="${REF}index.html">Look it up in meh.Reference</a>.</p></div>`;

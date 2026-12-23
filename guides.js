@@ -5,3 +5,8 @@ window.GUIDES = [
   { id: "java", name: "Java", glyph: "jv", desc: "Everything lives in classes, and the compiler catches many mistakes for you." },
   { id: "bash", name: "Bash", glyph: "$_", desc: "The language of the terminal: every line is a command you could type yourself." },
 ];
+
+// Courses that live in their own topic site, next to this one (../mehDataScience/). Add new topic sites here.
+window.TOPICS = [
+  { site: "mehDataScience", page: "course/index.html", name: "Data Science", glyph: "ds", needs: "Take the Python course first.", desc: "Load, clean, compare and chart data in Python, then make a first prediction. On meh.DataScience." },
+];

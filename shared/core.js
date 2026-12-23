@@ -1,5 +1,6 @@
 // Shared by the hub and every guide: page header, Appearance menu, small helpers.
 // The page sets <body data-root=".." data-guide="python">; root is the path back to the repo's top folder.
+// A topic site such as meh.DataScience reuses these files for its own course and sets GUIDE.site (name, logo, links).
 window.MT = (function () {
   const root = document.body.dataset.root || ".", guide = document.body.dataset.guide || "";
   const $ = s => document.querySelector(s);
@@ -14,17 +15,20 @@ window.MT = (function () {
     bash: { name: "Bash", hl: "bash", ext: "sh" }, text: { name: "Text", hl: "plaintext", ext: "txt" },
   };
   const GUIDES = window.GUIDES || [];
-  // meh.Reference is the lookup site. The two are neighbors, both on GitHub Pages and in the projects folder.
-  const REF = `${root}/../mehReference/`;
+  // The lookup sites (meh.Reference, meh.DataScience) are neighbors, both on GitHub Pages and in the projects folder.
+  const SITE = name => `${root}/../${name}/`, REF = SITE("mehReference");
+  const OWN = window.GUIDE?.site || {
+    name: "meh.Tutorials", logo: "brand/meh-tutorials-lockup-dark.svg", width: 196,
+    links: [["Courses", `${root}/index.html`], ["Everyday tasks", `${root}/index.html#compare`], ["meh.Reference ↗", `${REF}index.html`]],
+  };
 
   document.body.insertAdjacentHTML("afterbegin", `
   <header class="topbar">
     <button id="menu-btn" class="icon-btn" aria-label="Toggle menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-    <a class="brand-lockup" href="${root}/index.html" aria-label="meh.Tutorials home"><img src="${root}/brand/meh-tutorials-lockup-dark.svg" alt="meh.Tutorials" width="196" height="38"></a>
+    <a class="brand-lockup" href="${root}/index.html" aria-label="${OWN.name} home"><img src="${root}/${OWN.logo}" alt="${OWN.name}" width="${OWN.width}" height="38"></a>
     <div class="topbar-right">
       ${GUIDES.map(g => `<a class="top-link${g.id === guide ? " here" : ""}" href="${root}/${g.id}/index.html"${g.id === guide ? ' aria-current="page"' : ""}>${esc(g.name)}</a>`).join("")}
-      <a class="top-link" href="${root}/index.html">Courses</a><a class="top-link" href="${root}/index.html#compare">Everyday tasks</a>
-      <a class="top-link" href="${REF}index.html">meh.Reference ↗</a>
+      ${OWN.links.map(([label, url]) => `<a class="top-link" href="${url}">${esc(label)}</a>`).join("")}
       <a class="top-link wide" href="https://mehtastable.github.io/">mehtastable ↗</a>
       <div class="appearance">
         <button class="theme-btn" id="appearanceBtn" type="button" aria-expanded="false" aria-controls="appearancePanel" title="Theme and background">
@@ -116,5 +120,5 @@ window.MT = (function () {
     const json = JSON.stringify(state).replace(/[\u007F-\uFFFF]/g, ch => "\\u" + ch.charCodeAt(0).toString(16).padStart(4, "0"));
     return "https://godbolt.org/clientstate/" + encodeURIComponent(btoa(json));
   }
-  return { CE, REF, $, esc, store, root, guide, LANG, copy, highlight, explorerURL };
+  return { CE, SITE, REF, OWN, $, esc, store, root, guide, LANG, copy, highlight, explorerURL };
 })();
