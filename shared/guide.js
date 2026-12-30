@@ -42,7 +42,11 @@
     const local = file ? `save your answer as <code>${file}</code> and run <code>${esc(cmd)}</code> in a terminal` : "";
     return STARTER[lang] ? `<p class="try-note">Type your answer here and press Run. It's saved in this browser.${local ? ` To do it on your own machine, ${local}.` : ""}</p><div class="try-host"></div>` : "";
   }
-  const list = items => `<ul class="clean">${items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>`;
+  // A claim with its own source is [text, source name, url]; the source is linked right after it.
+  const src = (label, url) => ` <a class="src" href="${esc(url)}" target="_blank" rel="noopener" title="Source: ${esc(label)}">${esc(label)} ↗</a>`;
+  const list = items => `<ul class="clean">${items.map(i => `<li>${Array.isArray(i) ? esc(i[0]) + src(i[1], i[2]) : esc(i)}</li>`).join("")}</ul>`;
+  // Learn more: GUIDE.more in guide.js, [name, url, what it is].
+  const moreHTML = () => G.more?.length ? `<section id="more"><h2>Learn more</h2><ul class="more">${G.more.map(([n, u, d]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a> ${esc(d)}</li>`).join("")}</ul></section>` : "";
   const rows = syn => syn.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("");
   function renderEntry(e) {
     const i = ENTRIES.indexOf(e), prev = ENTRIES[i - 1], next = ENTRIES[i + 1], L = LANG[langOf(e)];
@@ -107,6 +111,7 @@
       <ol class="workflow lessons">${ENTRIES.map(e => `<li><a href="#${e.id}"><i>${e.lesson}</i><b>${esc(e.title)}</b><span>${esc(e.sum)}</span></a></li>`).join("")}</ol>
       ${G.tools ? `<h2>What to write your code in</h2><p class="lead">${G.open ? "The lessons show the code and its output. To run it yourself, pick one:" : "You can do every lesson on this page. To work on your own computer, pick one:"}</p><div class="scroll"><table class="guide"><tr><th>Program</th><th>Good to know</th></tr>${G.tools.map(([n, u, d]) => `<tr><td><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a></td><td>${esc(d)}</td></tr>`).join("")}</table></div><p class="lead" style="margin-top:12px">More about each one: <a href="${SITE("mehReference")}ides/index.html">IDEs in meh.Reference</a>.</p>` : ""}
       <p class="lookup">${own ? `Ready for more? <a href="${REF}index.html">${esc(SITE_NAME)}</a> ${esc(G.site.more || "has every method, with examples.")}` : `Just need the syntax? <a href="${REF}index.html">Open the ${esc(G.name)} cheat sheet in meh.Reference</a>.`}</p>
+      ${moreHTML()}
       <p class="footnote">${esc(G.footnote)}</p></div>`;
     title("");
   }

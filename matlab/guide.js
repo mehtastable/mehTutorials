@@ -9,5 +9,10 @@ window.GUIDE = {
     ["MATLAB", "https://www.mathworks.com/products/matlab.html", "The desktop program. Paid, but many schools give students a license."],
     ["GNU Octave", "https://octave.org/download", "Free. Runs most basic MATLAB code. It has no Simulink and only some of the toolboxes."],
   ],
+  more: [
+    ["MATLAB Onramp", "https://matlabacademy.mathworks.com/details/matlab-onramp/gettingstarted", "Free course from MathWorks. Runs in your browser."],
+    ["MATLAB documentation", "https://www.mathworks.com/help/matlab/", "Every function, with examples."],
+    ["GNU Octave manual", "https://docs.octave.org/latest/", "For the free alternative."],
+  ],
 };
 window.ENTRIES = [];

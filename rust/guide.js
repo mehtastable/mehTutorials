@@ -8,5 +8,11 @@ window.GUIDE = {
     ["VS Code", "https://code.visualstudio.com/docs/languages/rust", "Add the rust-analyzer extension. It shows types and mistakes as you type."],
     ["RustRover", "https://www.jetbrains.com/rust/", "A full Rust IDE. Free for non-commercial use."],
   ],
+  more: [
+    ["The Rust Book", "https://doc.rust-lang.org/book/", "The official book, free. Start here."],
+    ["Rust by Example", "https://doc.rust-lang.org/rust-by-example/", "Learn from small programs you can change."],
+    ["Rustlings", "https://rustlings.rust-lang.org/", "Small exercises to fix."],
+    ["Standard library", "https://doc.rust-lang.org/std/", "Every type and function."],
+  ],
 };
 window.ENTRIES = [];

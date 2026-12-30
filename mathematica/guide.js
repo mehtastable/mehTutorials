@@ -10,5 +10,10 @@ window.GUIDE = {
     ["Wolfram Engine", "https://www.wolfram.com/engine/", "The language without the notebooks. Free for developers, but not for production use."],
     ["Mathics", "https://mathics.org/", "A free, open-source program that runs the basics."],
   ],
+  more: [
+    ["An Elementary Introduction to the Wolfram Language", "https://www.wolfram.com/language/elementary-introduction/", "Free book for beginners, with exercises."],
+    ["Wolfram Language documentation", "https://reference.wolfram.com/language/", "Every function, with examples you can run."],
+    ["Mathematica Stack Exchange", "https://mathematica.stackexchange.com/", "Questions and answers."],
+  ],
 };
 window.ENTRIES = [];

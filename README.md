@@ -60,6 +60,8 @@ Optional: move `tools/check-workflow.yml` to `.github/workflows/check.yml` to re
 | `ref` | Related pages in meh.Reference: `[topic id, title]` |
 | `norun`, `desktop` | Why it can't be tested; `true` to leave out the editor |
 
+**Learn more:** the list on each course's first page is `more` in its `guide.js`: `[name, url, what it is]`. In `gotchas`, write `["the claim", "name of the source", "url"]` to link a source next to a claim.
+
 **An everyday task:** add an item to `compare.js`. The runner fails if the languages don't print the same thing.
 
 **A topic site** (like meh.DataScience or meh.Embedded): each has its own repository and its own course, and appears under "Go further" through `TOPICS` in `guides.js`. Its course pages reuse the files in `shared/`; its `tools/course.py --engine` copies the current ones over. To start a new one, copy `course/` and `tools/course.py` from meh.DataScience, then change `site` in `course/guide.js` and write the lessons.

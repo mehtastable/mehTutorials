@@ -60,6 +60,7 @@
       ${langBar()}
       <div class="cmp-grid lesson-grid">${langs.map(l => block(l, by[l].code, by[l].out, `<button class="copy-btn" type="button" data-copy="${l}">Copy</button>`)).join("")}</div>
       <section class="sec sec-task"><h2>Your turn</h2><div class="task"><p>${esc(task || "")}</p><div class="langs" id="try-langs" role="group" aria-label="Language for your answer">${LANGS.filter(l => STARTER[l]).map(l => `<button type="button" data-try="${l}">${LANG[l].name}</button>`).join("")}</div><div class="try-host"></div><p class="try-note" id="try-help"></p></div></section>
+      <p class="see">Steps, common mistakes and documentation: ${LANGS.filter(l => by[l]?.task).map(l => `<a href="${by[l].guide}/index.html#${id}">${LANG[l].name}</a>`).join(" · ")}</p>
       <nav class="pager" aria-label="Previous and next"><span>${prev ? `<a href="#lesson/${prev.id}"><small>← Lesson ${i}</small>${esc(prev.title)}</a>` : ""}</span><span style="text-align:right">${next ? `<a href="#lesson/${next.id}"><small>Lesson ${i + 2} →</small>${esc(next.title)}</a>` : `<a href="#compare"><small>Next →</small>Everyday tasks</a>`}</span></nav></div>`;
     wireLangs(() => lesson(id));
     main.querySelectorAll("[data-copy]").forEach(b => b.onclick = () => copy(by[b.dataset.copy].code, b));

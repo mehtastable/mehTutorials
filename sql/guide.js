@@ -9,5 +9,11 @@ window.GUIDE = {
     ["DBeaver", "https://dbeaver.io/", "One free program for nearly every database."],
     ["VS Code", "https://code.visualstudio.com/", "Good if you already use it. Add an extension for your database."],
   ],
+  more: [
+    ["SQLBolt", "https://sqlbolt.com/", "Short lessons with exercises."],
+    ["PostgreSQL tutorial", "https://www.postgresql.org/docs/current/tutorial.html", "From one of the most used databases."],
+    ["Use The Index, Luke", "https://use-the-index-luke.com/", "Free book on making queries fast."],
+    ["SQLite documentation", "https://sqlite.org/docs.html", "The official reference."],
+  ],
 };
 window.ENTRIES = [];

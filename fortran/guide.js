@@ -8,5 +8,11 @@ window.GUIDE = {
     ["VS Code", "https://code.visualstudio.com/", "Add the Modern Fortran extension."],
     ["Fortran-lang quickstart", "https://fortran-lang.org/learn/", "The community's own tutorials and setup guides."],
   ],
+  more: [
+    ["Fortran-lang: learn", "https://fortran-lang.org/learn/", "The community's tutorials."],
+    ["Fortran Discourse", "https://fortran-lang.discourse.group/", "Ask questions here."],
+    ["Fortran Wiki", "https://fortranwiki.org/fortran/show/HomePage", "Explanations, libraries and code."],
+    ["gfortran manual", "https://gcc.gnu.org/onlinedocs/gfortran/", "Compiler options."],
+  ],
 };
 window.ENTRIES = [];
