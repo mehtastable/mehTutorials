@@ -13,9 +13,27 @@ window.LESSONS = {
    "out": "Hello!\n2 + 3 is 5",
    "task": "Print your name on one line and the result of 12 * 12 on the next."
   },
+  "fortran": {
+   "guide": "fortran",
+   "code": "program hello\n    implicit none\n    ! My first program\n    print *, \"Hello!\"\n    print *, \"2 + 3 is\", 2 + 3\nend program hello",
+   "out": " Hello!\n 2 + 3 is           5",
+   "task": "Print your name on one line and the result of 12 * 12 on the next."
+  },
   "java": {
    "guide": "java",
    "code": "public class Main {\n    public static void main(String[] args) {\n        // My first program\n        System.out.println(\"Hello!\");\n        System.out.println(\"2 + 3 is \" + (2 + 3));\n    }\n}",
+   "out": "Hello!\n2 + 3 is 5",
+   "task": "Print your name on one line and the result of 12 * 12 on the next."
+  },
+  "mathematica": {
+   "guide": "mathematica",
+   "code": "(* My first program *)\nPrint[\"Hello!\"]\nPrint[\"2 + 3 is \", 2 + 3]\nPrint[2^100]",
+   "out": "Hello!\n2 + 3 is 5\n1267650600228229401496703205376",
+   "task": "Print your name on one line and the result of 12 * 12 on the next."
+  },
+  "matlab": {
+   "guide": "matlab",
+   "code": "% My first program\ndisp('Hello!')\nfprintf('2 + 3 is %d\\n', 2 + 3)",
    "out": "Hello!\n2 + 3 is 5",
    "task": "Print your name on one line and the result of 12 * 12 on the next."
   },
@@ -23,6 +41,18 @@ window.LESSONS = {
    "guide": "python",
    "code": "# My first program\nprint(\"Hello!\")\nprint(\"2 + 3 is\", 2 + 3)\nprint(\"Three\", \"separate\", \"words\")",
    "out": "Hello!\n2 + 3 is 5\nThree separate words",
+   "task": "Print your name on one line and the result of 12 * 12 on the next."
+  },
+  "r": {
+   "guide": "r",
+   "code": "# My first program\ncat(\"Hello!\\n\")\ncat(\"2 + 3 is\", 2 + 3, \"\\n\")\n2 + 3",
+   "out": "Hello!\n2 + 3 is 5 \n[1] 5",
+   "task": "Print your name on one line and the result of 12 * 12 on the next."
+  },
+  "rust": {
+   "guide": "rust",
+   "code": "fn main() {\n    // My first program\n    println!(\"Hello!\");\n    println!(\"2 + 3 is {}\", 2 + 3);\n}",
+   "out": "Hello!\n2 + 3 is 5",
    "task": "Print your name on one line and the result of 12 * 12 on the next."
   },
   "cpp": {
@@ -44,10 +74,28 @@ window.LESSONS = {
    "out": "4 sensors cost 10.00 dollars\nnow there are 5\n7 / 2 = 3\n7 / 2.0 = 3.5",
    "task": "Store a temperature in Celsius (say 25), convert it with F = C * 9 / 5 + 32, and print both."
   },
+  "fortran": {
+   "guide": "fortran",
+   "code": "program variables\n    implicit none\n    character(len=6) :: item\n    integer :: count\n    real :: price, total\n\n    item = \"sensor\"\n    count = 4\n    price = 2.50\n\n    total = count * price\n    print '(i0, a, a, a, f0.1, a)', count, \" \", item, \"s cost \", total, \" dollars\"\n\n    count = count + 1        ! one more\n    print '(a, i0)', \"now there are \", count\n\n    print '(a, i0)', \"half of that: \", count / 2          ! whole numbers: 2, not 2.5\n    print '(a, f0.1)', \"exactly: \", count / 2.0\nend program variables",
+   "out": "4 sensors cost 10.0 dollars\nnow there are 5\nhalf of that: 2\nexactly: 2.5",
+   "task": "Store a temperature in Celsius (say 25), convert it with F = C * 9 / 5 + 32, and print both."
+  },
   "java": {
    "guide": "java",
    "code": "public class Main {\n    public static void main(String[] args) {\n        String item = \"sensor\";\n        int count = 4;\n        double price = 2.50;\n\n        double total = count * price;\n        System.out.println(count + \" \" + item + \"s cost \" + total + \" dollars\");\n\n        count++;                        // one more\n        System.out.println(\"now there are \" + count);\n\n        System.out.println(\"7 / 2 = \" + 7 / 2);\n        System.out.println(\"7 / 2.0 = \" + 7 / 2.0);\n    }\n}",
    "out": "4 sensors cost 10.0 dollars\nnow there are 5\n7 / 2 = 3\n7 / 2.0 = 3.5",
+   "task": "Store a temperature in Celsius (say 25), convert it with F = C * 9 / 5 + 32, and print both."
+  },
+  "mathematica": {
+   "guide": "mathematica",
+   "code": "item = \"sensor\";\ncount = 4;\nprice = 2.50;\n\ntotal = count * price;\nPrint[count, \" \", item, \"s cost \", total, \" dollars\"]\n\ncount = count + 1;      (* one more *)\nPrint[\"now there are \", count]\n\nPrint[\"7 / 2 as a decimal: \", N[7 / 2]]\nPrint[\"pi: \", N[Pi, 20]]\nPrint[Solve[2 y + 1 == 7, y]]",
+   "out": "4 sensors cost 10. dollars\nnow there are 5\n7 / 2 as a decimal: 3.5\npi: 3.1415926535897932385\n{{y -> 3}}",
+   "task": "Store a temperature in Celsius (say 25), convert it with F = C * 9 / 5 + 32, and print both. Don't call your variable C: that name is taken."
+  },
+  "matlab": {
+   "guide": "matlab",
+   "code": "item = 'sensor';\ncount = 4;\nprice = 2.50;\n\ntotal = count * price;\nfprintf('%d %ss cost %.1f dollars\\n', count, item, total)\n\ncount = count + 1;      % one more\nfprintf('now there are %d\\n', count)\nfprintf('7 / 2 = %.1f\\n', 7 / 2)",
+   "out": "4 sensors cost 10.0 dollars\nnow there are 5\n7 / 2 = 3.5",
    "task": "Store a temperature in Celsius (say 25), convert it with F = C * 9 / 5 + 32, and print both."
   },
   "python": {
@@ -55,6 +103,18 @@ window.LESSONS = {
    "code": "item = \"sensor\"\ncount = 4\nprice = 2.50\n\ntotal = count * price\nprint(f\"{count} {item}s cost {total} dollars\")\n\ncount += 1              # one more\nprint(\"now there are\", count)\nprint(\"average of 7 and 8:\", (7 + 8) / 2)",
    "out": "4 sensors cost 10.0 dollars\nnow there are 5\naverage of 7 and 8: 7.5",
    "task": "Store a temperature in Celsius (say 25), convert it with F = C * 9 / 5 + 32, and print both."
+  },
+  "r": {
+   "guide": "r",
+   "code": "item <- \"sensor\"\ncount <- 4\nprice <- 2.50\n\ntotal <- count * price\ncat(count, paste0(item, \"s\"), \"cost\", total, \"dollars\\n\")\n\ncount <- count + 1      # one more\ncat(\"now there are\", count, \"\\n\")\ncat(\"7 / 2 =\", 7 / 2, \"\\n\")",
+   "out": "4 sensors cost 10 dollars\nnow there are 5 \n7 / 2 = 3.5",
+   "task": "Store a temperature in Celsius (say 25), convert it with F = C * 9 / 5 + 32, and print both."
+  },
+  "rust": {
+   "guide": "rust",
+   "code": "fn main() {\n    let item = \"sensor\";\n    let mut count = 4;\n    let price = 2.50;\n\n    let total = count as f64 * price;\n    println!(\"{count} {item}s cost {total:.1} dollars\");\n\n    count += 1; // one more\n    println!(\"now there are {count}\");\n\n    println!(\"7 / 2 = {}\", 7 / 2);\n    println!(\"7.0 / 2.0 = {}\", 7.0 / 2.0);\n}",
+   "out": "4 sensors cost 10.0 dollars\nnow there are 5\n7 / 2 = 3\n7.0 / 2.0 = 3.5",
+   "task": "Store a temperature in Celsius (say 25.0), convert it with F = C * 9 / 5 + 32, and print both."
   },
   "cpp": {
    "guide": "cpp",
@@ -75,15 +135,45 @@ window.LESSONS = {
    "out": "comfortable\nclose the door",
    "task": "Given a score, print A for 90 and up, B for 80 and up, and otherwise 'keep going'. Try 85."
   },
+  "fortran": {
+   "guide": "fortran",
+   "code": "program decisions\n    implicit none\n    integer :: temp\n    logical :: door_open\n\n    temp = 28\n\n    if (temp > 30) then\n        print '(a)', \"hot\"\n    else if (temp > 20) then\n        print '(a)', \"comfortable\"\n    else\n        print '(a)', \"cold\"\n    end if\n\n    door_open = .true.\n    if (temp > 25 .and. door_open) then\n        print '(a)', \"close the door\"\n    end if\nend program decisions",
+   "out": "comfortable\nclose the door",
+   "task": "Given a score, print A for 90 and up, B for 80 and up, and otherwise 'keep going'. Try 85."
+  },
   "java": {
    "guide": "java",
    "code": "public class Main {\n    public static void main(String[] args) {\n        int temp = 28;\n\n        if (temp > 30) {\n            System.out.println(\"hot\");\n        } else if (temp > 20) {\n            System.out.println(\"comfortable\");\n        } else {\n            System.out.println(\"cold\");\n        }\n\n        boolean doorOpen = true;\n        if (temp > 25 && doorOpen) {\n            System.out.println(\"close the door\");\n        }\n    }\n}",
    "out": "comfortable\nclose the door",
    "task": "Given a score, print A for 90 and up, B for 80 and up, and otherwise 'keep going'. Try 85."
   },
+  "mathematica": {
+   "guide": "mathematica",
+   "code": "temp = 28;\n\nWhich[\n  temp > 30, Print[\"hot\"],\n  temp > 20, Print[\"comfortable\"],\n  True, Print[\"cold\"]\n]\n\ndoorOpen = True;\nIf[temp > 25 && doorOpen, Print[\"close the door\"]]",
+   "out": "comfortable\nclose the door",
+   "task": "Given a score, print A for 90 and up, B for 80 and up, and otherwise 'keep going'. Try 85."
+  },
+  "matlab": {
+   "guide": "matlab",
+   "code": "temp = 28;\n\nif temp > 30\n    disp('hot')\nelseif temp > 20\n    disp('comfortable')\nelse\n    disp('cold')\nend\n\ndoor_open = true;\nif temp > 25 && door_open\n    disp('close the door')\nend",
+   "out": "comfortable\nclose the door",
+   "task": "Given a score, print A for 90 and up, B for 80 and up, and otherwise 'keep going'. Try 85."
+  },
   "python": {
    "guide": "python",
    "code": "temp = 28\n\nif temp > 30:\n    print(\"hot\")\nelif temp > 20:\n    print(\"comfortable\")\nelse:\n    print(\"cold\")\n\ndoor_open = True\nif temp > 25 and door_open:\n    print(\"close the door\")",
+   "out": "comfortable\nclose the door",
+   "task": "Given a score, print A for 90 and up, B for 80 and up, and otherwise 'keep going'. Try 85."
+  },
+  "r": {
+   "guide": "r",
+   "code": "temp <- 28\n\nif (temp > 30) {\n  cat(\"hot\\n\")\n} else if (temp > 20) {\n  cat(\"comfortable\\n\")\n} else {\n  cat(\"cold\\n\")\n}\n\ndoor_open <- TRUE\nif (temp > 25 && door_open) {\n  cat(\"close the door\\n\")\n}",
+   "out": "comfortable\nclose the door",
+   "task": "Given a score, print A for 90 and up, B for 80 and up, and otherwise 'keep going'. Try 85."
+  },
+  "rust": {
+   "guide": "rust",
+   "code": "fn main() {\n    let temp = 28;\n\n    if temp > 30 {\n        println!(\"hot\");\n    } else if temp > 20 {\n        println!(\"comfortable\");\n    } else {\n        println!(\"cold\");\n    }\n\n    let door_open = true;\n    if temp > 25 && door_open {\n        println!(\"close the door\");\n    }\n}",
    "out": "comfortable\nclose the door",
    "task": "Given a score, print A for 90 and up, B for 80 and up, and otherwise 'keep going'. Try 85."
   },
@@ -106,15 +196,45 @@ window.LESSONS = {
    "out": "step 0\nstep 1\nstep 2\n1 + 2 + 3 + 4 + 5 = 15\n3\n2\n1\ngo",
    "task": "Print the 7 times table from 7 x 1 to 7 x 5."
   },
+  "fortran": {
+   "guide": "fortran",
+   "code": "program loops\n    implicit none\n    integer :: i, n, total, countdown\n\n    do i = 0, 2\n        print '(a, i0)', \"step \", i\n    end do\n\n    total = 0\n    do n = 1, 5\n        total = total + n\n    end do\n    print '(a, i0)', \"1 + 2 + 3 + 4 + 5 = \", total\n\n    countdown = 3\n    do while (countdown > 0)\n        print '(i0)', countdown\n        countdown = countdown - 1\n    end do\n    print '(a)', \"go\"\nend program loops",
+   "out": "step 0\nstep 1\nstep 2\n1 + 2 + 3 + 4 + 5 = 15\n3\n2\n1\ngo",
+   "task": "Print the 7 times table from 7 x 1 to 7 x 5."
+  },
   "java": {
    "guide": "java",
    "code": "public class Main {\n    public static void main(String[] args) {\n        for (int i = 0; i < 3; i++) {\n            System.out.println(\"step \" + i);\n        }\n\n        int total = 0;\n        for (int n = 1; n <= 5; n++) {\n            total += n;\n        }\n        System.out.println(\"1 + 2 + 3 + 4 + 5 = \" + total);\n\n        int countdown = 3;\n        while (countdown > 0) {\n            System.out.println(countdown);\n            countdown--;\n        }\n        System.out.println(\"go\");\n    }\n}",
    "out": "step 0\nstep 1\nstep 2\n1 + 2 + 3 + 4 + 5 = 15\n3\n2\n1\ngo",
    "task": "Print the 7 times table from 7 x 1 to 7 x 5."
   },
+  "mathematica": {
+   "guide": "mathematica",
+   "code": "Do[Print[\"step \", i], {i, 0, 2}]\n\nPrint[\"1 + 2 + 3 + 4 + 5 = \", Sum[n, {n, 1, 5}]]\nPrint[Table[n^2, {n, 1, 5}]]\n\ncountdown = 3;\nWhile[countdown > 0,\n  Print[countdown];\n  countdown--\n]\nPrint[\"go\"]",
+   "out": "step 0\nstep 1\nstep 2\n1 + 2 + 3 + 4 + 5 = 15\n{1, 4, 9, 16, 25}\n3\n2\n1\ngo",
+   "task": "Print the 7 times table from 7 x 1 to 7 x 5."
+  },
+  "matlab": {
+   "guide": "matlab",
+   "code": "for i = 0:2\n    fprintf('step %d\\n', i)\nend\n\ntotal = 0;\nfor n = 1:5\n    total = total + n;\nend\nfprintf('1 + 2 + 3 + 4 + 5 = %d\\n', total)\n\ncountdown = 3;\nwhile countdown > 0\n    disp(countdown)\n    countdown = countdown - 1;\nend\ndisp('go')",
+   "out": "step 0\nstep 1\nstep 2\n1 + 2 + 3 + 4 + 5 = 15\n3\n2\n1\ngo",
+   "task": "Print the 7 times table from 7 x 1 to 7 x 5."
+  },
   "python": {
    "guide": "python",
    "code": "for i in range(3):\n    print(\"step\", i)\n\ntotal = 0\nfor n in range(1, 6):\n    total += n\nprint(\"1 + 2 + 3 + 4 + 5 =\", total)\n\ncountdown = 3\nwhile countdown > 0:\n    print(countdown)\n    countdown -= 1\nprint(\"go\")",
+   "out": "step 0\nstep 1\nstep 2\n1 + 2 + 3 + 4 + 5 = 15\n3\n2\n1\ngo",
+   "task": "Print the 7 times table from 7 x 1 to 7 x 5."
+  },
+  "r": {
+   "guide": "r",
+   "code": "for (i in 0:2) {\n  cat(\"step\", i, \"\\n\")\n}\n\ntotal <- 0\nfor (n in 1:5) {\n  total <- total + n\n}\ncat(\"1 + 2 + 3 + 4 + 5 =\", total, \"\\n\")\n\ncountdown <- 3\nwhile (countdown > 0) {\n  cat(countdown, \"\\n\")\n  countdown <- countdown - 1\n}\ncat(\"go\\n\")",
+   "out": "step 0 \nstep 1 \nstep 2 \n1 + 2 + 3 + 4 + 5 = 15 \n3 \n2 \n1 \ngo",
+   "task": "Print the 7 times table from 7 x 1 to 7 x 5."
+  },
+  "rust": {
+   "guide": "rust",
+   "code": "fn main() {\n    for i in 0..3 {\n        println!(\"step {i}\");\n    }\n\n    let mut total = 0;\n    for n in 1..=5 {\n        total += n;\n    }\n    println!(\"1 + 2 + 3 + 4 + 5 = {total}\");\n\n    let mut countdown = 3;\n    while countdown > 0 {\n        println!(\"{countdown}\");\n        countdown -= 1;\n    }\n    println!(\"go\");\n}",
    "out": "step 0\nstep 1\nstep 2\n1 + 2 + 3 + 4 + 5 = 15\n3\n2\n1\ngo",
    "task": "Print the 7 times table from 7 x 1 to 7 x 5."
   },
@@ -137,17 +257,47 @@ window.LESSONS = {
    "out": "12\n12 is small\n80 is large",
    "task": "Write is_even(n) that returns true or false. Hint: n % 2 is the remainder after dividing by 2."
   },
+  "fortran": {
+   "guide": "fortran",
+   "code": "program functions\n    implicit none\n\n    print '(i0)', area(3, 4)\n    print '(a, a, a)', trim(describe(3, 4)), \" \", trim(describe(10, 8))\n\ncontains\n\n    function area(width, height) result(size)\n        integer, intent(in) :: width, height\n        integer :: size\n        size = width * height\n    end function area\n\n    function describe(width, height) result(word)\n        integer, intent(in) :: width, height\n        character(len=5) :: word\n        if (area(width, height) > 50) then     ! functions can use other functions\n            word = \"large\"\n        else\n            word = \"small\"\n        end if\n    end function describe\n\nend program functions",
+   "out": "12\nsmall large",
+   "task": "Write is_even(n) that returns true or false. Hint: mod(n, 2) is the remainder after dividing by 2."
+  },
   "java": {
    "guide": "java",
    "code": "public class Main {\n    static int area(int width, int height) {\n        return width * height;\n    }\n\n    static String describe(int width, int height) {\n        int size = area(width, height);     // methods can use other methods\n        if (size > 50) {\n            return \"large\";\n        }\n        return \"small\";\n    }\n\n    public static void main(String[] args) {\n        System.out.println(area(3, 4));\n        System.out.println(describe(3, 4) + \" \" + describe(10, 8));\n    }\n}",
    "out": "12\nsmall large",
    "task": "Write isEven(n) that returns true or false. Hint: n % 2 is the remainder after dividing by 2."
   },
+  "mathematica": {
+   "guide": "mathematica",
+   "code": "area[width_, height_] := width * height\n\ndescribe[width_, height_] := Module[{size},\n  size = area[width, height];      (* functions can use other functions *)\n  If[size > 50, \"large\", \"small\"]\n]\n\nPrint[area[3, 4]]\nPrint[describe[3, 4], \" \", describe[10, 8]]\nPrint[area[a, b]]      (* works with letters too *)",
+   "out": "12\nsmall large\na b",
+   "task": "Write isEven[n] that gives True or False. Hint: Mod[n, 2] is the remainder after dividing by 2."
+  },
+  "matlab": {
+   "guide": "matlab",
+   "code": "clear\n\nfunction a = area(width, height)\n    a = width * height;\nend\n\nfunction word = describe(width, height)\n    if area(width, height) > 50      % functions can use other functions\n        word = 'large';\n    else\n        word = 'small';\n    end\nend\n\ndisp(area(3, 4))\nfprintf('%s %s\\n', describe(3, 4), describe(10, 8))",
+   "out": "12\nsmall large",
+   "task": "Write is_even(n) that returns true or false. Hint: mod(n, 2) is the remainder after dividing by 2."
+  },
   "python": {
    "guide": "python",
    "code": "def area(width, height):\n    return width * height\n\ndef describe(width, height):\n    size = area(width, height)      # functions can use other functions\n    if size > 50:\n        return \"large\"\n    return \"small\"\n\nprint(area(3, 4))\nprint(describe(3, 4), describe(10, 8))",
    "out": "12\nsmall large",
    "task": "Write is_even(n) that returns True or False. Hint: n % 2 is the remainder after dividing by 2."
+  },
+  "r": {
+   "guide": "r",
+   "code": "area <- function(width, height) {\n  width * height\n}\n\ndescribe <- function(width, height) {\n  size <- area(width, height)      # functions can use other functions\n  if (size > 50) {\n    return(\"large\")\n  }\n  \"small\"\n}\n\ncat(area(3, 4), \"\\n\")\ncat(describe(3, 4), describe(10, 8), \"\\n\")",
+   "out": "12 \nsmall large",
+   "task": "Write is_even(n) that returns TRUE or FALSE. Hint: n %% 2 is the remainder after dividing by 2."
+  },
+  "rust": {
+   "guide": "rust",
+   "code": "fn area(width: i32, height: i32) -> i32 {\n    width * height\n}\n\nfn describe(width: i32, height: i32) -> &'static str {\n    let size = area(width, height); // functions can use other functions\n    if size > 50 {\n        return \"large\";\n    }\n    \"small\"\n}\n\nfn main() {\n    println!(\"{}\", area(3, 4));\n    println!(\"{} {}\", describe(3, 4), describe(10, 8));\n}",
+   "out": "12\nsmall large",
+   "task": "Write is_even(n) that returns true or false. Hint: n % 2 is the remainder after dividing by 2."
   },
   "cpp": {
    "guide": "cpp",
@@ -168,16 +318,46 @@ window.LESSONS = {
    "out": "first: 21.5 last: 24.0\n23.0 is warm\n24.0 is warm\naverage: 22.0",
    "task": "Find the largest number in {4, 9, 2, 7} with a loop."
   },
+  "fortran": {
+   "guide": "fortran",
+   "code": "program arrays\n    implicit none\n    real, allocatable :: temps(:)\n    integer :: i\n\n    temps = [21.5, 23.0, 19.5]\n    temps = [temps, 24.0]            ! add one to the end\n\n    print '(a, f0.1, a, f0.1)', \"first: \", temps(1), \" last: \", temps(size(temps))\n    print '(a, i0)', \"how many: \", size(temps)\n\n    do i = 1, size(temps)\n        if (temps(i) > 22.0) then\n            print '(f0.1, a)', temps(i), \" is warm\"\n        end if\n    end do\n\n    print '(a, f0.1)', \"average: \", sum(temps) / size(temps)\nend program arrays",
+   "out": "first: 21.5 last: 24.0\nhow many: 4\n23.0 is warm\n24.0 is warm\naverage: 22.0",
+   "task": "From [4, 9, 2, 7], find the largest number with a loop, without using maxval()."
+  },
   "java": {
    "guide": "java",
    "code": "import java.util.ArrayList;\n\npublic class Main {\n    public static void main(String[] args) {\n        ArrayList<Double> temps = new ArrayList<>();\n        temps.add(21.5);\n        temps.add(23.0);\n        temps.add(19.5);\n        temps.add(24.0);\n\n        System.out.println(\"first: \" + temps.get(0) + \" last: \" + temps.get(temps.size() - 1));\n\n        double sum = 0;\n        for (double t : temps) {\n            sum += t;\n            if (t > 22) {\n                System.out.println(t + \" is warm\");\n            }\n        }\n        System.out.println(\"average: \" + sum / temps.size());\n    }\n}",
    "out": "first: 21.5 last: 24.0\n23.0 is warm\n24.0 is warm\naverage: 22.0",
    "task": "Find the largest number in a list of 4, 9, 2 and 7 with a loop."
   },
+  "mathematica": {
+   "guide": "mathematica",
+   "code": "temps = {21.5, 23.0, 19.5};\nAppendTo[temps, 24.0];\n\nPrint[\"first: \", temps[[1]], \" last: \", temps[[-1]]]\nPrint[\"how many: \", Length[temps]]\nPrint[\"warm: \", Select[temps, # > 22 &]]\nPrint[\"average: \", Mean[temps]]\nPrint[\"in Fahrenheit: \", temps * 9 / 5 + 32]",
+   "out": "first: 21.5 last: 24.\nhow many: 4\nwarm: {23., 24.}\naverage: 22.\nin Fahrenheit: {70.7, 73.4, 67.1, 75.2}",
+   "task": "From {4, 9, 2, 7}, find the largest number with Do and If, without using Max."
+  },
+  "matlab": {
+   "guide": "matlab",
+   "code": "temps = [21.5 23.0 19.5];\ntemps(end+1) = 24.0;\n\nfprintf('first: %.1f last: %.1f\\n', temps(1), temps(end))\nfprintf('how many: %d\\n', numel(temps))\n\nfor t = temps\n    if t > 22\n        fprintf('%.1f is warm\\n', t)\n    end\nend\n\nfprintf('average: %.1f\\n', mean(temps))\ndisp(temps(temps > 22))      % the same test, without a loop",
+   "out": "first: 21.5 last: 24.0\nhow many: 4\n23.0 is warm\n24.0 is warm\naverage: 22.0\n   23   24",
+   "task": "From [4 9 2 7], find the largest number with a loop, without using max()."
+  },
   "python": {
    "guide": "python",
    "code": "temps = [21.5, 23.0, 19.5]\ntemps.append(24.0)\n\nprint(\"first:\", temps[0], \"last:\", temps[-1])\nprint(\"how many:\", len(temps))\n\nfor t in temps:\n    if t > 22:\n        print(t, \"is warm\")\n\nprint(\"average:\", sum(temps) / len(temps))",
    "out": "first: 21.5 last: 24.0\nhow many: 4\n23.0 is warm\n24.0 is warm\naverage: 22.0",
+   "task": "From [4, 9, 2, 7], find the largest number with a loop, without using max()."
+  },
+  "r": {
+   "guide": "r",
+   "code": "temps <- c(21.5, 23.0, 19.5)\ntemps <- c(temps, 24.0)\n\ncat(\"first:\", temps[1], \"last:\", temps[length(temps)], \"\\n\")\ncat(\"warm ones:\", temps[temps > 22], \"\\n\")\ncat(\"average:\", mean(temps), \"\\n\")\n\nweek <- data.frame(day = c(\"Mon\", \"Tue\", \"Wed\", \"Thu\"), temp = temps)\nweek$fahrenheit <- week$temp * 9 / 5 + 32\nweek\nweek[week$temp > 22, \"day\"]",
+   "out": "first: 21.5 last: 24 \nwarm ones: 23 24 \naverage: 22 \n  day temp fahrenheit\n1 Mon 21.5       70.7\n2 Tue 23.0       73.4\n3 Wed 19.5       67.1\n4 Thu 24.0       75.2\n[1] \"Tue\" \"Thu\"",
+   "task": "From c(4, 9, 2, 7), find the largest number with a loop, without using max()."
+  },
+  "rust": {
+   "guide": "rust",
+   "code": "fn main() {\n    let mut temps = vec![21.5, 23.0, 19.5];\n    temps.push(24.0);\n\n    println!(\"first: {} last: {}\", temps[0], temps[temps.len() - 1]);\n    println!(\"how many: {}\", temps.len());\n\n    let mut sum = 0.0;\n    for t in &temps {\n        sum += t;\n        if *t > 22.0 {\n            println!(\"{t} is warm\");\n        }\n    }\n    println!(\"average: {}\", sum / temps.len() as f64);\n}",
+   "out": "first: 21.5 last: 24\nhow many: 4\n23 is warm\n24 is warm\naverage: 22",
    "task": "From [4, 9, 2, 7], find the largest number with a loop, without using max()."
   },
   "cpp": {
@@ -199,15 +379,45 @@ window.LESSONS = {
    "out": "Temperature report\n1: 18.5 cold\n2: 22.0 ok\n3: 26.5 hot\n4: 21.0 ok\naverage: 22.0",
    "task": "Add a function count_hot that returns how many readings are 25 or more, and print the result."
   },
+  "fortran": {
+   "guide": "fortran",
+   "code": "program report\n    implicit none\n    real :: readings(4)\n    integer :: i\n\n    readings = [18.5, 22.0, 26.5, 21.0]\n\n    print '(a)', \"Temperature report\"\n    do i = 1, size(readings)\n        print '(i0, a, f0.1, a, a)', i, \": \", readings(i), \" \", trim(label(readings(i)))\n    end do\n    print '(a, f0.1)', \"average: \", average(readings)\n\ncontains\n\n    function average(values) result(mean)\n        real, intent(in) :: values(:)\n        real :: mean\n        mean = sum(values) / size(values)\n    end function average\n\n    function label(temp) result(word)\n        real, intent(in) :: temp\n        character(len=4) :: word\n        if (temp >= 25.0) then\n            word = \"hot\"\n        else if (temp >= 20.0) then\n            word = \"ok\"\n        else\n            word = \"cold\"\n        end if\n    end function label\n\nend program report",
+   "out": "Temperature report\n1: 18.5 cold\n2: 22.0 ok\n3: 26.5 hot\n4: 21.0 ok\naverage: 22.0",
+   "task": "Add a function count_hot(values) that returns how many readings are labeled hot, and print the result."
+  },
   "java": {
    "guide": "java",
    "code": "import java.util.List;\n\npublic class Main {\n    static double average(List<Double> values) {\n        double sum = 0;\n        for (double v : values) {\n            sum += v;\n        }\n        return sum / values.size();\n    }\n\n    static String label(double temp) {\n        if (temp >= 25) {\n            return \"hot\";\n        }\n        if (temp >= 20) {\n            return \"ok\";\n        }\n        return \"cold\";\n    }\n\n    public static void main(String[] args) {\n        List<Double> readings = List.of(18.5, 22.0, 26.5, 21.0);\n\n        System.out.println(\"Temperature report\");\n        for (int i = 0; i < readings.size(); i++) {\n            double temp = readings.get(i);\n            System.out.println((i + 1) + \": \" + temp + \" \" + label(temp));\n        }\n        System.out.printf(\"average: %.1f%n\", average(readings));\n    }\n}",
    "out": "Temperature report\n1: 18.5 cold\n2: 22.0 ok\n3: 26.5 hot\n4: 21.0 ok\naverage: 22.0",
    "task": "Add a method countHot that returns how many readings are 25 or more, and print the result."
   },
+  "mathematica": {
+   "guide": "mathematica",
+   "code": "average[values_] := Total[values] / Length[values]\n\nlabel[temp_] := Which[\n  temp >= 25, \"hot\",\n  temp >= 20, \"ok\",\n  True, \"cold\"\n]\n\nreadings = {18.5, 22.0, 26.5, 21.0};\n\nPrint[\"Temperature report\"]\nDo[\n  Print[i, \": \", readings[[i]], \" \", label[readings[[i]]]],\n  {i, Length[readings]}\n]\nPrint[\"average: \", average[readings]]",
+   "out": "Temperature report\n1: 18.5 cold\n2: 22. ok\n3: 26.5 hot\n4: 21. ok\naverage: 22.",
+   "task": "Add a function countHot[values] that gives how many readings are labeled hot, and print the result."
+  },
+  "matlab": {
+   "guide": "matlab",
+   "code": "readings = [18.5 22.0 26.5 21.0];\n\nfunction a = average(values)\n    a = sum(values) / numel(values);\nend\n\nfunction word = label(temp)\n    if temp >= 25\n        word = 'hot';\n    elseif temp >= 20\n        word = 'ok';\n    else\n        word = 'cold';\n    end\nend\n\ndisp('Temperature report')\nfor i = 1:numel(readings)\n    fprintf('%d: %.1f %s\\n', i, readings(i), label(readings(i)))\nend\nfprintf('average: %.1f\\n', average(readings))",
+   "out": "Temperature report\n1: 18.5 cold\n2: 22.0 ok\n3: 26.5 hot\n4: 21.0 ok\naverage: 22.0",
+   "task": "Add a function count_hot(values) that returns how many readings are labeled hot, and print the result."
+  },
   "python": {
    "guide": "python",
    "code": "def average(values):\n    total = 0\n    for v in values:\n        total += v\n    return total / len(values)\n\ndef label(temp):\n    if temp >= 25:\n        return \"hot\"\n    if temp >= 20:\n        return \"ok\"\n    return \"cold\"\n\nreadings = [18.5, 22.0, 26.5, 21.0]\n\nprint(\"Temperature report\")\nfor number, temp in enumerate(readings, start=1):\n    print(f\"{number}: {temp} {label(temp)}\")\nprint(f\"average: {average(readings):.1f}\")",
+   "out": "Temperature report\n1: 18.5 cold\n2: 22.0 ok\n3: 26.5 hot\n4: 21.0 ok\naverage: 22.0",
+   "task": "Add a function count_hot(values) that returns how many readings are labeled hot, and print the result."
+  },
+  "r": {
+   "guide": "r",
+   "code": "average <- function(values) {\n  sum(values) / length(values)\n}\n\nlabel <- function(temp) {\n  if (temp >= 25) {\n    \"hot\"\n  } else if (temp >= 20) {\n    \"ok\"\n  } else {\n    \"cold\"\n  }\n}\n\nreadings <- c(18.5, 22.0, 26.5, 21.0)\n\ncat(\"Temperature report\\n\")\nfor (i in seq_along(readings)) {\n  cat(paste0(i, \":\"), format(readings[i], nsmall = 1), label(readings[i]), \"\\n\")\n}\ncat(\"average:\", format(average(readings), nsmall = 1), \"\\n\")",
+   "out": "Temperature report\n1: 18.5 cold \n2: 22.0 ok \n3: 26.5 hot \n4: 21.0 ok \naverage: 22.0",
+   "task": "Add a function count_hot(values) that returns how many readings are labeled hot, and print the result."
+  },
+  "rust": {
+   "guide": "rust",
+   "code": "fn average(values: &[f64]) -> f64 {\n    let mut total = 0.0;\n    for v in values {\n        total += v;\n    }\n    total / values.len() as f64\n}\n\nfn label(temp: f64) -> &'static str {\n    if temp >= 25.0 {\n        \"hot\"\n    } else if temp >= 20.0 {\n        \"ok\"\n    } else {\n        \"cold\"\n    }\n}\n\nfn main() {\n    let readings = vec![18.5, 22.0, 26.5, 21.0];\n\n    println!(\"Temperature report\");\n    for (i, temp) in readings.iter().enumerate() {\n        println!(\"{}: {temp:.1} {}\", i + 1, label(*temp));\n    }\n    println!(\"average: {:.1}\", average(&readings));\n}",
    "out": "Temperature report\n1: 18.5 cold\n2: 22.0 ok\n3: 26.5 hot\n4: 21.0 ok\naverage: 22.0",
    "task": "Add a function count_hot(values) that returns how many readings are labeled hot, and print the result."
   },

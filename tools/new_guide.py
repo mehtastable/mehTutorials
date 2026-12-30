@@ -40,6 +40,7 @@ PAGE = '''<!DOCTYPE html>
 <body data-root="{root}" data-guide="{id}">
 <div id="app"><noscript><p style="padding:24px">This site needs JavaScript to show its pages.</p></noscript></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+{hljs}<script src="{root}/shared/langs.js?v=0"></script>
 <script src="{root}/aether/aether-code.js?v=0"></script>
 {scripts}
 </body>
@@ -47,10 +48,15 @@ PAGE = '''<!DOCTYPE html>
 '''
 
 
+# highlight.js languages that aren't in its standard file
+EXTRA = {"fortran": ["fortran"], "matlab": ["matlab"], "": ["fortran", "matlab"]}
+
+
 def page(gid, name, desc, scripts, root):
     title = f"{name} · meh.Tutorials" if gid else "meh.Tutorials"
     tags = "\n".join(f'<script src="{s}?v=0"></script>' for s in scripts)
-    return PAGE.format(id=gid, title=title, desc=desc, root=root, scripts=tags)
+    hljs = "".join(f'<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/{x}.min.js"></script>\n' for x in EXTRA.get(gid, []))
+    return PAGE.format(hljs=hljs, id=gid, title=title, desc=desc, root=root, scripts=tags)
 
 
 def write_guide_page(gid, name):
@@ -64,7 +70,7 @@ def write_guide_page(gid, name):
 
 def write_hub():
     (ROOT / "index.html").write_text(
-        page("", "", "Beginner programming courses in Python, C, C++, Java and Bash: the same lessons in every language, with exercises you can run on the page.",
+        page("", "", "Beginner courses in Python, C, Java, Bash, Rust, Fortran, R, MATLAB, Mathematica and SQL: short lessons with exercises and solutions.",
              ["guides.js", "series.js", "lessons.js", "compare.js", "shared/core.js", "shared/py/worker.js", "shared/py/runner.js", "shared/run.js", "shared/hub.js"], "."), encoding="utf-8")
 
 

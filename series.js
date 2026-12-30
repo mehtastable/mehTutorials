@@ -1,5 +1,5 @@
 // The cross-language series: one idea per lesson, shown in every language.
-// Python, C, Java and Bash code comes from the guides' own lessons with the same id (lessons.js, generated).
+// Code for every language except C++ comes from the guides' own lessons with the same id (lessons.js, generated).
 // Here: the idea itself, what to notice, and the C++ version. To add a lesson, add it to each guide's
 // 0-foundations.js with the same id, then add an item here and run tools/run_examples.py.
 window.SERIES = [
@@ -11,6 +11,7 @@ window.SERIES = [
     "C, C++ and Java begin at main and end statements with semicolons. Python needs neither.",
     "Java puts everything inside a class, even a one-line program.",
     "Bash is the language of the terminal itself: each line of a script is a command you could also type by hand.",
+    "Rust and Fortran are compiled, like C. R, MATLAB and Mathematica run line by line, like Python, and show a line's result even without a print.",
   ],
   cpp: String.raw`#include <iostream>
 
@@ -26,9 +27,10 @@ int main()
   idea: "A variable is a name for a value, so you can use it again and change it.",
   notice: [
     "C, C++ and Java want the type up front (int, double). Python works it out and lets the same name hold a different type later.",
-    "7 / 2 is 3.5 in Python but 3 in C, C++, Java and Bash, because dividing two whole numbers drops the decimals there.",
+    "7 / 2 is 3.5 in Python, R and MATLAB, but 3 in C, C++, Java, Bash, Rust and Fortran, because dividing two whole numbers drops the decimals there. Mathematica keeps the exact fraction.",
     "An uninitialized local variable holds garbage in C and C++. Java refuses to compile code that reads one, and Python raises an error.",
     "Bash variables are all text, take no spaces around =, and need a $ when you use them. It only does whole-number math, so decimals go to awk.",
+    "In Rust a variable can't change unless you write mut. Everywhere else it can.",
   ],
   cpp: String.raw`#include <iostream>
 #include <string>
@@ -57,6 +59,8 @@ int main()
     "Python spells out and, or, not. C, C++ and Java use &&, || and !.",
     "A number can be a condition in Python, C and C++ (0 is false). Java only accepts a real true or false.",
     "Bash tests go inside [[ ]] with words such as -gt for greater than, and the block ends with fi.",
+    "Fortran and MATLAB close a block with end. Not equal is /= in Fortran and ~= in MATLAB.",
+    "In Mathematica, If and Which are functions with commas between their parts.",
   ],
   cpp: String.raw`#include <iostream>
 
@@ -83,8 +87,9 @@ int main()
   idea: "A loop repeats a block, either a known number of times (for) or until something changes (while).",
   notice: [
     "The counting loop is identical in C, C++ and Java. Python counts over range() instead.",
-    "Counting starts at 0 by convention and stops before the limit.",
+    "Python, C, C++, Java and Rust usually count from 0 and stop before the limit. Fortran, R, MATLAB and Mathematica usually count from 1 and include it.",
     "while works the same way everywhere. Only the spelling differs.",
+    "In R, MATLAB and Mathematica you can often skip the loop: sum(1:5) does the same as the second example.",
     "Bash loops over a list of words, which also makes it handy for lists of files.",
   ],
   cpp: String.raw`#include <iostream>
@@ -117,6 +122,8 @@ int main()
     "Order matters in C and C++ (declare before use). In Java, methods in a class can come in any order.",
     "Java calls them methods, because every one belongs to a class.",
     "Bash functions read inputs as $1 and $2, and hand back a result by printing it.",
+    "In Rust, R and Mathematica the last value in a function is the result, with no return needed.",
+    "In Fortran and MATLAB you name a result variable and give it a value.",
   ],
   cpp: String.raw`#include <iostream>
 #include <string>
@@ -145,9 +152,10 @@ int main()
   id: "first-lists", title: "Lists & Arrays",
   idea: "Keep many values under one name, reach each by its position, and visit them all with a loop.",
   notice: [
-    "Positions start at 0 in all of them.",
+    "The first position is 0 in Python, C, C++, Java, Bash and Rust, but 1 in Fortran, R, MATLAB and Mathematica.",
     "Python lists, C++ vectors and Java ArrayLists can grow. A C array has a fixed size and doesn't know how long it is.",
-    "Going past the end raises an error in Python and Java. In C, and with [ ] in C++, nothing stops you: it's a silent bug.",
+    "Fortran, R, MATLAB and Mathematica do math on a whole list at once: temps * 2 doubles every item.",
+    "Going past the end raises an error in Python, Java, Rust and MATLAB. In C, and with [ ] in C++, nothing stops you: it's a silent bug.",
     "Bash arrays can grow too, but reading them needs braces and quotes: \"${xs[@]}\" means every item. The Bash version uses whole numbers.",
   ],
   cpp: String.raw`#include <iostream>

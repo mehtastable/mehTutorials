@@ -32,6 +32,7 @@
   // ── Entry page ──
   const LOCAL = {
     python: ["try.py", "python3 try.py"], c: ["try.c", "gcc -Wall try.c -o try && ./try"], java: ["Main.java", "java Main.java"], bash: ["try.sh", "bash try.sh"],
+    r: ["try.R", "Rscript try.R"], rust: ["try.rs", "rustc try.rs && ./try"], fortran: ["try.f90", "gfortran -Wall try.f90 -o try && ./try"], sql: ["try.sql", "sqlite3 -box < try.sql"],
   };
   // G.open: where to try the code when it can't run on this page, such as an online simulator.
   const openHTML = () => `<p class="try-note">${esc(G.open.note)} ${G.open.links.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")}</p>`;
@@ -68,13 +69,13 @@
       ${e.docs?.length ? `<section class="sec sec-docs"><h2>Docs &amp; sources</h2><ul class="docs">${e.docs.map(([l, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a></li>`).join("")}</ul></section>` : ""}
       ${e.see?.length ? `<p class="see">See also: ${e.see.map(s => `<a href="#${s}">${esc(byId[s].title)}</a>`).join(" · ")}</p>` : ""}
       ${e.ref?.length ? `<p class="see">Look it up in ${esc(SITE_NAME)}: ${e.ref.map(r => r.length > 2 ? [`${root}/${r[0]}/index.html#${r[1]}`, r[2]] : [`${REF}index.html#${r[0]}`, r[1]]).map(([url, t]) => `<a href="${url}">${esc(t)}${own ? "" : " ↗"}</a>`).join(" · ")}</p>` : ""}
-      ${own ? "" : `<p class="see">Same lesson, other languages: <a href="${root}/index.html#lesson/${e.id}">see it side by side</a></p>`}
+      ${own || G.solo ? "" : `<p class="see">Same lesson, other languages: <a href="${root}/index.html#lesson/${e.id}">see it side by side</a></p>`}
       <nav class="pager" aria-label="Previous and next"><span>${prev ? `<a href="#${prev.id}"><small>← Previous</small>${esc(prev.title)}</a>` : ""}</span><span style="text-align:right">${next ? `<a href="#${next.id}"><small>Next →</small>${esc(next.title)}</a>` : ""}</span></nav>
     </article>`;
     highlight(main);
     main.querySelector(".copy-btn").onclick = ev => copy(e.code, ev.currentTarget);
     const tryHost = main.querySelector(".try-host");
-    if (tryHost) mountExercise(tryHost, langOf(e), e.id);
+    if (tryHost) mountExercise(tryHost, langOf(e), e.id, e.start);
     const run = main.querySelector("button.run-open-btn");
     if (run) run.onclick = () => {
       const host = main.querySelector(".runner-host"), pre = main.querySelector(".code-wrap > pre");
@@ -104,7 +105,7 @@
         <div class="hero-actions">${next ? `<a class="btn primary" href="#${next.id}">Start lesson 1</a>` : ""}${isPy ? `<a class="btn ghost" href="#playground">Playground</a>` : ""}<a class="btn ghost" href="${COURSES}">All courses</a></div></section>
       <h2>Lessons</h2><p class="lead">New to ${esc(G.name)}? Do these in order. Each one is short and ends with an exercise.</p>
       <ol class="workflow lessons">${ENTRIES.map(e => `<li><a href="#${e.id}"><i>${e.lesson}</i><b>${esc(e.title)}</b><span>${esc(e.sum)}</span></a></li>`).join("")}</ol>
-      ${G.tools ? `<h2>What to write your code in</h2><p class="lead">You can do every lesson on this page. To work on your own computer, pick one:</p><div class="scroll"><table class="guide"><tr><th>Program</th><th>Good to know</th></tr>${G.tools.map(([n, u, d]) => `<tr><td><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a></td><td>${esc(d)}</td></tr>`).join("")}</table></div><p class="lead" style="margin-top:12px">More about each one: <a href="${SITE("mehReference")}ides/index.html">IDEs in meh.Reference</a>.</p>` : ""}
+      ${G.tools ? `<h2>What to write your code in</h2><p class="lead">${G.open ? "The lessons show the code and its output. To run it yourself, pick one:" : "You can do every lesson on this page. To work on your own computer, pick one:"}</p><div class="scroll"><table class="guide"><tr><th>Program</th><th>Good to know</th></tr>${G.tools.map(([n, u, d]) => `<tr><td><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a></td><td>${esc(d)}</td></tr>`).join("")}</table></div><p class="lead" style="margin-top:12px">More about each one: <a href="${SITE("mehReference")}ides/index.html">IDEs in meh.Reference</a>.</p>` : ""}
       <p class="lookup">${own ? `Ready for more? <a href="${REF}index.html">${esc(SITE_NAME)}</a> ${esc(G.site.more || "has every method, with examples.")}` : `Just need the syntax? <a href="${REF}index.html">Open the ${esc(G.name)} cheat sheet in meh.Reference</a>.`}</p>
       <p class="footnote">${esc(G.footnote)}</p></div>`;
     title("");

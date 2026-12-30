@@ -14,9 +14,10 @@ window.MT = (function () {
   const LANG = {
     python: { name: "Python", hl: "python", ext: "py" }, c: { name: "C", hl: "c", ext: "c" },
     cpp: { name: "C++", hl: "cpp", ext: "cpp" }, java: { name: "Java", hl: "java", ext: "java" },
-    bash: { name: "Bash", hl: "bash", ext: "sh" }, arduino: { name: "Arduino sketch", hl: "cpp", ext: "ino" }, verilog: { name: "SystemVerilog", hl: "verilog", ext: "sv" }, text: { name: "Text", hl: "plaintext", ext: "txt" },
+    bash: { name: "Bash", hl: "bash", ext: "sh" }, rust: { name: "Rust", hl: "rust", ext: "rs" }, fortran: { name: "Fortran", hl: "fortran", ext: "f90" },
+    r: { name: "R", hl: "r", ext: "R" }, matlab: { name: "MATLAB", hl: "matlab", ext: "m" }, mathematica: { name: "Mathematica", hl: "wolfram", ext: "wl" },
+    sql: { name: "SQL", hl: "sql", ext: "sql" }, arduino: { name: "Arduino sketch", hl: "cpp", ext: "ino" }, verilog: { name: "SystemVerilog", hl: "verilog", ext: "sv" }, text: { name: "Text", hl: "plaintext", ext: "txt" },
   };
-  const GUIDES = window.GUIDES || [];
   // The lookup sites (meh.Reference, meh.DataScience) are neighbors, both on GitHub Pages and in the projects folder.
   const SITE = name => `${root}/../${name}/`, REF = SITE("mehReference");
   const OWN = window.GUIDE?.site || {
@@ -29,7 +30,6 @@ window.MT = (function () {
     <button id="menu-btn" class="icon-btn" aria-label="Toggle menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     <a class="brand-lockup" href="${root}/index.html" aria-label="${OWN.name} home"><img src="${root}/${OWN.logo}" alt="${OWN.name}" width="${OWN.width}" height="38"></a>
     <div class="topbar-right">
-      ${GUIDES.map(g => `<a class="top-link${g.id === guide ? " here" : ""}" href="${root}/${g.id}/index.html"${g.id === guide ? ' aria-current="page"' : ""}>${esc(g.name)}</a>`).join("")}
       ${OWN.links.map(([label, url]) => `<a class="top-link" href="${url}">${esc(label)}</a>`).join("")}
       <a class="top-link wide" href="https://mehtastable.github.io/">mehtastable ↗</a>
       <div class="appearance">
@@ -111,6 +111,9 @@ window.MT = (function () {
     c: { language: "c", id: "cg133", options: "-std=c17 -Wall -Wextra -pthread -lm" },
     cpp: { language: "c++", id: "g133", options: "-std=c++23 -Wall -Wextra -pthread" },
     java: { language: "java", id: "java2102", options: "" },
+    rust: { language: "rust", id: "r1970", options: "--edition 2024" },
+    // gfortran warns about its own code for allocatable arrays, which would only confuse, so that warning is off
+    fortran: { language: "fortran", id: "gfortran133", options: "-std=f2018 -Wall -Wextra -Wno-uninitialized -Wno-maybe-uninitialized" },
   };
   function explorerURL(lang, code) {
     const c = CE[lang];
