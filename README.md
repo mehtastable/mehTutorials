@@ -1,6 +1,6 @@
 # meh.Tutorials
 
-Beginner courses in programming, math, statistics and databases. Each lesson teaches one idea with a small program, then gives you an exercise to try on the page and a solution. Every course except SQL has the same lessons in the same order, so once you know an idea in one language you can see it in the others.
+Courses from zero in programming, math, statistics and databases. Each lesson teaches one idea with a small program, then gives you an exercise to try on the page and a solution. Every course except SQL has the same lessons in the same order, so once you know an idea in one language you can see it in the others.
 
 To look up syntax you already know, use [meh.Reference](https://github.com/mehtastable/mehReference) instead.
 
@@ -16,13 +16,18 @@ Every example is a complete program that was run, and the output shown is the re
 | Java | `java/` |
 | Bash | `bash/` |
 | Rust | `rust/` |
-| SQL (its own 8 lessons) | `sql/` |
+| SQL (its own 14 lessons) | `sql/` |
 | R | `r/` |
 | MATLAB | `matlab/` |
 | Mathematica | `mathematica/` |
 | Fortran | `fortran/` |
 
-The lessons: first program, variables, decisions, loops, functions, lists, and a small project. `index.html#compare` has 12 everyday tasks solved in Python, C, C++, Java and Bash, for after the lessons.
+Every course has two parts so far:
+
+1. **Basics** (`content/0-foundations.js`): first program, variables, decisions, loops, functions, lists, and a small project.
+2. **Next steps** (`content/1-next-steps.js`): looking things up by name, text, files, errors, your own types, sorting, and a bigger project. In SQL: text and dates, subqueries, WITH, window functions, design, and a bigger project.
+
+`index.html#compare` has 18 everyday tasks solved in Python, C, C++, Java, Bash and Rust, for after the lessons.
 
 Finished lessons are remembered in your browser. Nothing is sent anywhere.
 
@@ -46,11 +51,12 @@ Optional: move `tools/check-workflow.yml` to `.github/workflows/check.yml` to re
 
 ## Add things
 
-**A lesson:** add an entry with the same `id` and `lesson` number to every language's `content/0-foundations.js` (except `sql/`). Then add the idea, what to notice, and the C++ version to `series.js`.
+**A lesson:** add an entry with the same `id` and `lesson` number to every language's content file for that part (except `sql/`). Then add the idea, what to notice, and the C++ version to `series.js`.
 
 | Field | What it is |
 |---|---|
 | `id`, `lesson`, `title`, `tags`, `sum` | URL slug, position in the course, name, topic words, one or two sentences |
+| `part` | Only on the first lesson of a new part: its heading. Same in `series.js` |
 | `steps` | The step-by-step help |
 | `syn` | Rows of `[code, meaning]` |
 | `code` | A complete program, in ``String.raw`...` `` so backslashes stay as typed. In Bash use ``sh`...` `` and write `§{x}` for `${x}` |
@@ -61,6 +67,8 @@ Optional: move `tools/check-workflow.yml` to `.github/workflows/check.yml` to re
 | `norun`, `desktop` | Why it can't be tested; `true` to leave out the editor |
 
 **Learn more:** the list on each course's first page is `more` in its `guide.js`: `[name, url, what it is]`. In `gotchas`, write `["the claim", "name of the source", "url"]` to link a source next to a claim.
+
+**A part:** make `content/2-<name>.js` in each language, give its first lesson a `part`, and run `python3 tools/new_guide.py --pages`.
 
 **An everyday task:** add an item to `compare.js`. The runner fails if the languages don't print the same thing.
 

@@ -21,5 +21,17 @@ window.OUTPUTS = {
  "sql-change": "id  name  water_days\n--  ----  ----------\n1   Fern  4\n3   Ivy   7",
  "sql-change~solution": "id  name    water_days\n--  ------  ----------\n1   Fern    3\n2   Cactus  30\n3   Mint    2",
  "sql-project": "name  sales  spent  label\n----  -----  -----  ------------\nBen   1      27.6   new\nAna   2      7.7    regular\nCy    0      0      no sales yet",
- "sql-project~solution": "average  largest\n-------  -------\n11.77    27.6"
+ "sql-project~solution": "average  largest\n-------  -------\n11.77    27.6",
+ "sql-case": "day         item     size\n----------  -------  -----\n2026-02-03  KNOB     small\n2026-02-10  RED LED  small\n2026-02-21  UNO R3   big\n\nmonth    sales  total\n-------  -----  -----\n2026-01  2      34.1\n2026-02  3      30.8",
+ "sql-case~solution": "item     total  price_label\n-------  -----  -----------\nKnob     1.2    cheap\nRed LED  2      cheap\nESP32    6.5    normal\nUno R3   27.6   expensive\nUno R3   27.6   expensive",
+ "sql-subquery": "item    total\n------  -----\nUno R3  27.6\nUno R3  27.6\n\nname\n----\nAna\nBen\n\nname\n----\nCy",
+ "sql-subquery~solution": "item    day         total\n------  ----------  -----\nUno R3  2026-01-20  27.6\nUno R3  2026-02-21  27.6",
+ "sql-with": "name  spent  compared\n----  -----  --------\nAna   35.3   above\nBen   29.6   below",
+ "sql-with~solution": "month    total\n-------  -----\n2026-01  34.1",
+ "sql-window": "day         item     total  running\n----------  -------  -----  -------\n2026-01-05  ESP32    6.5    6.5\n2026-01-20  Uno R3   27.6   34.1\n2026-02-03  Knob     1.2    35.3\n2026-02-10  Red LED  2      37.3\n2026-02-21  Uno R3   27.6   64.9\n\nname  item    total\n----  ------  -----\nAna   Uno R3  27.6\nBen   Uno R3  27.6",
+ "sql-window~solution": "day         total  place\n----------  -----  -----\n2026-01-20  27.6   1\n2026-02-21  27.6   1\n2026-01-05  6.5    3\n2026-02-10  2      4\n2026-02-03  1.2    5",
+ "sql-design": "name  title       grade\n----  ----------  -----\nAna   Circuits    91\nAna   Statistics  84\nBen   Circuits    78\n\nafter_delete\n------------\n0\n\nafter_rollback\n--------------\n3",
+ "sql-design~solution": "id  title  pages\n--  -----  -----\n1   Dune   412\n2   Emma   474",
+ "sql-project2": "month    sales  total  change  best_customer\n-------  -----  -----  ------  -------------\n2026-01  2      34.1   NULL    Ben\n2026-02  3      30.8   -3.3    Ana",
+ "sql-project2~solution": "name  sales  last_sale\n----  -----  ----------\nAna   3      2026-02-21\nBen   2      2026-02-10\nCy    0      never"
 };

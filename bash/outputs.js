@@ -19,5 +19,19 @@ window.OUTPUTS = {
  "first-lists": "first: 21 last: 24\n23 is warm\n24 is warm\naverage: 21.75",
  "first-lists~solution": "9",
  "first-project": "Temperature report\n1: 18 cold\n2: 22 ok\n3: 27 hot\n4: 21 ok\naverage: 22.0",
- "first-project~solution": "hot readings: 1"
+ "first-project~solution": "hot readings: 1",
+ "next-lookup": "mcu: 3\nno relay\ncap 12\nfan 5\nled 35\nmcu 3\nkinds of parts: 4",
+ "next-lookup~solution": "a 3\nb 1\nn 2",
+ "next-text": "[Temp=21.5] has 9 characters\nTEMP=21.5\nname: Temp\none more: 22.5\nTemperature=21.5\nred-green-blue",
+ "next-text~solution": "AL",
+ "next-files": "read 21.5\nread 23.0\nread 19.5\nlines: 3 sum: 64",
+ "next-files~solution": "lines: 5\nlargest: 9",
+ "next-errors": "ok: 21.5\nskipped: n/a\nok: 19\nthere is no missing.txt\nstill running",
+ "next-errors~solution": "2.5\ncan't divide by zero",
+ "next-types": "kitchen 21.5 ok\noven 180.0 HIGH\nkitchen is now HIGH",
+ "next-types~solution": "12",
+ "next-sort": "sorted:\n19.0\n21.5\n23.0\n26.5\nlargest first:\n26.5\n23.0\n21.5\n19.0\ncellar 14\nkitchen 21\nattic 27\nabove 20:\nkitchen\nattic\nhottest: attic",
+ "next-sort~solution": "fig\npear\nmelon\nbanana",
+ "next-project": "line 4 skipped: oops\nattic: 28.0 HIGH (2 readings)\nkitchen: 22.0 ok (2 readings)",
+ "next-project~solution": "highest: 29.0 in the attic"
 };

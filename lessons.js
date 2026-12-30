@@ -426,5 +426,432 @@ window.LESSONS = {
    "code": "#include <iostream>\n#include <string>\n#include <vector>\n\ndouble average(const std::vector<double>& values)   // const&: read it without copying\n{\n    double sum = 0;\n    for (double v : values) {\n        sum += v;\n    }\n    return sum / values.size();\n}\n\nstd::string label(double temp)\n{\n    if (temp >= 25) {\n        return \"hot\";\n    }\n    if (temp >= 20) {\n        return \"ok\";\n    }\n    return \"cold\";\n}\n\nint main()\n{\n    std::vector<double> readings{18.5, 22.0, 26.5, 21.0};\n\n    std::cout << \"Temperature report\\n\";\n    int number = 1;\n    for (double temp : readings) {\n        std::cout << number << \": \" << temp << ' ' << label(temp) << '\\n';\n        number++;\n    }\n    std::cout << \"average: \" << average(readings) << '\\n';\n}",
    "out": "Temperature report\n1: 18.5 cold\n2: 22 ok\n3: 26.5 hot\n4: 21 ok\naverage: 22"
   }
+ },
+ "next-lookup": {
+  "bash": {
+   "guide": "bash",
+   "code": "#!/usr/bin/env bash\ndeclare -A stock=([led]=40 [cap]=12 [mcu]=3)\n\necho \"mcu: ${stock[mcu]}\"\nstock[fan]=5                            # add a new one\nstock[led]=$((stock[led] - 5))          # change one\n\nif [[ -n \"${stock[relay]:-}\" ]]; then\n    echo \"relay: ${stock[relay]}\"\nelse\n    echo \"no relay\"\nfi\n\nfor part in \"${!stock[@]}\"; do\n    echo \"$part ${stock[$part]}\"\ndone | sort\necho \"kinds of parts: ${#stock[@]}\"",
+   "out": "mcu: 3\nno relay\ncap 12\nfan 5\nled 35\nmcu 3\nkinds of parts: 4",
+   "task": "Count how many times each letter appears in the word banana, and print each letter with its count."
+  },
+  "c": {
+   "guide": "cpp",
+   "code": "#include <stdio.h>\n#include <string.h>\n\n/* Position of name in the list, or -1 */\nint find(const char *names[], int n, const char *name)\n{\n    for (int i = 0; i < n; i++) {\n        if (strcmp(names[i], name) == 0) {\n            return i;\n        }\n    }\n    return -1;\n}\n\nint main(void)\n{\n    const char *names[10] = {\"led\", \"cap\", \"mcu\"};   /* room for 10 */\n    int counts[10] = {40, 12, 3};\n    int n = 3;                                       /* used so far */\n\n    printf(\"mcu: %d\\n\", counts[find(names, n, \"mcu\")]);\n\n    names[n] = \"fan\";                                /* add a new one */\n    counts[n] = 5;\n    n++;\n    counts[find(names, n, \"led\")] -= 5;              /* change one */\n\n    if (find(names, n, \"relay\") == -1) {\n        printf(\"no relay\\n\");\n    }\n\n    for (int i = 0; i < n; i++) {\n        printf(\"%s %d\\n\", names[i], counts[i]);\n    }\n    printf(\"kinds of parts: %d\\n\", n);\n    return 0;\n}",
+   "out": "mcu: 3\nno relay\nled 35\ncap 12\nmcu 3\nfan 5\nkinds of parts: 4",
+   "task": "Count how many times each letter appears in the word banana, and print each letter with its count."
+  },
+  "fortran": {
+   "guide": "fortran",
+   "code": "program lookup\n    implicit none\n    character(len=8), allocatable :: names(:)\n    integer, allocatable :: counts(:)\n    integer :: i\n\n    names = [character(len=8) :: \"led\", \"cap\", \"mcu\"]\n    counts = [40, 12, 3]\n\n    i = findloc(names, \"mcu\", dim=1)\n    print '(a, i0)', \"mcu: \", counts(i)\n\n    names = [character(len=8) :: names, \"fan\"]      ! add a new one\n    counts = [counts, 5]\n    i = findloc(names, \"led\", dim=1)\n    counts(i) = counts(i) - 5                       ! change one\n\n    if (findloc(names, \"relay\", dim=1) == 0) then\n        print '(a)', \"no relay\"\n    end if\n\n    do i = 1, size(names)\n        print '(a, a, i0)', trim(names(i)), \" \", counts(i)\n    end do\n    print '(a, i0)', \"kinds of parts: \", size(names)\nend program lookup",
+   "out": "mcu: 3\nno relay\nled 35\ncap 12\nmcu 3\nfan 5\nkinds of parts: 4",
+   "task": "Count how many times each letter appears in the word banana, and print each letter with its count."
+  },
+  "java": {
+   "guide": "java",
+   "code": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Map<String, Integer> stock = new TreeMap<>();\n        stock.put(\"led\", 40);\n        stock.put(\"cap\", 12);\n        stock.put(\"mcu\", 3);\n\n        System.out.println(\"mcu: \" + stock.get(\"mcu\"));\n        stock.put(\"fan\", 5);                            // add a new one\n        stock.put(\"led\", stock.get(\"led\") - 5);         // change one\n\n        if (stock.containsKey(\"relay\")) {\n            System.out.println(\"relay: \" + stock.get(\"relay\"));\n        } else {\n            System.out.println(\"no relay\");\n        }\n\n        for (String part : stock.keySet()) {\n            System.out.println(part + \" \" + stock.get(part));\n        }\n        System.out.println(\"kinds of parts: \" + stock.size());\n    }\n}",
+   "out": "mcu: 3\nno relay\ncap 12\nfan 5\nled 35\nmcu 3\nkinds of parts: 4",
+   "task": "Count how many times each letter appears in the word banana, and print each letter with its count."
+  },
+  "mathematica": {
+   "guide": "mathematica",
+   "code": "stock = <|\"led\" -> 40, \"cap\" -> 12, \"mcu\" -> 3|>;\nPrint[\"mcu: \", stock[\"mcu\"]]\n\nstock = Append[stock, \"fan\" -> 5];                   (* add a new one *)\nstock = Append[stock, \"led\" -> stock[\"led\"] - 5];    (* change one *)\n\nIf[MemberQ[Keys[stock], \"relay\"],\n  Print[\"relay: \", stock[\"relay\"]],\n  Print[\"no relay\"]\n]\n\nDo[Print[part, \" \", stock[part]], {part, Keys[stock]}]\nPrint[\"kinds of parts: \", Length[stock]]",
+   "out": "mcu: 3\nno relay\nled 35\ncap 12\nmcu 3\nfan 5\nkinds of parts: 4",
+   "task": "Count how many times each letter appears in the word banana, and print each letter with its count."
+  },
+  "matlab": {
+   "guide": "matlab",
+   "code": "stock = containers.Map();\nstock('led') = 40;\nstock('cap') = 12;\nstock('mcu') = 3;\n\nfprintf('mcu: %d\\n', stock('mcu'))\nstock('fan') = 5;                       % add a new one\nstock('led') = stock('led') - 5;        % change one\n\nif isKey(stock, 'relay')\n    fprintf('relay: %d\\n', stock('relay'))\nelse\n    disp('no relay')\nend\n\nnames = keys(stock);\nfor i = 1:numel(names)\n    fprintf('%s %d\\n', names{i}, stock(names{i}))\nend\nfprintf('kinds of parts: %d\\n', stock.Count)",
+   "out": "mcu: 3\nno relay\ncap 12\nfan 5\nled 35\nmcu 3\nkinds of parts: 4",
+   "task": "Count how many times each letter appears in the word banana, and print each letter with its count."
+  },
+  "python": {
+   "guide": "python",
+   "code": "stock = {\"led\": 40, \"cap\": 12, \"mcu\": 3}\n\nprint(\"mcu:\", stock[\"mcu\"])\nstock[\"fan\"] = 5                # add a new one\nstock[\"led\"] -= 5               # change one\n\nif \"relay\" in stock:\n    print(\"relay:\", stock[\"relay\"])\nelse:\n    print(\"no relay\")\n\nfor part, count in stock.items():\n    print(part, count)\nprint(\"kinds of parts:\", len(stock))",
+   "out": "mcu: 3\nno relay\nled 35\ncap 12\nmcu 3\nfan 5\nkinds of parts: 4",
+   "task": "Count how many times each letter appears in the word banana, and print each letter with its count."
+  },
+  "r": {
+   "guide": "r",
+   "code": "stock <- c(led = 40, cap = 12, mcu = 3)\n\ncat(\"mcu:\", stock[[\"mcu\"]], \"\\n\")\nstock[\"fan\"] <- 5                       # add a new one\nstock[\"led\"] <- stock[[\"led\"]] - 5      # change one\n\nif (\"relay\" %in% names(stock)) {\n  cat(\"relay:\", stock[[\"relay\"]], \"\\n\")\n} else {\n  cat(\"no relay\\n\")\n}\n\nfor (part in names(stock)) {\n  cat(part, stock[[part]], \"\\n\")\n}\ncat(\"kinds of parts:\", length(stock), \"\\n\")",
+   "out": "mcu: 3 \nno relay\nled 35 \ncap 12 \nmcu 3 \nfan 5 \nkinds of parts: 4",
+   "task": "Count how many times each letter appears in the word banana, and print each letter with its count."
+  },
+  "rust": {
+   "guide": "rust",
+   "code": "use std::collections::BTreeMap;\n\nfn main() {\n    let mut stock = BTreeMap::from([(\"led\", 40), (\"cap\", 12), (\"mcu\", 3)]);\n\n    println!(\"mcu: {}\", stock[\"mcu\"]);\n    stock.insert(\"fan\", 5); // add a new one\n    *stock.get_mut(\"led\").unwrap() -= 5; // change one\n\n    if let Some(count) = stock.get(\"relay\") {\n        println!(\"relay: {count}\");\n    } else {\n        println!(\"no relay\");\n    }\n\n    for (part, count) in &stock {\n        println!(\"{part} {count}\");\n    }\n    println!(\"kinds of parts: {}\", stock.len());\n}",
+   "out": "mcu: 3\nno relay\ncap 12\nfan 5\nled 35\nmcu 3\nkinds of parts: 4",
+   "task": "Count how many times each letter appears in the word banana, and print each letter with its count."
+  },
+  "cpp": {
+   "guide": "cpp",
+   "code": "#include <iostream>\n#include <map>\n#include <string>\n\nint main()\n{\n    std::map<std::string, int> stock{{\"led\", 40}, {\"cap\", 12}, {\"mcu\", 3}};\n\n    std::cout << \"mcu: \" << stock[\"mcu\"] << '\\n';\n    stock[\"fan\"] = 5;               // add a new one\n    stock[\"led\"] -= 5;              // change one\n\n    if (stock.contains(\"relay\")) {\n        std::cout << \"relay: \" << stock[\"relay\"] << '\\n';\n    } else {\n        std::cout << \"no relay\\n\";\n    }\n\n    for (const auto& [part, count] : stock) {\n        std::cout << part << ' ' << count << '\\n';\n    }\n    std::cout << \"kinds of parts: \" << stock.size() << '\\n';\n}",
+   "out": "mcu: 3\nno relay\ncap 12\nfan 5\nled 35\nmcu 3\nkinds of parts: 4"
+  }
+ },
+ "next-text": {
+  "bash": {
+   "guide": "bash",
+   "code": "#!/usr/bin/env bash\nraw=\"  Temp=21.5  \"\nread -r clean <<< \"$raw\"                # removes spaces at both ends\necho \"[$clean] has ${#clean} characters\"\necho \"$clean\" | tr 'a-z' 'A-Z'\n\nif [[ $clean == *=* ]]; then\n    name=\"${clean%%=*}\"                  # everything before the first =\n    value=\"${clean#*=}\"                  # everything after it\n    echo \"name: $name\"\n    echo \"one more: $(awk -v v=\"$value\" 'BEGIN { print v + 1 }')\"\nfi\n\necho \"${clean/Temp/Temperature}\"\ncolors=\"red green blue\"\necho \"${colors// /-}\"                    # // replaces every space",
+   "out": "[Temp=21.5] has 9 characters\nTEMP=21.5\nname: Temp\none more: 22.5\nTemperature=21.5\nred-green-blue",
+   "task": "From the text 'ada lovelace', print the initials in capitals: AL."
+  },
+  "c": {
+   "guide": "cpp",
+   "code": "#include <ctype.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void)\n{\n    char raw[] = \"  Temp=21.5  \";\n\n    char *clean = raw;\n    while (isspace((unsigned char)*clean)) {     /* skip spaces at the start */\n        clean++;\n    }\n    size_t len = strlen(clean);\n    while (len > 0 && isspace((unsigned char)clean[len - 1])) {\n        len--;\n    }\n    clean[len] = '\\0';                           /* cut off the ones at the end */\n    printf(\"[%s] has %zu characters\\n\", clean, strlen(clean));\n\n    for (size_t i = 0; i < len; i++) {\n        putchar(toupper((unsigned char)clean[i]));\n    }\n    putchar('\\n');\n\n    char *equals = strchr(clean, '=');\n    if (equals != NULL) {\n        *equals = '\\0';                          /* split into two texts */\n        printf(\"name: %s\\n\", clean);\n        printf(\"one more: %.1f\\n\", strtod(equals + 1, NULL) + 1);\n    }\n\n    char joined[40];\n    snprintf(joined, sizeof joined, \"%s-%s-%s\", \"red\", \"green\", \"blue\");\n    printf(\"%s\\n\", joined);\n    return 0;\n}",
+   "out": "[Temp=21.5] has 9 characters\nTEMP=21.5\nname: Temp\none more: 22.5\nred-green-blue",
+   "task": "From the text 'ada lovelace', print the initials in capitals: AL."
+  },
+  "fortran": {
+   "guide": "fortran",
+   "code": "program text\n    implicit none\n    character(len=*), parameter :: raw = \"  Temp=21.5  \"\n    character(len=:), allocatable :: clean\n    real :: value\n    integer :: cut\n\n    clean = trim(adjustl(raw))\n    print '(a, a, a, i0, a)', \"[\", clean, \"] has \", len(clean), \" characters\"\n    print '(a)', upper(clean)\n\n    cut = index(clean, \"=\")\n    if (cut > 0) then\n        print '(a, a)', \"name: \", clean(1:cut-1)\n        read(clean(cut+1:), *) value                ! text to number\n        print '(a, f0.1)', \"one more: \", value + 1\n    end if\n\n    print '(a)', \"red\" // \"-\" // \"green\" // \"-\" // \"blue\"\n\ncontains\n\n    function upper(s) result(big)                   ! Fortran has none built in\n        character(len=*), intent(in) :: s\n        character(len=len(s)) :: big\n        integer :: i\n        do i = 1, len(s)\n            if (s(i:i) >= \"a\" .and. s(i:i) <= \"z\") then\n                big(i:i) = achar(iachar(s(i:i)) - 32)\n            else\n                big(i:i) = s(i:i)\n            end if\n        end do\n    end function upper\n\nend program text",
+   "out": "[Temp=21.5] has 9 characters\nTEMP=21.5\nname: Temp\none more: 22.5\nred-green-blue",
+   "task": "From the text 'ada lovelace', print the initials in capitals: AL."
+  },
+  "java": {
+   "guide": "java",
+   "code": "public class Main {\n    public static void main(String[] args) {\n        String raw = \"  Temp=21.5  \";\n        String clean = raw.strip();\n        System.out.println(\"[\" + clean + \"] has \" + clean.length() + \" characters\");\n        System.out.println(clean.toUpperCase());\n\n        if (clean.contains(\"=\")) {\n            String[] parts = clean.split(\"=\");\n            System.out.println(\"name: \" + parts[0]);\n            System.out.println(\"one more: \" + (Double.parseDouble(parts[1]) + 1));\n        }\n\n        System.out.println(clean.replace(\"Temp\", \"Temperature\"));\n        System.out.println(String.join(\"-\", \"red\", \"green\", \"blue\"));\n    }\n}",
+   "out": "[Temp=21.5] has 9 characters\nTEMP=21.5\nname: Temp\none more: 22.5\nTemperature=21.5\nred-green-blue",
+   "task": "From the text 'ada lovelace', print the initials in capitals: AL."
+  },
+  "mathematica": {
+   "guide": "mathematica",
+   "code": "raw = \"  Temp=21.5  \";\nclean = StringTrim[raw];\nPrint[\"[\", clean, \"] has \", StringLength[clean], \" characters\"]\nPrint[ToUpperCase[clean]]\n\nIf[StringContainsQ[clean, \"=\"],\n  parts = StringSplit[clean, \"=\"];\n  Print[\"name: \", parts[[1]]];\n  Print[\"one more: \", ToExpression[parts[[2]]] + 1]\n]\n\nPrint[StringReplace[clean, \"Temp\" -> \"Temperature\"]]\nPrint[StringRiffle[{\"red\", \"green\", \"blue\"}, \"-\"]]",
+   "out": "[Temp=21.5] has 9 characters\nTEMP=21.5\nname: Temp\none more: 22.5\nTemperature=21.5\nred-green-blue",
+   "task": "From the text 'ada lovelace', print the initials in capitals: AL."
+  },
+  "matlab": {
+   "guide": "matlab",
+   "code": "raw = '  Temp=21.5  ';\nclean = strtrim(raw);\nfprintf('[%s] has %d characters\\n', clean, length(clean))\ndisp(upper(clean))\n\nif any(clean == '=')\n    parts = strsplit(clean, '=');\n    fprintf('name: %s\\n', parts{1})\n    fprintf('one more: %.1f\\n', str2double(parts{2}) + 1)\nend\n\ndisp(strrep(clean, 'Temp', 'Temperature'))\ndisp(strjoin({'red', 'green', 'blue'}, '-'))",
+   "out": "[Temp=21.5] has 9 characters\nTEMP=21.5\nname: Temp\none more: 22.5\nTemperature=21.5\nred-green-blue",
+   "task": "From the text 'ada lovelace', print the initials in capitals: AL."
+  },
+  "python": {
+   "guide": "python",
+   "code": "raw = \"  Temp=21.5  \"\nclean = raw.strip()\nprint(f\"[{clean}] has {len(clean)} characters\")\nprint(clean.upper())\n\nif \"=\" in clean:\n    name, value = clean.split(\"=\")\n    print(\"name:\", name)\n    print(\"one more:\", float(value) + 1)\n\nprint(clean.replace(\"Temp\", \"Temperature\"))\nprint(\"-\".join([\"red\", \"green\", \"blue\"]))",
+   "out": "[Temp=21.5] has 9 characters\nTEMP=21.5\nname: Temp\none more: 22.5\nTemperature=21.5\nred-green-blue",
+   "task": "From the text 'ada lovelace', print the initials in capitals: AL."
+  },
+  "r": {
+   "guide": "r",
+   "code": "raw <- \"  Temp=21.5  \"\nclean <- trimws(raw)\ncat(\"[\", clean, \"] has \", nchar(clean), \" characters\\n\", sep = \"\")\ncat(toupper(clean), \"\\n\")\n\nif (grepl(\"=\", clean)) {\n  parts <- strsplit(clean, \"=\")[[1]]\n  cat(\"name:\", parts[1], \"\\n\")\n  cat(\"one more:\", as.numeric(parts[2]) + 1, \"\\n\")\n}\n\ncat(sub(\"Temp\", \"Temperature\", clean), \"\\n\")\ncat(paste(c(\"red\", \"green\", \"blue\"), collapse = \"-\"), \"\\n\")",
+   "out": "[Temp=21.5] has 9 characters\nTEMP=21.5 \nname: Temp \none more: 22.5 \nTemperature=21.5 \nred-green-blue",
+   "task": "From the text 'ada lovelace', print the initials in capitals: AL."
+  },
+  "rust": {
+   "guide": "rust",
+   "code": "fn main() {\n    let raw = \"  Temp=21.5  \";\n    let clean = raw.trim();\n    println!(\"[{clean}] has {} characters\", clean.len());\n    println!(\"{}\", clean.to_uppercase());\n\n    if let Some((name, value)) = clean.split_once('=') {\n        println!(\"name: {name}\");\n        let number: f64 = value.parse().unwrap();\n        println!(\"one more: {}\", number + 1.0);\n    }\n\n    println!(\"{}\", clean.replace(\"Temp\", \"Temperature\"));\n    println!(\"{}\", [\"red\", \"green\", \"blue\"].join(\"-\"));\n}",
+   "out": "[Temp=21.5] has 9 characters\nTEMP=21.5\nname: Temp\none more: 22.5\nTemperature=21.5\nred-green-blue",
+   "task": "From the text 'ada lovelace', print the initials in capitals: AL."
+  },
+  "cpp": {
+   "guide": "cpp",
+   "code": "#include <cctype>\n#include <iostream>\n#include <string>\n\nint main()\n{\n    std::string raw = \"  Temp=21.5  \";\n    auto first = raw.find_first_not_of(' ');\n    auto last = raw.find_last_not_of(' ');\n    std::string clean = raw.substr(first, last - first + 1);\n    std::cout << '[' << clean << \"] has \" << clean.size() << \" characters\\n\";\n\n    std::string big = clean;\n    for (char& c : big) {           // char&: change the letter itself\n        c = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));\n    }\n    std::cout << big << '\\n';\n\n    auto cut = clean.find('=');\n    if (cut != std::string::npos) { // npos means not found\n        std::cout << \"name: \" << clean.substr(0, cut) << '\\n';\n        std::cout << \"one more: \" << std::stod(clean.substr(cut + 1)) + 1 << '\\n';\n        clean.replace(0, cut, \"Temperature\");\n    }\n    std::cout << clean << '\\n';\n}",
+   "out": "[Temp=21.5] has 9 characters\nTEMP=21.5\nname: Temp\none more: 22.5\nTemperature=21.5"
+  }
+ },
+ "next-files": {
+  "bash": {
+   "guide": "bash",
+   "code": "#!/usr/bin/env bash\necho \"21.5\" > temps.txt                 # >  starts a new file\necho \"23.0\" >> temps.txt                # >> adds to the end\necho \"19.5\" >> temps.txt\n\ncount=0\nwhile IFS= read -r line; do\n    echo \"read $line\"\n    count=$((count + 1))\ndone < temps.txt\n\ntotal=$(awk '{ sum += $1 } END { print sum }' temps.txt)\necho \"lines: $count sum: $total\"",
+   "out": "read 21.5\nread 23.0\nread 19.5\nlines: 3 sum: 64",
+   "task": "Write the numbers 4, 9, 2, 7 and 5 to a file, one per line. Then read the file and print how many lines it has and the largest number."
+  },
+  "c": {
+   "guide": "cpp",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void)\n{\n    FILE *f = fopen(\"temps.txt\", \"w\");      /* w: start a new file */\n    if (f == NULL) {\n        perror(\"temps.txt\");\n        return 1;\n    }\n    fprintf(f, \"21.5\\n\");\n    fprintf(f, \"23.0\\n\");\n    fclose(f);\n\n    f = fopen(\"temps.txt\", \"a\");            /* a: add to the end */\n    if (f == NULL) {\n        perror(\"temps.txt\");\n        return 1;\n    }\n    fprintf(f, \"19.5\\n\");\n    fclose(f);\n\n    f = fopen(\"temps.txt\", \"r\");\n    if (f == NULL) {\n        perror(\"temps.txt\");\n        return 1;\n    }\n    char line[80];\n    double total = 0;\n    int count = 0;\n    while (fgets(line, sizeof line, f)) {\n        double value = strtod(line, NULL);\n        printf(\"read %.1f\\n\", value);\n        total += value;\n        count++;\n    }\n    fclose(f);\n    printf(\"lines: %d sum: %.1f\\n\", count, total);\n    return 0;\n}",
+   "out": "read 21.5\nread 23.0\nread 19.5\nlines: 3 sum: 64.0",
+   "task": "Write the numbers 4, 9, 2, 7 and 5 to a file, one per line. Then read the file and print how many lines it has and the largest number."
+  },
+  "fortran": {
+   "guide": "fortran",
+   "code": "program files\n    implicit none\n    integer :: u, ios, count\n    real :: value, total\n\n    open(newunit=u, file=\"temps.txt\", status=\"replace\", action=\"write\")\n    write(u, '(f0.1)') 21.5\n    write(u, '(f0.1)') 23.0\n    close(u)\n\n    open(newunit=u, file=\"temps.txt\", status=\"old\", position=\"append\", action=\"write\")\n    write(u, '(f0.1)') 19.5\n    close(u)\n\n    total = 0\n    count = 0\n    open(newunit=u, file=\"temps.txt\", status=\"old\", action=\"read\")\n    do\n        read(u, *, iostat=ios) value\n        if (ios /= 0) exit                  ! end of the file\n        print '(a, f0.1)', \"read \", value\n        total = total + value\n        count = count + 1\n    end do\n    close(u)\n    print '(a, i0, a, f0.1)', \"lines: \", count, \" sum: \", total\nend program files",
+   "out": "read 21.5\nread 23.0\nread 19.5\nlines: 3 sum: 64.0",
+   "task": "Write the numbers 4, 9, 2, 7 and 5 to a file, one per line. Then read the file and print how many lines it has and the largest number."
+  },
+  "java": {
+   "guide": "java",
+   "code": "import java.io.IOException;\nimport java.nio.file.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Path file = Path.of(\"temps.txt\");\n        Files.writeString(file, \"21.5\\n23.0\\n\");                          // start a new file\n        Files.writeString(file, \"19.5\\n\", StandardOpenOption.APPEND);     // add to the end\n\n        double total = 0;\n        int count = 0;\n        for (String line : Files.readAllLines(file)) {\n            double value = Double.parseDouble(line);\n            System.out.println(\"read \" + value);\n            total += value;\n            count++;\n        }\n        System.out.println(\"lines: \" + count + \" sum: \" + total);\n    }\n}",
+   "out": "read 21.5\nread 23.0\nread 19.5\nlines: 3 sum: 64.0",
+   "task": "Write the numbers 4, 9, 2, 7 and 5 to a file, one per line. Then read the file and print how many lines it has and the largest number."
+  },
+  "mathematica": {
+   "guide": "mathematica",
+   "code": "f = OpenWrite[\"temps.txt\"];              (* start a new file *)\nWriteString[f, \"21.5\\n\", \"23.0\\n\"];\nClose[f];\n\nf = OpenAppend[\"temps.txt\"];             (* add to the end *)\nWriteString[f, \"19.5\\n\"];\nClose[f];\n\nvalues = ReadList[\"temps.txt\", Number];\nDo[Print[\"read \", v], {v, values}]\nPrint[\"lines: \", Length[values], \" sum: \", Total[values]]",
+   "out": "read 21.5\nread 23.\nread 19.5\nlines: 3 sum: 64.",
+   "task": "Write the numbers 4, 9, 2, 7 and 5 to a file, one per line. Then read the file and print how many lines it has and the largest number."
+  },
+  "matlab": {
+   "guide": "matlab",
+   "code": "f = fopen('temps.txt', 'w');            % w: start a new file\nfprintf(f, '21.5\\n');\nfprintf(f, '23.0\\n');\nfclose(f);\n\nf = fopen('temps.txt', 'a');            % a: add to the end\nfprintf(f, '19.5\\n');\nfclose(f);\n\ntotal = 0;\ncount = 0;\nf = fopen('temps.txt', 'r');\nline = fgetl(f);\nwhile ischar(line)\n    value = str2double(line);\n    fprintf('read %.1f\\n', value)\n    total = total + value;\n    count = count + 1;\n    line = fgetl(f);\nend\nfclose(f);\nfprintf('lines: %d sum: %.1f\\n', count, total)",
+   "out": "read 21.5\nread 23.0\nread 19.5\nlines: 3 sum: 64.0",
+   "task": "Write the numbers 4, 9, 2, 7 and 5 to a file, one per line. Then read the file and print how many lines it has and the largest number."
+  },
+  "python": {
+   "guide": "python",
+   "code": "with open(\"temps.txt\", \"w\") as f:       # w: start a new file\n    f.write(\"21.5\\n\")\n    f.write(\"23.0\\n\")\n\nwith open(\"temps.txt\", \"a\") as f:       # a: add to the end\n    f.write(\"19.5\\n\")\n\ntotal = 0\ncount = 0\nwith open(\"temps.txt\") as f:\n    for line in f:\n        value = float(line)\n        print(\"read\", value)\n        total += value\n        count += 1\nprint(\"lines:\", count, \"sum:\", total)",
+   "out": "read 21.5\nread 23.0\nread 19.5\nlines: 3 sum: 64.0",
+   "task": "Write the numbers 4, 9, 2, 7 and 5 to a file, one per line. Then read the file and print how many lines it has and the largest number."
+  },
+  "r": {
+   "guide": "r",
+   "code": "writeLines(c(\"21.5\", \"23.0\"), \"temps.txt\")          # start a new file\ncat(\"19.5\\n\", file = \"temps.txt\", append = TRUE)    # add to the end\n\nvalues <- as.numeric(readLines(\"temps.txt\"))\nfor (v in values) {\n  cat(\"read\", v, \"\\n\")\n}\ncat(\"lines:\", length(values), \"sum:\", sum(values), \"\\n\")\n\n# a whole table at once\nd <- data.frame(room = c(\"kitchen\", \"attic\"), temp = c(21.5, 27))\nwrite.csv(d, \"rooms.csv\", row.names = FALSE)\nprint(read.csv(\"rooms.csv\"))",
+   "out": "read 21.5 \nread 23 \nread 19.5 \nlines: 3 sum: 64 \n     room temp\n1 kitchen 21.5\n2   attic 27.0",
+   "task": "Write the numbers 4, 9, 2, 7 and 5 to a file, one per line. Then read the file and print how many lines it has and the largest number."
+  },
+  "rust": {
+   "guide": "rust",
+   "code": "use std::fs::{self, OpenOptions};\nuse std::io::Write;\n\nfn main() -> std::io::Result<()> {\n    fs::write(\"temps.txt\", \"21.5\\n23.0\\n\")?; // start a new file\n\n    let mut file = OpenOptions::new().append(true).open(\"temps.txt\")?;\n    writeln!(file, \"19.5\")?; // add to the end\n\n    let mut total = 0.0;\n    let mut count = 0;\n    for line in fs::read_to_string(\"temps.txt\")?.lines() {\n        let value: f64 = line.parse().unwrap();\n        println!(\"read {value:.1}\");\n        total += value;\n        count += 1;\n    }\n    println!(\"lines: {count} sum: {total:.1}\");\n    Ok(())\n}",
+   "out": "read 21.5\nread 23.0\nread 19.5\nlines: 3 sum: 64.0",
+   "task": "Write the numbers 4, 9, 2, 7 and 5 to a file, one per line. Then read the file and print how many lines it has and the largest number."
+  },
+  "cpp": {
+   "guide": "cpp",
+   "code": "#include <fstream>\n#include <iostream>\n\nint main()\n{\n    {\n        std::ofstream out{\"temps.txt\"};             // start a new file\n        out << \"21.5\\n\" << \"23.0\\n\";\n    }                                               // closed here\n    {\n        std::ofstream out{\"temps.txt\", std::ios::app};      // add to the end\n        out << \"19.5\\n\";\n    }\n\n    std::ifstream in{\"temps.txt\"};\n    double value, total = 0;\n    int count = 0;\n    while (in >> value) {                           // stops at the end\n        std::cout << \"read \" << value << '\\n';\n        total += value;\n        count++;\n    }\n    std::cout << \"lines: \" << count << \" sum: \" << total << '\\n';\n}",
+   "out": "read 21.5\nread 23\nread 19.5\nlines: 3 sum: 64"
+  }
+ },
+ "next-errors": {
+  "bash": {
+   "guide": "bash",
+   "code": "#!/usr/bin/env bash\nis_number() {\n    [[ $1 =~ ^-?[0-9]+(\\.[0-9]+)?$ ]]   # digits, then maybe a dot and more digits\n}\n\nfor text in 21.5 n/a 19; do\n    if is_number \"$text\"; then\n        echo \"ok: $text\"\n    else\n        echo \"skipped: $text\"\n    fi\ndone\n\nif ! cat missing.txt 2> /dev/null; then\n    echo \"there is no missing.txt\"\nfi\n\necho \"still running\"",
+   "out": "ok: 21.5\nskipped: n/a\nok: 19\nthere is no missing.txt\nstill running",
+   "task": "Write safe_divide(a, b) that prints the result, or 'can't divide by zero' when b is 0. Try it with 10 and 4, then with 1 and 0."
+  },
+  "c": {
+   "guide": "cpp",
+   "code": "#include <stdbool.h>\n#include <stdio.h>\n#include <stdlib.h>\n\n/* Put the number in *out and return true, or return false */\nbool parse(const char *text, double *out)\n{\n    char *end;\n    *out = strtod(text, &end);\n    return end != text && *end == '\\0';     /* read something, and all of it */\n}\n\nint main(void)\n{\n    const char *texts[] = {\"21.5\", \"n/a\", \"19\"};\n\n    for (int i = 0; i < 3; i++) {\n        double value;\n        if (parse(texts[i], &value)) {\n            printf(\"ok: %.1f\\n\", value);\n        } else {\n            printf(\"skipped: %s\\n\", texts[i]);\n        }\n    }\n\n    FILE *f = fopen(\"missing.txt\", \"r\");\n    if (f == NULL) {\n        printf(\"there is no missing.txt\\n\");\n    } else {\n        fclose(f);\n    }\n\n    printf(\"still running\\n\");\n    return 0;\n}",
+   "out": "ok: 21.5\nskipped: n/a\nok: 19.0\nthere is no missing.txt\nstill running",
+   "task": "Write safe_divide(a, b) that prints the result, or 'can't divide by zero' when b is 0. Try it with 10 and 4, then with 1 and 0."
+  },
+  "fortran": {
+   "guide": "fortran",
+   "code": "program errors\n    implicit none\n    character(len=4) :: texts(3)\n    real :: value\n    integer :: i, ios\n    logical :: there\n\n    texts = [character(len=4) :: \"21.5\", \"n/a\", \"19\"]\n    do i = 1, size(texts)\n        read(texts(i), *, iostat=ios) value\n        if (ios == 0) then\n            print '(a, f0.1)', \"ok: \", value\n        else\n            print '(a, a)', \"skipped: \", trim(texts(i))\n        end if\n    end do\n\n    inquire(file=\"missing.txt\", exist=there)\n    if (.not. there) then\n        print '(a)', \"there is no missing.txt\"\n    end if\n\n    print '(a)', \"still running\"\nend program errors",
+   "out": "ok: 21.5\nskipped: n/a\nok: 19.0\nthere is no missing.txt\nstill running",
+   "task": "Write safe_divide(a, b) that prints the result, or 'can't divide by zero' when b is 0. Try it with 10 and 4, then with 1 and 0."
+  },
+  "java": {
+   "guide": "java",
+   "code": "import java.io.IOException;\nimport java.nio.file.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        String[] texts = {\"21.5\", \"n/a\", \"19\"};\n        for (String text : texts) {\n            try {\n                double value = Double.parseDouble(text);\n                System.out.println(\"ok: \" + value);\n            } catch (NumberFormatException e) {\n                System.out.println(\"skipped: \" + text);\n            }\n        }\n\n        try {\n            System.out.println(Files.readString(Path.of(\"missing.txt\")));\n        } catch (IOException e) {\n            System.out.println(\"there is no missing.txt\");\n        }\n\n        System.out.println(\"still running\");\n    }\n}",
+   "out": "ok: 21.5\nskipped: n/a\nok: 19.0\nthere is no missing.txt\nstill running",
+   "task": "Write safeDivide(a, b) that prints the result, or 'can't divide by zero' when b is 0. Try it with 10 and 4, then with 1 and 0."
+  },
+  "mathematica": {
+   "guide": "mathematica",
+   "code": "texts = {\"21.5\", \"n/a\", \"19\"};\nDo[\n  If[StringMatchQ[text, NumberString],\n    Print[\"ok: \", ToExpression[text]],\n    Print[\"skipped: \", text]\n  ],\n  {text, texts}\n]\n\nIf[FileExistsQ[\"missing.txt\"],\n  Print[ReadList[\"missing.txt\", String]],\n  Print[\"there is no missing.txt\"]\n]\n\nresult = Check[1 / 0, $Failed];          (* prints a message, so you get $Failed *)\nPrint[\"result: \", result]\nPrint[\"still running\"]",
+   "out": "ok: 21.5\nskipped: n/a\nok: 19\nthere is no missing.txt\nPower::infy: Infinite expression 1 / 0 encountered.\nresult: $Failed\nstill running",
+   "task": "Write safeDivide[a, b] that prints the result, or 'can't divide by zero' when b is 0. Try it with 10 and 4, then with 1 and 0."
+  },
+  "matlab": {
+   "guide": "matlab",
+   "code": "texts = {'21.5', 'n/a', '19'};\nfor i = 1:numel(texts)\n    value = str2double(texts{i});\n    if isnan(value)\n        fprintf('skipped: %s\\n', texts{i})\n    else\n        fprintf('ok: %.1f\\n', value)\n    end\nend\n\nf = fopen('missing.txt', 'r');\nif f == -1\n    disp('there is no missing.txt')\nelse\n    fclose(f);\nend\n\ntry\n    x = [1 2 3];\n    disp(x(5))                          % there is no fifth item\ncatch err\n    disp('caught an error')             % err.message says what it was\nend\ndisp('still running')",
+   "out": "ok: 21.5\nskipped: n/a\nok: 19.0\nthere is no missing.txt\ncaught an error\nstill running",
+   "task": "Write safe_divide(a, b) that prints the result, or 'can't divide by zero' when b is 0. Try it with 10 and 4, then with 1 and 0."
+  },
+  "python": {
+   "guide": "python",
+   "code": "for text in [\"21.5\", \"n/a\", \"19\"]:\n    try:\n        value = float(text)\n        print(\"ok:\", value)\n    except ValueError:\n        print(\"skipped:\", text)\n\ntry:\n    with open(\"missing.txt\") as f:\n        print(f.read())\nexcept FileNotFoundError:\n    print(\"there is no missing.txt\")\n\nprint(\"still running\")",
+   "out": "ok: 21.5\nskipped: n/a\nok: 19.0\nthere is no missing.txt\nstill running",
+   "task": "Write safe_divide(a, b) that prints the result, or 'can't divide by zero' when b is 0. Try it with 10 and 4, then with 1 and 0."
+  },
+  "r": {
+   "guide": "r",
+   "code": "for (text in c(\"21.5\", \"n/a\", \"19\")) {\n  value <- suppressWarnings(as.numeric(text))\n  if (is.na(value)) {\n    cat(\"skipped:\", text, \"\\n\")\n  } else {\n    cat(\"ok:\", value, \"\\n\")\n  }\n}\n\nif (file.exists(\"missing.txt\")) {\n  print(readLines(\"missing.txt\"))\n} else {\n  cat(\"there is no missing.txt\\n\")\n}\n\nresult <- tryCatch(\n  log(\"ten\"),                           # log needs a number\n  error = function(e) {\n    cat(\"caught:\", conditionMessage(e), \"\\n\")\n    NA                                  # use this as the result instead\n  }\n)\ncat(\"still running, result is\", result, \"\\n\")",
+   "out": "ok: 21.5 \nskipped: n/a \nok: 19 \nthere is no missing.txt\ncaught: non-numeric argument to mathematical function \nstill running, result is NA",
+   "task": "Write safe_divide(a, b) that prints the result, or 'can't divide by zero' when b is 0. Try it with 10 and 4, then with 1 and 0."
+  },
+  "rust": {
+   "guide": "rust",
+   "code": "fn main() {\n    for text in [\"21.5\", \"n/a\", \"19\"] {\n        match text.parse::<f64>() {\n            Ok(value) => println!(\"ok: {value:.1}\"),\n            Err(_) => println!(\"skipped: {text}\"),\n        }\n    }\n\n    match std::fs::read_to_string(\"missing.txt\") {\n        Ok(text) => println!(\"{text}\"),\n        Err(_) => println!(\"there is no missing.txt\"),\n    }\n\n    println!(\"still running\");\n}",
+   "out": "ok: 21.5\nskipped: n/a\nok: 19.0\nthere is no missing.txt\nstill running",
+   "task": "Write safe_divide(a, b) that prints the result, or 'can't divide by zero' when b is 0. Try it with 10 and 4, then with 1 and 0."
+  },
+  "cpp": {
+   "guide": "cpp",
+   "code": "#include <fstream>\n#include <iostream>\n#include <stdexcept>\n#include <string>\n\nint main()\n{\n    for (std::string text : {\"21.5\", \"n/a\", \"19\"}) {\n        try {\n            double value = std::stod(text);\n            std::cout << \"ok: \" << value << '\\n';\n        } catch (const std::invalid_argument&) {\n            std::cout << \"skipped: \" << text << '\\n';\n        }\n    }\n\n    std::ifstream in{\"missing.txt\"};\n    if (!in) {                      // opening a file doesn't throw\n        std::cout << \"there is no missing.txt\\n\";\n    }\n\n    std::cout << \"still running\\n\";\n}",
+   "out": "ok: 21.5\nskipped: n/a\nok: 19\nthere is no missing.txt\nstill running"
+  }
+ },
+ "next-types": {
+  "bash": {
+   "guide": "bash",
+   "code": "#!/usr/bin/env bash\nstatus() {                              # inputs: temp, limit\n    awk -v t=\"$1\" -v max=\"$2\" 'BEGIN { print (t > max) ? \"HIGH\" : \"ok\" }'\n}\n\nsensors=(\"kitchen:21.5:25\" \"oven:180.0:90\")\n\nfor sensor in \"${sensors[@]}\"; do\n    IFS=: read -r name temp limit <<< \"$sensor\"\n    echo \"$name $temp $(status \"$temp\" \"$limit\")\"\ndone\n\nsensors[0]=\"kitchen:26.0:25\"            # change one; the other stays the same\nIFS=: read -r name temp limit <<< \"${sensors[0]}\"\necho \"$name is now $(status \"$temp\" \"$limit\")\"",
+   "out": "kitchen 21.5 ok\noven 180.0 HIGH\nkitchen is now HIGH",
+   "task": "Make a type for a rectangle with a width and a height, and a function or method that gives its area. Print the area of a 3 by 4 rectangle."
+  },
+  "c": {
+   "guide": "cpp",
+   "code": "#include <stdio.h>\n\ntypedef struct {\n    const char *name;\n    double temp;\n    double limit;\n} Sensor;\n\nconst char *status(const Sensor *s)     /* const: this function only looks */\n{\n    if (s->temp > s->limit) {\n        return \"HIGH\";\n    }\n    return \"ok\";\n}\n\nint main(void)\n{\n    Sensor sensors[] = {\n        {\"kitchen\", 21.5, 25},\n        {\"oven\", 180.0, 90},\n    };\n\n    for (int i = 0; i < 2; i++) {\n        printf(\"%s %.1f %s\\n\", sensors[i].name, sensors[i].temp, status(&sensors[i]));\n    }\n\n    sensors[0].temp = 26.0;             /* change one; the other stays the same */\n    printf(\"kitchen is now %s\\n\", status(&sensors[0]));\n    return 0;\n}",
+   "out": "kitchen 21.5 ok\noven 180.0 HIGH\nkitchen is now HIGH",
+   "task": "Make a type for a rectangle with a width and a height, and a function or method that gives its area. Print the area of a 3 by 4 rectangle."
+  },
+  "fortran": {
+   "guide": "fortran",
+   "code": "program sensors_demo\n    implicit none\n\n    type :: sensor\n        character(len=10) :: name\n        real :: temp\n        real :: limit\n    end type sensor\n\n    type(sensor) :: sensors(2)\n    integer :: i\n\n    sensors(1) = sensor(\"kitchen\", 21.5, 25.0)\n    sensors(2) = sensor(\"oven\", 180.0, 90.0)\n\n    do i = 1, size(sensors)\n        print '(a, a, f0.1, a, a)', trim(sensors(i)%name), \" \", sensors(i)%temp, \" \", trim(status(sensors(i)))\n    end do\n\n    sensors(1)%temp = 26.0          ! change one; the other stays the same\n    print '(a, a)', \"kitchen is now \", trim(status(sensors(1)))\n\ncontains\n\n    function status(s) result(word)\n        type(sensor), intent(in) :: s\n        character(len=4) :: word\n        if (s%temp > s%limit) then\n            word = \"HIGH\"\n        else\n            word = \"ok\"\n        end if\n    end function status\n\nend program sensors_demo",
+   "out": "kitchen 21.5 ok\noven 180.0 HIGH\nkitchen is now HIGH",
+   "task": "Make a type for a rectangle with a width and a height, and a function or method that gives its area. Print the area of a 3 by 4 rectangle."
+  },
+  "java": {
+   "guide": "java",
+   "code": "public class Main {\n    static class Sensor {\n        String name;\n        double temp;\n        double limit;\n\n        Sensor(String name, double temp, double limit) {\n            this.name = name;\n            this.temp = temp;\n            this.limit = limit;\n        }\n\n        String status() {\n            if (temp > limit) {\n                return \"HIGH\";\n            }\n            return \"ok\";\n        }\n    }\n\n    public static void main(String[] args) {\n        Sensor kitchen = new Sensor(\"kitchen\", 21.5, 25);\n        Sensor oven = new Sensor(\"oven\", 180.0, 90);\n\n        Sensor[] sensors = {kitchen, oven};\n        for (Sensor s : sensors) {\n            System.out.println(s.name + \" \" + s.temp + \" \" + s.status());\n        }\n\n        kitchen.temp = 26.0;            // change one object; the other stays the same\n        System.out.println(\"kitchen is now \" + kitchen.status());\n    }\n}",
+   "out": "kitchen 21.5 ok\noven 180.0 HIGH\nkitchen is now HIGH",
+   "task": "Make a type for a rectangle with a width and a height, and a function or method that gives its area. Print the area of a 3 by 4 rectangle."
+  },
+  "mathematica": {
+   "guide": "mathematica",
+   "code": "newSensor[name_, temp_, limit_] := <|\"name\" -> name, \"temp\" -> temp, \"limit\" -> limit|>\nstatus[s_] := If[s[\"temp\"] > s[\"limit\"], \"HIGH\", \"ok\"]\n\nkitchen = newSensor[\"kitchen\", 21.5, 25];\noven = newSensor[\"oven\", 180.0, 90];\n\nDo[\n  Print[s[\"name\"], \" \", s[\"temp\"], \" \", status[s]],\n  {s, {kitchen, oven}}\n]\n\nkitchen = Append[kitchen, \"temp\" -> 26.0];      (* change one; the other stays the same *)\nPrint[\"kitchen is now \", status[kitchen]]",
+   "out": "kitchen 21.5 ok\noven 180. HIGH\nkitchen is now HIGH",
+   "task": "Make a type for a rectangle with a width and a height, and a function or method that gives its area. Print the area of a 3 by 4 rectangle."
+  },
+  "matlab": {
+   "guide": "matlab",
+   "code": "clear\n\nfunction word = status(s)\n    if s.temp > s.limit\n        word = 'HIGH';\n    else\n        word = 'ok';\n    end\nend\n\nkitchen = struct('name', 'kitchen', 'temp', 21.5, 'limit', 25);\noven = struct('name', 'oven', 'temp', 180.0, 'limit', 90);\n\nsensors = [kitchen oven];\nfor s = sensors\n    fprintf('%s %.1f %s\\n', s.name, s.temp, status(s))\nend\n\nkitchen.temp = 26.0;                    % change one; the other stays the same\nfprintf('kitchen is now %s\\n', status(kitchen))",
+   "out": "kitchen 21.5 ok\noven 180.0 HIGH\nkitchen is now HIGH",
+   "task": "Make a type for a rectangle with a width and a height, and a function or method that gives its area. Print the area of a 3 by 4 rectangle."
+  },
+  "python": {
+   "guide": "python",
+   "code": "class Sensor:\n    def __init__(self, name, temp, limit):\n        self.name = name\n        self.temp = temp\n        self.limit = limit\n\n    def status(self):\n        if self.temp > self.limit:\n            return \"HIGH\"\n        return \"ok\"\n\nkitchen = Sensor(\"kitchen\", 21.5, 25)\noven = Sensor(\"oven\", 180.0, 90)\n\nfor s in [kitchen, oven]:\n    print(s.name, s.temp, s.status())\n\nkitchen.temp = 26.0             # change one object; the other stays the same\nprint(\"kitchen is now\", kitchen.status())",
+   "out": "kitchen 21.5 ok\noven 180.0 HIGH\nkitchen is now HIGH",
+   "task": "Make a type for a rectangle with a width and a height, and a function or method that gives its area. Print the area of a 3 by 4 rectangle."
+  },
+  "r": {
+   "guide": "r",
+   "code": "new_sensor <- function(name, temp, limit) {\n  list(name = name, temp = temp, limit = limit)\n}\n\nstatus <- function(s) {\n  if (s$temp > s$limit) \"HIGH\" else \"ok\"\n}\n\nkitchen <- new_sensor(\"kitchen\", 21.5, 25)\noven <- new_sensor(\"oven\", 180, 90)\n\nfor (s in list(kitchen, oven)) {\n  cat(s$name, s$temp, status(s), \"\\n\")\n}\n\nkitchen$temp <- 26                      # change one; the other stays the same\ncat(\"kitchen is now\", status(kitchen), \"\\n\")",
+   "out": "kitchen 21.5 ok \noven 180 HIGH \nkitchen is now HIGH",
+   "task": "Make a type for a rectangle with a width and a height, and a function or method that gives its area. Print the area of a 3 by 4 rectangle."
+  },
+  "rust": {
+   "guide": "rust",
+   "code": "struct Sensor {\n    name: String,\n    temp: f64,\n    limit: f64,\n}\n\nimpl Sensor {\n    fn new(name: &str, temp: f64, limit: f64) -> Sensor {\n        Sensor { name: name.to_string(), temp, limit }\n    }\n\n    fn status(&self) -> &str {\n        if self.temp > self.limit { \"HIGH\" } else { \"ok\" }\n    }\n}\n\nfn main() {\n    let mut kitchen = Sensor::new(\"kitchen\", 21.5, 25.0);\n    let oven = Sensor::new(\"oven\", 180.0, 90.0);\n\n    for s in [&kitchen, &oven] {\n        println!(\"{} {:.1} {}\", s.name, s.temp, s.status());\n    }\n\n    kitchen.temp = 26.0; // change one; the other stays the same\n    println!(\"kitchen is now {}\", kitchen.status());\n}",
+   "out": "kitchen 21.5 ok\noven 180.0 HIGH\nkitchen is now HIGH",
+   "task": "Make a type for a rectangle with a width and a height, and a function or method that gives its area. Print the area of a 3 by 4 rectangle."
+  },
+  "cpp": {
+   "guide": "cpp",
+   "code": "#include <iostream>\n#include <string>\n#include <vector>\n\nstruct Sensor {\n    std::string name;\n    double temp;\n    double limit;\n\n    std::string status() const      // const: only looks\n    {\n        if (temp > limit) {\n            return \"HIGH\";\n        }\n        return \"ok\";\n    }\n};\n\nint main()\n{\n    std::vector<Sensor> sensors{{\"kitchen\", 21.5, 25}, {\"oven\", 180.0, 90}};\n\n    for (const Sensor& s : sensors) {\n        std::cout << s.name << ' ' << s.temp << ' ' << s.status() << '\\n';\n    }\n\n    sensors[0].temp = 26.0;         // change one; the other stays the same\n    std::cout << \"kitchen is now \" << sensors[0].status() << '\\n';\n}",
+   "out": "kitchen 21.5 ok\noven 180 HIGH\nkitchen is now HIGH"
+  }
+ },
+ "next-sort": {
+  "bash": {
+   "guide": "bash",
+   "code": "#!/usr/bin/env bash\ntemps=(21.5 19.0 26.5 23.0)\necho \"sorted:\"\nprintf '%s\\n' \"${temps[@]}\" | sort -n\necho \"largest first:\"\nprintf '%s\\n' \"${temps[@]}\" | sort -rn\n\nrooms=(\"kitchen:21\" \"attic:27\" \"cellar:14\")\nprintf '%s\\n' \"${rooms[@]}\" | sort -t: -k2 -n | tr ':' ' '\n\necho \"above 20:\"\nprintf '%s\\n' \"${rooms[@]}\" | awk -F: '$2 > 20 { print $1 }'\n\nhottest=$(printf '%s\\n' \"${rooms[@]}\" | sort -t: -k2 -rn | head -n 1)\necho \"hottest: ${hottest%%:*}\"",
+   "out": "sorted:\n19.0\n21.5\n23.0\n26.5\nlargest first:\n26.5\n23.0\n21.5\n19.0\ncellar 14\nkitchen 21\nattic 27\nabove 20:\nkitchen\nattic\nhottest: attic",
+   "task": "Sort the words pear, fig, banana and melon by length, shortest first, and print them."
+  },
+  "c": {
+   "guide": "cpp",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct {\n    const char *name;\n    int temp;\n} Room;\n\nint by_value(const void *a, const void *b)\n{\n    double x = *(const double *)a, y = *(const double *)b;\n    return (x > y) - (x < y);\n}\n\nint by_temp(const void *a, const void *b)\n{\n    const Room *x = a, *y = b;\n    return (x->temp > y->temp) - (x->temp < y->temp);\n}\n\nint main(void)\n{\n    double temps[] = {21.5, 19.0, 26.5, 23.0};\n    qsort(temps, 4, sizeof temps[0], by_value);\n    printf(\"sorted:\");\n    for (int i = 0; i < 4; i++) {\n        printf(\" %.1f\", temps[i]);\n    }\n    printf(\"\\nlargest first:\");\n    for (int i = 3; i >= 0; i--) {              /* walk it backwards */\n        printf(\" %.1f\", temps[i]);\n    }\n    printf(\"\\n\");\n\n    Room rooms[] = {{\"kitchen\", 21}, {\"attic\", 27}, {\"cellar\", 14}};\n    qsort(rooms, 3, sizeof rooms[0], by_temp);\n    for (int i = 0; i < 3; i++) {\n        printf(\"%s %d\\n\", rooms[i].name, rooms[i].temp);\n    }\n\n    printf(\"above 20:\");\n    for (int i = 0; i < 3; i++) {\n        if (rooms[i].temp > 20) {\n            printf(\" %s\", rooms[i].name);\n        }\n    }\n    printf(\"\\nhottest: %s\\n\", rooms[2].name);    /* last after sorting */\n    return 0;\n}",
+   "out": "sorted: 19.0 21.5 23.0 26.5\nlargest first: 26.5 23.0 21.5 19.0\ncellar 14\nkitchen 21\nattic 27\nabove 20: kitchen attic\nhottest: attic",
+   "task": "Sort the words pear, fig, banana and melon by length, shortest first, and print them."
+  },
+  "fortran": {
+   "guide": "fortran",
+   "code": "program sorting\n    implicit none\n    type :: room\n        character(len=8) :: name\n        integer :: temp\n    end type room\n    type(room) :: rooms(3), saved\n    character(len=8), allocatable :: warm(:)\n    real :: temps(4)\n    integer :: i, k\n\n    temps = [21.5, 19.0, 26.5, 23.0]\n    call sort(temps)\n    print '(a, *(1x, f0.1))', \"sorted:\", temps\n    print '(a, *(1x, f0.1))', \"largest first:\", temps(4:1:-1)\n\n    rooms = [room(\"kitchen\", 21), room(\"attic\", 27), room(\"cellar\", 14)]\n    do i = 1, size(rooms) - 1                       ! same idea, for a type\n        k = i - 1 + minloc(rooms(i:)%temp, dim=1)\n        saved = rooms(i)\n        rooms(i) = rooms(k)\n        rooms(k) = saved\n    end do\n    do i = 1, size(rooms)\n        print '(a, a, i0)', trim(rooms(i)%name), \" \", rooms(i)%temp\n    end do\n\n    warm = pack(rooms%name, rooms%temp > 20)\n    print '(a, *(1x, a))', \"above 20:\", (trim(warm(i)), i = 1, size(warm))\n    print '(a, a)', \"hottest: \", trim(rooms(maxloc(rooms%temp, dim=1))%name)\n\ncontains\n\n    subroutine sort(a)\n        real, intent(inout) :: a(:)\n        real :: temp\n        integer :: j, small\n        do j = 1, size(a) - 1\n            small = j - 1 + minloc(a(j:), dim=1)    ! smallest of the rest\n            temp = a(j)                             ! swap the two\n            a(j) = a(small)\n            a(small) = temp\n        end do\n    end subroutine sort\n\nend program sorting",
+   "out": "sorted: 19.0 21.5 23.0 26.5\nlargest first: 26.5 23.0 21.5 19.0\ncellar 14\nkitchen 21\nattic 27\nabove 20: kitchen attic\nhottest: attic",
+   "task": "Sort the words pear, fig, banana and melon by length, shortest first, and print them."
+  },
+  "java": {
+   "guide": "java",
+   "code": "import java.util.*;\n\npublic class Main {\n    record Room(String name, int temp) { }\n\n    public static void main(String[] args) {\n        List<Double> temps = new ArrayList<>(List.of(21.5, 19.0, 26.5, 23.0));\n        Collections.sort(temps);\n        System.out.println(\"sorted: \" + temps);\n        temps.sort(Collections.reverseOrder());\n        System.out.println(\"largest first: \" + temps);\n\n        List<Room> rooms = new ArrayList<>(List.of(\n            new Room(\"kitchen\", 21), new Room(\"attic\", 27), new Room(\"cellar\", 14)));\n        rooms.sort(Comparator.comparing(r -> r.temp()));\n        for (Room r : rooms) {\n            System.out.println(r.name() + \" \" + r.temp());\n        }\n\n        List<String> warm = new ArrayList<>();\n        for (Room r : rooms) {\n            if (r.temp() > 20) {\n                warm.add(r.name());\n            }\n        }\n        System.out.println(\"above 20: \" + warm);\n\n        Room hottest = rooms.get(rooms.size() - 1);     // last after sorting\n        System.out.println(\"hottest: \" + hottest.name());\n    }\n}",
+   "out": "sorted: [19.0, 21.5, 23.0, 26.5]\nlargest first: [26.5, 23.0, 21.5, 19.0]\ncellar 14\nkitchen 21\nattic 27\nabove 20: [kitchen, attic]\nhottest: attic",
+   "task": "Sort the words pear, fig, banana and melon by length, shortest first, and print them."
+  },
+  "mathematica": {
+   "guide": "mathematica",
+   "code": "temps = {21.5, 19.0, 26.5, 23.0};\nPrint[\"sorted: \", Sort[temps]]\nPrint[\"largest first: \", Reverse[Sort[temps]]]\n\nrooms = {{\"kitchen\", 21}, {\"attic\", 27}, {\"cellar\", 14}};\nsorted = SortBy[rooms, Last];\nDo[Print[First[room], \" \", Last[room]], {room, sorted}]\n\nwarm = Select[rooms, Last[#] > 20 &];\nPrint[\"above 20: \", Map[First, warm]]\nPrint[\"hottest: \", First[Last[sorted]]]",
+   "out": "sorted: {19., 21.5, 23., 26.5}\nlargest first: {26.5, 23., 21.5, 19.}\ncellar 14\nkitchen 21\nattic 27\nabove 20: {kitchen, attic}\nhottest: attic",
+   "task": "Sort the words pear, fig, banana and melon by length, shortest first, and print them."
+  },
+  "matlab": {
+   "guide": "matlab",
+   "code": "temps = [21.5 19.0 26.5 23.0];\nfprintf('sorted:%s\\n', sprintf(' %.1f', sort(temps)))\nfprintf('largest first:%s\\n', sprintf(' %.1f', sort(temps, 'descend')))\n\nnames = {'kitchen', 'attic', 'cellar'};\ntemps = [21 27 14];\n[~, order] = sort(temps);\nfor i = order\n    fprintf('%s %d\\n', names{i}, temps(i))\nend\n\nwarm = names(temps > 20);\nfprintf('above 20: %s\\n', strjoin(warm, ' '))\n\n[~, where] = max(temps);\nfprintf('hottest: %s\\n', names{where})",
+   "out": "sorted: 19.0 21.5 23.0 26.5\nlargest first: 26.5 23.0 21.5 19.0\ncellar 14\nkitchen 21\nattic 27\nabove 20: kitchen attic\nhottest: attic",
+   "task": "Sort the words pear, fig, banana and melon by length, shortest first, and print them."
+  },
+  "python": {
+   "guide": "python",
+   "code": "temps = [21.5, 19.0, 26.5, 23.0]\nprint(\"sorted:\", sorted(temps))\nprint(\"largest first:\", sorted(temps, reverse=True))\n\nrooms = [(\"kitchen\", 21), (\"attic\", 27), (\"cellar\", 14)]\nfor name, temp in sorted(rooms, key=lambda room: room[1]):\n    print(name, temp)\n\nwarm = [name for name, temp in rooms if temp > 20]\nprint(\"above 20:\", warm)\n\nhottest = max(rooms, key=lambda room: room[1])\nprint(\"hottest:\", hottest[0])",
+   "out": "sorted: [19.0, 21.5, 23.0, 26.5]\nlargest first: [26.5, 23.0, 21.5, 19.0]\ncellar 14\nkitchen 21\nattic 27\nabove 20: ['kitchen', 'attic']\nhottest: attic",
+   "task": "Sort the words pear, fig, banana and melon by length, shortest first, and print them."
+  },
+  "r": {
+   "guide": "r",
+   "code": "temps <- c(21.5, 19.0, 26.5, 23.0)\ncat(\"sorted:\", sort(temps), \"\\n\")\ncat(\"largest first:\", sort(temps, decreasing = TRUE), \"\\n\")\n\nrooms <- data.frame(name = c(\"kitchen\", \"attic\", \"cellar\"),\n                    temp = c(21, 27, 14))\nprint(rooms[order(rooms$temp), ])\n\nwarm <- rooms[rooms$temp > 20, ]\ncat(\"above 20:\", warm$name, \"\\n\")\n\nhottest <- rooms$name[which.max(rooms$temp)]\ncat(\"hottest:\", hottest, \"\\n\")",
+   "out": "sorted: 19 21.5 23 26.5 \nlargest first: 26.5 23 21.5 19 \n     name temp\n3  cellar   14\n1 kitchen   21\n2   attic   27\nabove 20: kitchen attic \nhottest: attic",
+   "task": "Sort the words pear, fig, banana and melon by length, shortest first, and print them."
+  },
+  "rust": {
+   "guide": "rust",
+   "code": "fn main() {\n    let mut temps: Vec<f64> = vec![21.5, 19.0, 26.5, 23.0];\n    temps.sort_by(|a, b| a.total_cmp(b));\n    println!(\"sorted: {temps:?}\");\n    temps.reverse();\n    println!(\"largest first: {temps:?}\");\n\n    let mut rooms = vec![(\"kitchen\", 21), (\"attic\", 27), (\"cellar\", 14)];\n    rooms.sort_by_key(|room| room.1);\n    for (name, temp) in &rooms {\n        println!(\"{name} {temp}\");\n    }\n\n    let warm: Vec<&str> = rooms\n        .iter()\n        .filter(|room| room.1 > 20)\n        .map(|room| room.0)\n        .collect();\n    println!(\"above 20: {warm:?}\");\n\n    let hottest = rooms.iter().max_by_key(|room| room.1).unwrap();\n    println!(\"hottest: {}\", hottest.0);\n}",
+   "out": "sorted: [19.0, 21.5, 23.0, 26.5]\nlargest first: [26.5, 23.0, 21.5, 19.0]\ncellar 14\nkitchen 21\nattic 27\nabove 20: [\"kitchen\", \"attic\"]\nhottest: attic",
+   "task": "Sort the words pear, fig, banana and melon by length, shortest first, and print them."
+  },
+  "cpp": {
+   "guide": "cpp",
+   "code": "#include <algorithm>\n#include <iostream>\n#include <string>\n#include <vector>\n\nstruct Room {\n    std::string name;\n    int temp;\n};\n\nint main()\n{\n    std::vector<double> temps{21.5, 19.0, 26.5, 23.0};\n    std::ranges::sort(temps);\n    std::cout << \"sorted:\";\n    for (double t : temps) {\n        std::cout << ' ' << t;\n    }\n    std::ranges::reverse(temps);\n    std::cout << \"\\nlargest first:\";\n    for (double t : temps) {\n        std::cout << ' ' << t;\n    }\n    std::cout << '\\n';\n\n    std::vector<Room> rooms{{\"kitchen\", 21}, {\"attic\", 27}, {\"cellar\", 14}};\n    std::ranges::sort(rooms, [](const Room& a, const Room& b) { return a.temp < b.temp; });\n    for (const Room& r : rooms) {\n        std::cout << r.name << ' ' << r.temp << '\\n';\n    }\n\n    std::cout << \"above 20:\";\n    for (const Room& r : rooms) {\n        if (r.temp > 20) {\n            std::cout << ' ' << r.name;\n        }\n    }\n    std::cout << \"\\nhottest: \" << rooms.back().name << '\\n';    // last after sorting\n}",
+   "out": "sorted: 19 21.5 23 26.5\nlargest first: 26.5 23 21.5 19\ncellar 14\nkitchen 21\nattic 27\nabove 20: kitchen attic\nhottest: attic"
+  }
+ },
+ "next-project": {
+  "bash": {
+   "guide": "bash",
+   "code": "#!/usr/bin/env bash\nprintf '%s\\n' kitchen,21.5 attic,27.0 kitchen,22.5 cellar,oops attic,29.0 > log.txt\n\n: > clean.txt                           # an empty file for the good lines\nnumber=0\nwhile IFS=, read -r room text; do\n    number=$((number + 1))\n    if [[ $text =~ ^-?[0-9]+(\\.[0-9]+)?$ ]]; then\n        echo \"$room,$text\" >> clean.txt\n    else\n        echo \"line $number skipped: $text\"\n    fi\ndone < log.txt\n\nawk -F, '\n    { sum[$1] += $2; n[$1]++ }\n    END {\n        for (room in sum) {\n            average = sum[room] / n[room]\n            label = (average >= 25) ? \"HIGH\" : \"ok\"\n            printf \"%s: %.1f %s (%d readings)\\n\", room, average, label, n[room]\n        }\n    }' clean.txt | sort",
+   "out": "line 4 skipped: oops\nattic: 28.0 HIGH (2 readings)\nkitchen: 22.0 ok (2 readings)",
+   "task": "From the same log, print only the highest reading and the room it came from. Skip the bad line."
+  },
+  "c": {
+   "guide": "cpp",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n#define MAX_ROOMS 20\n\ntypedef struct {\n    char name[32];\n    double total;\n    int count;\n} Room;\n\nint make_log(const char *path)\n{\n    FILE *f = fopen(path, \"w\");\n    if (f == NULL) {\n        return 0;\n    }\n    fputs(\"kitchen,21.5\\nattic,27.0\\nkitchen,22.5\\ncellar,oops\\nattic,29.0\\n\", f);\n    fclose(f);\n    return 1;\n}\n\n/* The room with this name. Adds it if it's new; NULL if the list is full. */\nRoom *find_room(Room rooms[], int *n, const char *name)\n{\n    for (int i = 0; i < *n; i++) {\n        if (strcmp(rooms[i].name, name) == 0) {\n            return &rooms[i];\n        }\n    }\n    if (*n == MAX_ROOMS) {\n        return NULL;\n    }\n    Room *r = &rooms[(*n)++];\n    snprintf(r->name, sizeof r->name, \"%s\", name);\n    return r;\n}\n\nint by_name(const void *a, const void *b)\n{\n    return strcmp(((const Room *)a)->name, ((const Room *)b)->name);\n}\n\nint main(void)\n{\n    if (!make_log(\"log.txt\")) {\n        perror(\"log.txt\");\n        return 1;\n    }\n    FILE *f = fopen(\"log.txt\", \"r\");\n    if (f == NULL) {\n        perror(\"log.txt\");\n        return 1;\n    }\n\n    Room rooms[MAX_ROOMS] = {0};\n    int n = 0, number = 0;\n    char line[100];\n    while (fgets(line, sizeof line, f)) {\n        number++;\n        line[strcspn(line, \"\\n\")] = '\\0';           /* remove the line break */\n        char *comma = strchr(line, ',');\n        if (comma == NULL) {\n            continue;\n        }\n        *comma = '\\0';\n        const char *text = comma + 1;\n        char *end;\n        double temp = strtod(text, &end);\n        if (end == text || *end != '\\0') {\n            printf(\"line %d skipped: %s\\n\", number, text);\n            continue;                               /* go on to the next line */\n        }\n        Room *r = find_room(rooms, &n, line);\n        if (r != NULL) {\n            r->total += temp;\n            r->count++;\n        }\n    }\n    fclose(f);\n\n    qsort(rooms, (size_t)n, sizeof rooms[0], by_name);\n    for (int i = 0; i < n; i++) {\n        double average = rooms[i].total / rooms[i].count;\n        printf(\"%s: %.1f %s (%d readings)\\n\", rooms[i].name, average,\n               average >= 25 ? \"HIGH\" : \"ok\", rooms[i].count);\n    }\n    return 0;\n}",
+   "out": "line 4 skipped: oops\nattic: 28.0 HIGH (2 readings)\nkitchen: 22.0 ok (2 readings)",
+   "task": "From the same log, print only the highest reading and the room it came from. Skip the bad line."
+  },
+  "fortran": {
+   "guide": "fortran",
+   "code": "program sensor_log\n    implicit none\n    type :: room\n        character(len=20) :: name = \"\"\n        real :: total = 0\n        integer :: n = 0\n    end type room\n    type(room) :: rooms(20)\n    character(len=80) :: line\n    character(len=4) :: label\n    real :: temp, average\n    integer :: u, ios, number, cut, used, i, k\n\n    call make_log(\"log.txt\")\n\n    used = 0\n    number = 0\n    open(newunit=u, file=\"log.txt\", status=\"old\", action=\"read\")\n    do\n        read(u, '(a)', iostat=ios) line\n        if (ios /= 0) exit                          ! end of the file\n        number = number + 1\n        cut = index(line, \",\")\n        read(line(cut+1:), *, iostat=ios) temp\n        if (ios /= 0) then\n            print '(a, i0, a, a)', \"line \", number, \" skipped: \", trim(line(cut+1:))\n            cycle                                   ! go on to the next line\n        end if\n        k = find_room(line(1:cut-1))\n        rooms(k)%total = rooms(k)%total + temp\n        rooms(k)%n = rooms(k)%n + 1\n    end do\n    close(u)\n\n    do i = 1, used\n        k = first_name()\n        average = rooms(k)%total / rooms(k)%n\n        label = merge(\"HIGH\", \"ok  \", average >= 25)\n        print '(a, a, f0.1, a, a, a, i0, a)', trim(rooms(k)%name), \": \", average, \" \", &\n            trim(label), \" (\", rooms(k)%n, \" readings)\"\n        rooms(k)%n = 0                              ! done with this one\n    end do\n\ncontains\n\n    subroutine make_log(path)\n        character(len=*), intent(in) :: path\n        integer :: f\n        open(newunit=f, file=path, status=\"replace\", action=\"write\")\n        write(f, '(a)') \"kitchen,21.5\", \"attic,27.0\", \"kitchen,22.5\", \"cellar,oops\", \"attic,29.0\"\n        close(f)\n    end subroutine make_log\n\n    function find_room(name) result(place)          ! adds the room if it's new\n        character(len=*), intent(in) :: name\n        integer :: place\n        place = findloc(rooms%name, name, dim=1)\n        if (place == 0) then\n            used = used + 1\n            place = used\n            rooms(place)%name = name\n        end if\n    end function find_room\n\n    function first_name() result(best)              ! first in the alphabet, not printed yet\n        integer :: best, j\n        best = 0\n        do j = 1, used\n            if (rooms(j)%n == 0) cycle\n            if (best == 0) then\n                best = j\n            else if (rooms(j)%name < rooms(best)%name) then\n                best = j\n            end if\n        end do\n    end function first_name\n\nend program sensor_log",
+   "out": "line 4 skipped: oops\nattic: 28.0 HIGH (2 readings)\nkitchen: 22.0 ok (2 readings)",
+   "task": "From the same log, print only the highest reading and the room it came from. Skip the bad line."
+  },
+  "java": {
+   "guide": "java",
+   "code": "import java.io.IOException;\nimport java.nio.file.*;\nimport java.util.*;\n\npublic class Main {\n    static double average(List<Double> values) {\n        double total = 0;\n        for (double v : values) {\n            total += v;\n        }\n        return total / values.size();\n    }\n\n    public static void main(String[] args) throws IOException {\n        Path file = Path.of(\"log.txt\");\n        Files.writeString(file, \"kitchen,21.5\\nattic,27.0\\nkitchen,22.5\\ncellar,oops\\nattic,29.0\\n\");\n\n        Map<String, List<Double>> rooms = new TreeMap<>();\n        int number = 0;\n        for (String line : Files.readAllLines(file)) {\n            number++;\n            String[] parts = line.split(\",\");\n            double temp;\n            try {\n                temp = Double.parseDouble(parts[1]);\n            } catch (NumberFormatException e) {\n                System.out.println(\"line \" + number + \" skipped: \" + parts[1]);\n                continue;                               // go on to the next line\n            }\n            if (!rooms.containsKey(parts[0])) {\n                rooms.put(parts[0], new ArrayList<>());\n            }\n            rooms.get(parts[0]).add(temp);\n        }\n\n        for (String room : rooms.keySet()) {\n            List<Double> temps = rooms.get(room);\n            double avg = average(temps);\n            String label = avg >= 25 ? \"HIGH\" : \"ok\";\n            System.out.printf(\"%s: %.1f %s (%d readings)%n\", room, avg, label, temps.size());\n        }\n    }\n}",
+   "out": "line 4 skipped: oops\nattic: 28.0 HIGH (2 readings)\nkitchen: 22.0 ok (2 readings)",
+   "task": "From the same log, print only the highest reading and the room it came from. Skip the bad line."
+  },
+  "mathematica": {
+   "guide": "mathematica",
+   "code": "f = OpenWrite[\"log.txt\"];\nWriteString[f, \"kitchen,21.5\\nattic,27.0\\nkitchen,22.5\\ncellar,oops\\nattic,29.0\\n\"];\nClose[f];\n\nlines = ReadList[\"log.txt\", String];\ngood = {};\nDo[\n  {room, text} = StringSplit[lines[[i]], \",\"];\n  If[StringMatchQ[text, NumberString],\n    AppendTo[good, {room, ToExpression[text]}],\n    Print[\"line \", i, \" skipped: \", text]\n  ],\n  {i, Length[lines]}\n]\n\nreport[room_] := Module[{temps, average},\n  temps = Map[Last, Select[good, First[#] == room &]];\n  average = Mean[temps];\n  Print[room, \": \", average, \" \", If[average >= 25, \"HIGH\", \"ok\"], \" (\", Length[temps], \" readings)\"]\n]\nDo[report[room], {room, Union[Map[First, good]]}]",
+   "out": "line 4 skipped: oops\nattic: 28. HIGH (2 readings)\nkitchen: 22. ok (2 readings)",
+   "task": "From the same log, print only the highest reading and the room it came from. Skip the bad line."
+  },
+  "matlab": {
+   "guide": "matlab",
+   "code": "f = fopen('log.txt', 'w');\nfprintf(f, 'kitchen,21.5\\nattic,27.0\\nkitchen,22.5\\ncellar,oops\\nattic,29.0\\n');\nfclose(f);\n\nrooms = {};\ntemps = [];\nnumber = 0;\nf = fopen('log.txt', 'r');\nline = fgetl(f);\nwhile ischar(line)\n    number = number + 1;\n    parts = strsplit(line, ',');\n    temp = str2double(parts{2});\n    if isnan(temp)\n        fprintf('line %d skipped: %s\\n', number, parts{2})\n    else\n        rooms{end+1} = parts{1};\n        temps(end+1) = temp;\n    end\n    line = fgetl(f);\nend\nfclose(f);\n\nnames = unique(rooms);\nfor i = 1:numel(names)\n    mine = temps(strcmp(rooms, names{i}));      % this room's readings\n    average = mean(mine);\n    if average >= 25\n        label = 'HIGH';\n    else\n        label = 'ok';\n    end\n    fprintf('%s: %.1f %s (%d readings)\\n', names{i}, average, label, numel(mine))\nend",
+   "out": "line 4 skipped: oops\nattic: 28.0 HIGH (2 readings)\nkitchen: 22.0 ok (2 readings)",
+   "task": "From the same log, print only the highest reading and the room it came from. Skip the bad line."
+  },
+  "python": {
+   "guide": "python",
+   "code": "with open(\"log.txt\", \"w\") as f:\n    f.write(\"kitchen,21.5\\nattic,27.0\\nkitchen,22.5\\ncellar,oops\\nattic,29.0\\n\")\n\nrooms = {}\nwith open(\"log.txt\") as f:\n    for number, line in enumerate(f, start=1):\n        room, text = line.strip().split(\",\")\n        try:\n            temp = float(text)\n        except ValueError:\n            print(f\"line {number} skipped: {text}\")\n            continue                    # go on to the next line\n        if room not in rooms:\n            rooms[room] = []\n        rooms[room].append(temp)\n\nfor room in sorted(rooms):\n    temps = rooms[room]\n    average = sum(temps) / len(temps)\n    label = \"HIGH\" if average >= 25 else \"ok\"\n    print(f\"{room}: {average:.1f} {label} ({len(temps)} readings)\")",
+   "out": "line 4 skipped: oops\nattic: 28.0 HIGH (2 readings)\nkitchen: 22.0 ok (2 readings)",
+   "task": "From the same log, print only the highest reading and the room it came from. Skip the bad line."
+  },
+  "r": {
+   "guide": "r",
+   "code": "writeLines(c(\"kitchen,21.5\", \"attic,27.0\", \"kitchen,22.5\", \"cellar,oops\", \"attic,29.0\"), \"log.txt\")\n\nd <- read.csv(\"log.txt\", header = FALSE, col.names = c(\"room\", \"text\"))\nd$temp <- suppressWarnings(as.numeric(d$text))\n\nfor (i in which(is.na(d$temp))) {\n  cat(\"line \", i, \" skipped: \", d$text[i], \"\\n\", sep = \"\")\n}\ngood <- d[!is.na(d$temp), ]\n\naverages <- tapply(good$temp, good$room, mean)\ncounts <- table(good$room)\nfor (room in names(averages)) {\n  label <- if (averages[[room]] >= 25) \"HIGH\" else \"ok\"\n  cat(sprintf(\"%s: %.1f %s (%d readings)\\n\", room, averages[[room]], label, counts[[room]]))\n}",
+   "out": "line 4 skipped: oops\nattic: 28.0 HIGH (2 readings)\nkitchen: 22.0 ok (2 readings)",
+   "task": "From the same log, print only the highest reading and the room it came from. Skip the bad line."
+  },
+  "rust": {
+   "guide": "rust",
+   "code": "use std::collections::BTreeMap;\nuse std::fs;\n\nfn average(values: &[f64]) -> f64 {\n    values.iter().sum::<f64>() / values.len() as f64\n}\n\nfn main() -> std::io::Result<()> {\n    fs::write(\"log.txt\", \"kitchen,21.5\\nattic,27.0\\nkitchen,22.5\\ncellar,oops\\nattic,29.0\\n\")?;\n\n    let text = fs::read_to_string(\"log.txt\")?;\n    let mut rooms: BTreeMap<&str, Vec<f64>> = BTreeMap::new();\n    for (i, line) in text.lines().enumerate() {\n        let Some((room, value)) = line.split_once(',') else {\n            continue; // no comma: go on to the next line\n        };\n        match value.parse() {\n            Ok(temp) => rooms.entry(room).or_default().push(temp),\n            Err(_) => println!(\"line {} skipped: {value}\", i + 1),\n        }\n    }\n\n    for (room, temps) in &rooms {\n        let avg = average(temps);\n        let label = if avg >= 25.0 { \"HIGH\" } else { \"ok\" };\n        println!(\"{room}: {avg:.1} {label} ({} readings)\", temps.len());\n    }\n    Ok(())\n}",
+   "out": "line 4 skipped: oops\nattic: 28.0 HIGH (2 readings)\nkitchen: 22.0 ok (2 readings)",
+   "task": "From the same log, print only the highest reading and the room it came from. Skip the bad line."
+  },
+  "cpp": {
+   "guide": "cpp",
+   "code": "#include <format>\n#include <fstream>\n#include <iostream>\n#include <map>\n#include <stdexcept>\n#include <string>\n#include <vector>\n\ndouble average(const std::vector<double>& values)\n{\n    double total = 0;\n    for (double v : values) {\n        total += v;\n    }\n    return total / values.size();\n}\n\nint main()\n{\n    {\n        std::ofstream out{\"log.txt\"};\n        out << \"kitchen,21.5\\nattic,27.0\\nkitchen,22.5\\ncellar,oops\\nattic,29.0\\n\";\n    }\n\n    std::map<std::string, std::vector<double>> rooms;\n    std::ifstream in{\"log.txt\"};\n    std::string line;\n    int number = 0;\n    while (std::getline(in, line)) {\n        number++;\n        auto cut = line.find(',');\n        std::string text = line.substr(cut + 1);\n        try {\n            double temp = std::stod(text);\n            rooms[line.substr(0, cut)].push_back(temp);\n        } catch (const std::invalid_argument&) {\n            std::cout << \"line \" << number << \" skipped: \" << text << '\\n';\n        }\n    }\n\n    for (const auto& [room, temps] : rooms) {\n        double avg = average(temps);\n        std::cout << std::format(\"{}: {:.1f} {} ({} readings)\\n\",\n                                 room, avg, avg >= 25 ? \"HIGH\" : \"ok\", temps.size());\n    }\n}",
+   "out": "line 4 skipped: oops\nattic: 28.0 HIGH (2 readings)\nkitchen: 22.0 ok (2 readings)"
+  }
  }
 };

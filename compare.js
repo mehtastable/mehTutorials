@@ -1,7 +1,7 @@
-// The same task in Python, C, C++, Java and Bash. A snippet is either the body of main, or [file-level code, body of main].
+// The same task in Python, C, C++, Java, Bash and Rust. A snippet is either the body of main, or [file-level code, body of main].
 // tools/run_examples.py adds the usual imports and main (see COMPARE_WRAP there), runs them all,
 // and fails if they don't print the same thing.
-// Bash is optional per task. In sh`...`, write §{name} for a dollar-brace, which JavaScript would otherwise interpret.
+// Any language can be left out of a task. In sh`...`, write §{name} for a dollar-brace, which JavaScript would otherwise interpret.
 const sh = s => s.raw[0].replaceAll("§{", "$" + "{");
 window.COMPARE = [
 {
@@ -21,6 +21,8 @@ System.out.printf("%-6s|%8.2f|%#x%n",
                   name, volts, 255);`,
   bash: sh`name="A0" volts=3.14159
 printf '%-6s|%8.2f|%#x\n' "$name" "$volts" 255`,
+  rust: String.raw`let (name, volts) = ("A0", 3.14159);
+println!("{name:<6}|{volts:8.2}|{:#x}", 255);`,
 },
 {
   id: "loop", title: "Loop with an index", note: "Python and Java also have loops without an index; so does C++ (range for).",
@@ -41,6 +43,10 @@ for (int i = 0; i < parts.size(); i++)
 for i in "§{!parts[@]}"; do
     echo "$i §{parts[i]}"
 done`,
+  rust: String.raw`let parts = ["led", "cap", "mcu"];
+for (i, part) in parts.iter().enumerate() {
+    println!("{i} {part}");
+}`,
 },
 {
   id: "list", title: "Growable list", note: "C has no built-in one: you manage the memory. Here the capacity is fixed to keep it short.",
@@ -70,6 +76,10 @@ System.out.println(xs.size() + " " + xs.getFirst()
 xs+=(2)
 xs=($(printf '%s\n' "§{xs[@]}" | sort -n))
 echo "§{#xs[@]} §{xs[0]} §{xs[2]}"`,
+  rust: String.raw`let mut xs = vec![3, 1];
+xs.push(2);
+xs.sort();
+println!("{} {} {}", xs.len(), xs[0], xs[xs.len() - 1]);`,
 },
 {
   id: "map", title: "Count words with a map", note: "C has no standard map. For small data, a linear search over an array of structs does the job.",
@@ -100,6 +110,13 @@ counts.forEach((word, n) ->
     System.out.println(word + " " + n));`,
   bash: sh`# sort | uniq -c is the usual way to count
 printf '%s\n' b a b | sort | uniq -c | awk '{ print $2, $1 }'`,
+  rust: String.raw`let mut counts = BTreeMap::new();   // sorted by key
+for w in "b a b".split(' ') {
+    *counts.entry(w).or_insert(0) += 1;
+}
+for (word, n) in &counts {
+    println!("{word} {n}");
+}`,
 },
 {
   id: "split-join", title: "Split and join text", note: "strtok in C edits the string in place and skips empty fields.",
@@ -121,6 +138,8 @@ std::cout << out << '\n';`,
 System.out.println(String.join("-", fields));`,
   bash: sh`text="a,b,c"
 echo "§{text//,/-}"`,
+  rust: String.raw`let fields: Vec<&str> = "a,b,c".split(',').collect();
+println!("{}", fields.join("-"));`,
 },
 {
   id: "function", title: "Function that returns two values", note: "Tuple, struct or record. C often uses output pointers instead, and Bash functions print their results.",
@@ -153,6 +172,12 @@ System.out.println(r.lo() + " " + r.hi());`],
   bash: [sh`min_max() {
     printf '%s\n' "$@" | sort -n | sed -n '1p;$p'
 }`, sh`echo $(min_max 4 9 2)          # unquoted: joins the two lines`],
+  rust: [String.raw`fn min_max(values: &[i32]) -> (i32, i32) {
+    let lo = *values.iter().min().unwrap();
+    let hi = *values.iter().max().unwrap();
+    (lo, hi)
+}`, String.raw`let (lo, hi) = min_max(&[4, 9, 2]);
+println!("{lo} {hi}");`],
 },
 {
   id: "record", title: "Record type with equality", note: "C compares structs field by field, by hand. Bash has no records.",
@@ -179,9 +204,16 @@ std::cout << (a == b ? "equal" : "different")
 var b = new Point(1, 2);
 System.out.println((a.equals(b) ? "equal" : "different")
                    + " " + a.x());`],
+  rust: [String.raw`#[derive(PartialEq)]
+struct Point {
+    x: i32,
+    y: i32,
+}`, String.raw`let a = Point { x: 1, y: 2 };
+let b = Point { x: 1, y: 2 };
+println!("{} {}", if a == b { "equal" } else { "different" }, a.x);`],
 },
 {
-  id: "errors", title: "Parse a number and handle failure", note: "Exceptions in Python and Java, an error code in C and C++ (std::stoi throws, if you prefer that).",
+  id: "errors", title: "Parse a number and handle failure", note: "Exceptions in Python and Java, an error code in C and C++ (std::stoi throws, if you prefer that), a Result in Rust.",
   python: String.raw`for text in ("42", "4x"):
     try:
         print(int(text) + 1)
@@ -218,6 +250,12 @@ for (int i = 0; i < 2; i++) {
         echo "bad number: $text"
     fi
 done`,
+  rust: String.raw`for text in ["42", "4x"] {
+    match text.parse::<i32>() {
+        Ok(n) => println!("{}", n + 1),
+        Err(_) => println!("bad number: {text}"),
+    }
+}`,
 },
 {
   id: "filter-map", title: "Filter, transform, sum", note: "Squares of the even numbers, added up.",
@@ -245,9 +283,12 @@ for x in 1 2 3 4; do
     fi
 done
 echo "$total"`,
+  rust: String.raw`let xs = [1, 2, 3, 4];
+let total: i32 = xs.iter().filter(|x| *x % 2 == 0).map(|x| x * x).sum();
+println!("{total}");`,
 },
 {
-  id: "files", title: "Write a file, then read it by line", note: "Cleanup: with, fclose, end of scope, try-with-resources.",
+  id: "files", title: "Write a file, then read it by line", note: "Cleanup: with, fclose, end of scope, try-with-resources. Rust's one-step functions close the file themselves.",
   python: String.raw`with open("demo.txt", "w", encoding="utf-8") as f:
     f.write("one\ntwo\n")
 with open("demo.txt", encoding="utf-8") as f:
@@ -288,9 +329,13 @@ try (var in = Files.newBufferedReader(p)) {
 while IFS= read -r line; do
     echo "$line" | tr 'a-z' 'A-Z'
 done < demo.txt`,
+  rust: String.raw`fs::write("demo.txt", "one\ntwo\n").unwrap();
+for line in fs::read_to_string("demo.txt").unwrap().lines() {
+    println!("{}", line.to_uppercase());
+}`,
 },
 {
-  id: "missing", title: "A value that may be missing", note: "None, NULL, std::optional, Optional. Bash only has empty text, so it is left out.",
+  id: "missing", title: "A value that may be missing", note: "None, NULL, std::optional, Optional, Option. Bash only has empty text, so it is left out.",
   python: [String.raw`def first_big(xs):
     return next((x for x in xs if x > 5), None)`, String.raw`for xs in ([1, 9], [1]):
     hit = first_big(xs)
@@ -316,9 +361,17 @@ for (int i = 0; i < 2; i++)
     return xs.stream().filter(x -> x > 5).findFirst();
 }`, String.raw`for (var xs : List.of(List.of(1, 9), List.of(1)))
     System.out.println(firstBig(xs).map(String::valueOf).orElse("none"));`],
+  rust: [String.raw`fn first_big(xs: &[i32]) -> Option<i32> {
+    xs.iter().copied().find(|x| *x > 5)
+}`, String.raw`for xs in [vec![1, 9], vec![1]] {
+    match first_big(&xs) {
+        Some(hit) => println!("{hit}"),
+        None => println!("none"),
+    }
+}`],
 },
 {
-  id: "threads", title: "Run two tasks at once", note: "C uses POSIX threads here (macOS, Linux). C++, Python and Java have them in the standard library.",
+  id: "threads", title: "Run two tasks at once", note: "C uses POSIX threads here (macOS, Linux). The others have them in the standard library.",
   python: [String.raw`from concurrent.futures import ThreadPoolExecutor
 
 def work(n):
@@ -348,5 +401,221 @@ std::cout << a.get() + b.get() << '\n';`],
 work 4 &
 wait
 echo $(($(< part3) + $(< part4)))`],
+  rust: [String.raw`fn work(n: i32) -> i32 {
+    n * n
+}`, String.raw`let a = thread::spawn(|| work(3));
+let b = thread::spawn(|| work(4));
+println!("{}", a.join().unwrap() + b.join().unwrap());`],
+},
+{
+  id: "sort-records", title: "Sort records by two fields", note: "Highest score first; equal scores by name.",
+  python: String.raw`people = [("Cy", 7), ("Ana", 9), ("Ben", 7)]
+people.sort(key=lambda p: (-p[1], p[0]))
+for name, score in people:
+    print(name, score)`,
+  c: [String.raw`typedef struct { const char *name; int score; } Person;
+
+int cmp(const void *a, const void *b) {
+    const Person *x = a, *y = b;
+    if (x->score != y->score)
+        return x->score > y->score ? -1 : 1;
+    return strcmp(x->name, y->name);
+}`, String.raw`Person people[] = {{"Cy", 7}, {"Ana", 9}, {"Ben", 7}};
+qsort(people, 3, sizeof people[0], cmp);
+for (int i = 0; i < 3; i++)
+    printf("%s %d\n", people[i].name, people[i].score);`],
+  cpp: [String.raw`struct Person { std::string name; int score; };`, String.raw`std::vector<Person> people{{"Cy", 7}, {"Ana", 9}, {"Ben", 7}};
+std::ranges::sort(people, {}, [](const Person& p) {
+    return std::pair{-p.score, p.name};
+});
+for (const auto& [name, score] : people)
+    std::cout << name << ' ' << score << '\n';`],
+  java: [String.raw`record Person(String name, int score) { }`, String.raw`var people = new ArrayList<>(List.of(
+    new Person("Cy", 7), new Person("Ana", 9), new Person("Ben", 7)));
+people.sort(Comparator.comparing(Person::score).reversed()
+                      .thenComparing(Person::name));
+for (var p : people)
+    System.out.println(p.name() + " " + p.score());`],
+  bash: sh`# field 2 as a number, reversed; then field 1
+printf '%s\n' "Cy 7" "Ana 9" "Ben 7" | sort -k2,2nr -k1,1`,
+  rust: String.raw`let mut people = vec![("Cy", 7), ("Ana", 9), ("Ben", 7)];
+people.sort_by_key(|p| (-p.1, p.0));
+for (name, score) in &people {
+    println!("{name} {score}");
+}`,
+},
+{
+  id: "group", title: "Group items by a key", note: "Collect the words that start with the same letter. C is left out: it needs a map and growing lists, which you'd write yourself.",
+  python: String.raw`groups = {}
+for w in ["ant", "bee", "ape"]:
+    groups.setdefault(w[0], []).append(w)
+for letter, words in sorted(groups.items()):
+    print(letter, *words)`,
+  cpp: String.raw`std::map<char, std::vector<std::string>> groups;
+for (std::string w : {"ant", "bee", "ape"})
+    groups[w[0]].push_back(w);
+for (const auto& [letter, words] : groups) {
+    std::cout << letter;
+    for (const auto& w : words)
+        std::cout << ' ' << w;
+    std::cout << '\n';
+}`,
+  java: String.raw`Map<Character, List<String>> groups = new TreeMap<>();
+for (String w : List.of("ant", "bee", "ape"))
+    groups.computeIfAbsent(w.charAt(0), k -> new ArrayList<>()).add(w);
+groups.forEach((letter, words) ->
+    System.out.println(letter + " " + String.join(" ", words)));`,
+  bash: sh`declare -A groups                 # Bash 4+
+for w in ant bee ape; do
+    groups[§{w:0:1}]+=" $w"
+done
+for letter in "§{!groups[@]}"; do
+    echo "$letter§{groups[$letter]}"
+done | sort`,
+  rust: String.raw`let mut groups: BTreeMap<char, Vec<&str>> = BTreeMap::new();
+for w in ["ant", "bee", "ape"] {
+    let first = w.chars().next().unwrap();
+    groups.entry(first).or_default().push(w);
+}
+for (letter, words) in &groups {
+    println!("{letter} {}", words.join(" "));
+}`,
+},
+{
+  id: "unique", title: "Remove duplicates, keep the order", note: "Remember what you've seen in a set. In C, search what you've kept so far.",
+  python: String.raw`xs = [3, 1, 3, 2, 1]
+print(*dict.fromkeys(xs))         # dict keys are unique and keep order`,
+  c: String.raw`int xs[] = {3, 1, 3, 2, 1}, kept[5], n = 0;
+for (int i = 0; i < 5; i++) {
+    bool seen = false;
+    for (int k = 0; k < n; k++)
+        if (kept[k] == xs[i]) seen = true;
+    if (!seen) kept[n++] = xs[i];
+}
+for (int k = 0; k < n; k++)
+    printf("%s%d", k ? " " : "", kept[k]);
+putchar('\n');`,
+  cpp: String.raw`std::set<int> seen;
+std::string sep;
+for (int x : {3, 1, 3, 2, 1})
+    if (seen.insert(x).second) {    // true if it was new
+        std::cout << sep << x;
+        sep = " ";
+    }
+std::cout << '\n';`,
+  java: String.raw`var unique = new LinkedHashSet<>(List.of("3", "1", "3", "2", "1"));
+System.out.println(String.join(" ", unique));`,
+  bash: sh`# awk prints a line only the first time it sees it
+echo $(printf '%s\n' 3 1 3 2 1 | awk '!seen[$0]++')`,
+  rust: String.raw`let mut seen = HashSet::new();
+let kept: Vec<String> = [3, 1, 3, 2, 1]
+    .iter()
+    .filter(|x| seen.insert(**x))       // true if it was new
+    .map(|x| x.to_string())
+    .collect();
+println!("{}", kept.join(" "));`,
+},
+{
+  id: "grid", title: "Table of numbers: rows and columns", note: "Print the sum of each row, then of each column. Bash has no two-dimensional arrays, so awk does it.",
+  python: String.raw`grid = [[1, 2, 3],
+        [4, 5, 6]]
+print(*[sum(row) for row in grid])
+print(*[sum(col) for col in zip(*grid)])`,
+  c: String.raw`int grid[2][3] = {{1, 2, 3}, {4, 5, 6}};
+int rows[2] = {0}, cols[3] = {0};
+for (int r = 0; r < 2; r++)
+    for (int c = 0; c < 3; c++) {
+        rows[r] += grid[r][c];
+        cols[c] += grid[r][c];
+    }
+printf("%d %d\n", rows[0], rows[1]);
+printf("%d %d %d\n", cols[0], cols[1], cols[2]);`,
+  cpp: String.raw`std::vector<std::vector<int>> grid{{1, 2, 3}, {4, 5, 6}};
+std::vector<int> rows(2), cols(3);
+for (std::size_t r = 0; r < 2; r++)
+    for (std::size_t c = 0; c < 3; c++) {
+        rows[r] += grid[r][c];
+        cols[c] += grid[r][c];
+    }
+std::cout << rows[0] << ' ' << rows[1] << '\n';
+std::cout << cols[0] << ' ' << cols[1] << ' ' << cols[2] << '\n';`,
+  java: String.raw`int[][] grid = {{1, 2, 3}, {4, 5, 6}};
+int[] rows = new int[2], cols = new int[3];
+for (int r = 0; r < 2; r++)
+    for (int c = 0; c < 3; c++) {
+        rows[r] += grid[r][c];
+        cols[c] += grid[r][c];
+    }
+System.out.println(rows[0] + " " + rows[1]);
+System.out.println(cols[0] + " " + cols[1] + " " + cols[2]);`,
+  bash: sh`printf '%s\n' "1 2 3" "4 5 6" | awk '
+    { for (c = 1; c <= NF; c++) { row[NR] += $c; col[c] += $c } }
+    END { print row[1], row[2]; print col[1], col[2], col[3] }'`,
+  rust: String.raw`let grid = [[1, 2, 3], [4, 5, 6]];
+let mut rows = [0; 2];
+let mut cols = [0; 3];
+for (r, row) in grid.iter().enumerate() {
+    for (c, value) in row.iter().enumerate() {
+        rows[r] += value;
+        cols[c] += value;
+    }
+}
+println!("{} {}", rows[0], rows[1]);
+println!("{} {} {}", cols[0], cols[1], cols[2]);`,
+},
+{
+  id: "find-pattern", title: "Find every number in a text", note: "Regular expressions where the language has them. C and Rust don't in the standard library, so they check character by character.",
+  python: String.raw`import re
+text = "led 12, cap 7"
+print(*re.findall(r"\d+", text))`,
+  c: String.raw`const char *p = "led 12, cap 7", *sep = "";
+while (*p) {
+    if (isdigit((unsigned char)*p)) {
+        char *end;
+        printf("%s%ld", sep, strtol(p, &end, 10));
+        sep = " ";
+        p = end;
+    } else {
+        p++;
+    }
+}
+putchar('\n');`,
+  cpp: String.raw`std::string text = "led 12, cap 7", sep;
+std::regex number{"[0-9]+"};
+for (std::sregex_iterator it{text.begin(), text.end(), number}, end; it != end; ++it) {
+    std::cout << sep << it->str();
+    sep = " ";
+}
+std::cout << '\n';`,
+  java: String.raw`var found = Pattern.compile("\\d+").matcher("led 12, cap 7")
+    .results().map(m -> m.group()).toList();
+System.out.println(String.join(" ", found));`,
+  bash: sh`text="led 12, cap 7"
+echo $(grep -oE '[0-9]+' <<< "$text")`,
+  rust: String.raw`let text = "led 12, cap 7";
+let found: Vec<&str> = text
+    .split(|c: char| !c.is_ascii_digit())   // cut at everything else
+    .filter(|s| !s.is_empty())
+    .collect();
+println!("{}", found.join(" "));`,
+},
+{
+  id: "dates", title: "Days between two dates", note: "Rust's standard library has no calendar; use the chrono crate. The Bash version needs GNU date (Linux), not the one on a Mac.",
+  python: String.raw`from datetime import date
+a, b = date(2026, 1, 5), date(2026, 3, 1)
+print((b - a).days)`,
+  c: String.raw`struct tm a = {.tm_year = 2026 - 1900, .tm_mon = 0, .tm_mday = 5, .tm_hour = 12};
+struct tm b = {.tm_year = 2026 - 1900, .tm_mon = 2, .tm_mday = 1, .tm_hour = 12};
+double seconds = difftime(mktime(&b), mktime(&a));
+printf("%.0f\n", seconds / 86400);`,
+  cpp: String.raw`using namespace std::chrono;
+sys_days a = 2026y / January / 5, b = 2026y / March / 1;
+std::cout << (b - a).count() << '\n';`,
+  java: String.raw`var a = LocalDate.of(2026, 1, 5);
+var b = LocalDate.of(2026, 3, 1);
+System.out.println(ChronoUnit.DAYS.between(a, b));`,
+  bash: sh`a=$(date -u -d 2026-01-05 +%s)     # seconds since 1970
+b=$(date -u -d 2026-03-01 +%s)
+echo $(((b - a) / 86400))`,
 },
 ];

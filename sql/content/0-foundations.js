@@ -1,4 +1,4 @@
-// Eight short lessons. SQL has its own course because it asks questions of tables instead of giving steps,
+// Eight short lessons, then six more in 1-next-steps.js. SQL has its own course because it asks questions of tables instead of giving steps,
 // so it can't follow the lessons the other languages share. "start" is what the exercise editor begins with.
 {
 const PARTS = String.raw`CREATE TABLE part (id INTEGER PRIMARY KEY, name TEXT, kind TEXT, qty INTEGER, price REAL);

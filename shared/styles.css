@@ -475,3 +475,4 @@ progress::-webkit-progress-bar { background: var(--aether-border); } progress::-
 /* Sources next to a claim, and the Learn more list */
 a.src { font-size: .82em; color: var(--aether-muted); margin-left: 4px; }
 ul.more { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 8px; } ul.more li { color: var(--aether-muted); } ul.more a { font-weight: 600; margin-right: 6px; }
+.nav-part { margin: 12px 0 2px; padding: 0 10px; font-size: 12px; font-weight: 600; color: var(--aether-muted); }

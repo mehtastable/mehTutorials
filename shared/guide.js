@@ -11,6 +11,8 @@
   const byId = Object.fromEntries(ENTRIES.map(e => [e.id, e]));
   const langOf = e => e.lang || G.lang;
   const isPy = G.lang === "python";
+  // A lesson with "part" starts a new part of the course; the lessons before the first one are "Basics".
+  const PARTS = ENTRIES.reduce((all, e) => { if (e.part || !all.length) all.push([e.part || "Basics", []]); all.at(-1)[1].push(e); return all; }, []);
 
   $("#app").innerHTML = `<div class="layout">
     <aside id="sidebar" class="sidebar"><nav id="nav" aria-label="Lessons"></nav></aside>
@@ -25,7 +27,7 @@
     const cur = hashId(), feat = (id, label) => `<a class="nav-link nav-feature${cur === id ? " active" : ""}" href="#${id}">${label} →</a>`;
     nav.innerHTML = `<div class="nav-guides"><a href="${COURSES}">All courses</a>${(window.GUIDES || []).filter(g => g.id !== G.id).map(g => `<a href="${root}/${g.id}/index.html">${esc(g.name)}</a>`).join("")}</div>
       ${isPy ? feat("playground", "Playground") : ""}
-      <div class="nav-items nav-lessons">${ENTRIES.map(e => `<a class="nav-link${e.id === cur ? " active" : ""}" href="#${e.id}">${e.lesson}. ${esc(e.title)}</a>`).join("")}</div>
+      ${PARTS.map(([name, es]) => `${PARTS.length > 1 ? `<p class="nav-part">${esc(name)}</p>` : ""}<div class="nav-items nav-lessons">${es.map(e => `<a class="nav-link${e.id === cur ? " active" : ""}" href="#${e.id}">${e.lesson}. ${esc(e.title)}</a>`).join("")}</div>`).join("")}
       <a class="nav-link nav-feature" href="${REF}index.html">${esc(REF_LABEL)}</a>`;
   }
 
@@ -108,7 +110,7 @@
     main.innerHTML = `<div class="home"><section class="hero"><p class="eyebrow">Course · ${esc(G.name)}</p><h1>${esc(G.headline)}<i>.</i></h1><p>${esc(G.intro)}</p>
         <div class="hero-actions">${next ? `<a class="btn primary" href="#${next.id}">Start lesson 1</a>` : ""}${isPy ? `<a class="btn ghost" href="#playground">Playground</a>` : ""}<a class="btn ghost" href="${COURSES}">All courses</a></div></section>
       <h2>Lessons</h2><p class="lead">New to ${esc(G.name)}? Do these in order. Each one is short and ends with an exercise.</p>
-      <ol class="workflow lessons">${ENTRIES.map(e => `<li><a href="#${e.id}"><i>${e.lesson}</i><b>${esc(e.title)}</b><span>${esc(e.sum)}</span></a></li>`).join("")}</ol>
+      ${PARTS.map(([name, es]) => `${PARTS.length > 1 ? `<h3 class="course-group">${esc(name)}</h3>` : ""}<ol class="workflow lessons">${es.map(e => `<li><a href="#${e.id}"><i>${e.lesson}</i><b>${esc(e.title)}</b><span>${esc(e.sum)}</span></a></li>`).join("")}</ol>`).join("")}
       ${G.tools ? `<h2>What to write your code in</h2><p class="lead">${G.open ? "The lessons show the code and its output. To run it yourself, pick one:" : "You can do every lesson on this page. To work on your own computer, pick one:"}</p><div class="scroll"><table class="guide"><tr><th>Program</th><th>Good to know</th></tr>${G.tools.map(([n, u, d]) => `<tr><td><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a></td><td>${esc(d)}</td></tr>`).join("")}</table></div><p class="lead" style="margin-top:12px">More about each one: <a href="${SITE("mehReference")}ides/index.html">IDEs in meh.Reference</a>.</p>` : ""}
       <p class="lookup">${own ? `Ready for more? <a href="${REF}index.html">${esc(SITE_NAME)}</a> ${esc(G.site.more || "has every method, with examples.")}` : `Just need the syntax? <a href="${REF}index.html">Open the ${esc(G.name)} cheat sheet in meh.Reference</a>.`}</p>
       ${moreHTML()}

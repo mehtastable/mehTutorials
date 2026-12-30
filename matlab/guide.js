@@ -2,7 +2,7 @@ window.GUIDE = {
   id: "matlab", name: "MATLAB", lang: "matlab",
   open: { note: "MATLAB can't run on this page. Type your answer in one of these, both free to use:", links: [["MATLAB Online", "https://www.mathworks.com/products/matlab-online.html"], ["Octave Online", "https://octave-online.net/"]] },
   headline: "Learn MATLAB from zero",
-  intro: "Seven short lessons in the language many engineers use for math, signals and data.",
+  intro: "Fourteen short lessons in the language many engineers use for math, signals and data.",
   footnote: "The outputs come from GNU Octave 8, a free program that runs most MATLAB code, not from MATLAB itself. The lessons use only features both have, but they weren't run in MATLAB.",
   tools: [
     ["MATLAB Online", "https://www.mathworks.com/products/matlab-online.html", "The real thing, in your browser. The basic version is free for 20 hours a month with a MathWorks account."],

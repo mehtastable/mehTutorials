@@ -58,9 +58,10 @@ process.stdout.write(JSON.stringify(out));
 COMPARE_WRAP = {
     "python": "{top}\n\n{body}\n",
     "bash": "{top}\n\n{body}\n",
-    "c": "#include <ctype.h>\n#include <pthread.h>\n#include <stdbool.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n{top}\nint main(void) {{\n{body}\nreturn 0;\n}}\n",
-    "cpp": "".join(f"#include <{h}>\n" for h in "algorithm cctype charconv format fstream future iostream map optional ranges sstream string string_view vector".split()) + "{top}\nint main() {{\n{body}\n}}\n",
-    "java": "import java.nio.file.*;\nimport java.util.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {{\n{top}\npublic static void main(String[] args) throws Exception {{\n{body}\n}}\n}}\n",
+    "c": "#include <ctype.h>\n#include <pthread.h>\n#include <stdbool.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n{top}\nint main(void) {{\n{body}\nreturn 0;\n}}\n",
+    "cpp": "".join(f"#include <{h}>\n" for h in "algorithm cctype charconv chrono format fstream future iostream map optional ranges regex set sstream string string_view vector".split()) + "{top}\nint main() {{\n{body}\n}}\n",
+    "java": "import java.nio.file.*;\nimport java.time.*;\nimport java.time.temporal.*;\nimport java.util.*;\nimport java.util.concurrent.*;\nimport java.util.regex.*;\nimport java.util.stream.*;\npublic class Main {{\n{top}\npublic static void main(String[] args) throws Exception {{\n{body}\n}}\n}}\n",
+    "rust": "#![allow(unused_imports, dead_code)]\nuse std::collections::{{BTreeMap, HashSet}};\nuse std::{{fs, thread}};\n{top}\nfn main() {{\n{body}\n}}\n",
 }
 
 

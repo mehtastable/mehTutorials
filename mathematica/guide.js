@@ -2,7 +2,7 @@ window.GUIDE = {
   id: "mathematica", name: "Mathematica", lang: "mathematica",
   open: { note: "Mathematica can't run on this page. Type your answer here (free with an account). Press Shift+Enter to run it:", links: [["Wolfram Cloud", "https://www.wolframcloud.com/"]] },
   headline: "Learn Mathematica from zero",
-  intro: "Seven short lessons in the Wolfram Language, which Mathematica runs. It can solve equations with letters in them, not just numbers.",
+  intro: "Fourteen short lessons in the Wolfram Language, which Mathematica runs. It can solve equations with letters in them, not just numbers.",
   footnote: "The outputs come from Mathics 10, a free program that runs the basics of the language, not from Mathematica itself. In Mathematica, fractions and powers are drawn the way you'd write them by hand.",
   tools: [
     ["Wolfram Cloud", "https://www.wolframcloud.com/", "Mathematica notebooks in your browser. Free with an account, with limits."],

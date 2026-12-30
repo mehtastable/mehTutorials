@@ -6,11 +6,13 @@
   $("#app").innerHTML = `<div class="layout no-side"><main id="main" class="main" tabindex="-1"></main></div>`;
   $("#menu-btn").remove();
   const main = $("#main");
-  const lessonGrid = () => `<ol class="workflow lessons">${SERIES.map((s, i) => `<li><a href="#lesson/${s.id}"><i>${i + 1}</i><b>${esc(s.title)}</b><span>${esc(s.idea)}</span></a></li>`).join("")}</ol>`;
+  // A lesson with "part" starts a new part; the ones before the first are "Basics".
+  const PARTS = SERIES.reduce((all, s, i) => { if (s.part || !all.length) all.push([s.part || "Basics", []]); all.at(-1)[1].push([s, i + 1]); return all; }, []);
+  const lessonGrid = () => PARTS.map(([name, ss]) => `<h3 class="course-group">${esc(name)}</h3><ol class="workflow lessons">${ss.map(([s, n]) => `<li><a href="#lesson/${s.id}"><i>${n}</i><b>${esc(s.title)}</b><span>${esc(s.idea)}</span></a></li>`).join("")}</ol>`).join("");
   // One card per course. Most courses teach the lessons in series.js; SQL has its own (first, lessons in guides.js).
   function card({ glyph, name, desc, list, link, first = SERIES[0]?.id, lessons = SERIES.length }) {
     return `<div class="guide-card course"><span class="glyph" aria-hidden="true">${esc(glyph)}</span><b><a href="${list}">${esc(name)}</a></b><span>${esc(desc)}</span>
-      <div class="progress"><small>${lessons} lessons · beginner</small></div>
+      <div class="progress"><small>${lessons} lessons · from zero</small></div>
       <div class="card-links"><a href="${first ? link(first) : list}">Start course</a></div></div>`;
   }
   function home() {
@@ -22,7 +24,7 @@
       ${[...new Set(GUIDES.map(g => g.group))].map(name => `<h3 class="course-group">${esc(name)}</h3><div class="guide-grid">${GUIDES.filter(g => g.group === name).map(g => card({ ...g, list: `${g.id}/index.html`, link: id => `${g.id}/index.html#${id}` })).join("")}</div>`).join("\n      ")}
       <h2>Go further</h2><p class="lead">Courses with a site of their own.</p><div class="guide-grid">
         ${(window.TOPICS || []).map(t => `<div class="guide-card course"><span class="glyph" aria-hidden="true">${esc(t.glyph)}</span><b><a href="${MT.SITE(t.site)}${t.page}">${esc(t.name)}</a></b><span>${esc(t.desc)} ${esc(t.needs)}</span><div class="card-links"><a href="${MT.SITE(t.site)}${t.page}">Open course ↗</a></div></div>`).join("")}</div>
-      <h2>Everyday tasks</h2><p class="lead">After the lessons: ${CMP.length} common jobs, solved in Python, C, C++, Java and Bash.</p>
+      <h2>Everyday tasks</h2><p class="lead">After the lessons: ${CMP.length} common jobs, solved in Python, C, C++, Java, Bash and Rust.</p>
       <ol class="task-links">${CMP.map(t => `<li><a href="#compare/${t.id}">${esc(t.title)}</a></li>`).join("")}</ol>
       <p class="lookup">Just need the syntax? <a href="${REF}index.html">Look it up in meh.Reference</a>.</p></div>`;
     document.title = "meh.Tutorials";
@@ -35,7 +37,8 @@
       <h2>Lessons</h2>${lessonGrid()}</div>`;
     document.title = "All languages · meh.Tutorials";
   }
-  const CORE = ["python", "c", "cpp", "java", "bash"];          // shown at first, and the ones in Everyday tasks
+  const CORE = ["python", "c", "cpp", "java", "bash"];          // shown at first
+  const TASKS = [...CORE, "rust"];                              // the ones in Everyday tasks
   const LANGS = [...CORE, "rust", "fortran", "r", "matlab", "mathematica"];
   let on = (() => { try { const v = JSON.parse(store.get("mehtut-compare")); return Array.isArray(v) && v.length ? v.filter(l => LANGS.includes(l)) : CORE.slice(); } catch { return CORE.slice(); } })();
   if (!on.length) on = CORE.slice();
@@ -82,9 +85,9 @@
   function compare(at) {
     main.innerHTML = `<div class="compare"><p class="eyebrow">Everyday tasks</p><h1>The same task, side by side</h1>
       <p class="summary">Pick the languages you know and the one you're learning. Every snippet was compiled and run; the usual imports and <code>main</code> are left out to keep them short.</p>
-      ${langBar(CORE)}
-      ${CORE.some(l => on.includes(l)) ? "" : `<p class="lead">Pick at least one language above.</p>`}
-      ${CMP.map(t => `<section class="cmp" id="cmp-${t.id}"><h2>${esc(t.title)}</h2><p>${esc(t.note)}</p><div class="cmp-grid">${CORE.filter(l => on.includes(l) && t[l]).map(l => block(l, [].concat(t[l]).join("\n\n"))).join("")}</div></section>`).join("")}</div>`;
+      ${langBar(TASKS)}
+      ${TASKS.some(l => on.includes(l)) ? "" : `<p class="lead">Pick at least one language above.</p>`}
+      ${CMP.map(t => `<section class="cmp" id="cmp-${t.id}"><h2>${esc(t.title)}</h2><p>${esc(t.note)}</p><div class="cmp-grid">${TASKS.filter(l => on.includes(l) && t[l]).map(l => block(l, [].concat(t[l]).join("\n\n"))).join("")}</div></section>`).join("")}</div>`;
     wireLangs(() => compare());
     highlight(main); document.title = "Everyday tasks · meh.Tutorials";
     if (at) document.getElementById("cmp-" + at)?.scrollIntoView();

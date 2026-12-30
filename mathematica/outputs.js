@@ -19,5 +19,19 @@ window.OUTPUTS = {
  "first-lists": "first: 21.5 last: 24.\nhow many: 4\nwarm: {23., 24.}\naverage: 22.\nin Fahrenheit: {70.7, 73.4, 67.1, 75.2}",
  "first-lists~solution": "9",
  "first-project": "Temperature report\n1: 18.5 cold\n2: 22. ok\n3: 26.5 hot\n4: 21. ok\naverage: 22.",
- "first-project~solution": "hot readings: 1"
+ "first-project~solution": "hot readings: 1",
+ "next-lookup": "mcu: 3\nno relay\nled 35\ncap 12\nmcu 3\nfan 5\nkinds of parts: 4",
+ "next-lookup~solution": "b 1\na 3\nn 2",
+ "next-text": "[Temp=21.5] has 9 characters\nTEMP=21.5\nname: Temp\none more: 22.5\nTemperature=21.5\nred-green-blue",
+ "next-text~solution": "AL",
+ "next-files": "read 21.5\nread 23.\nread 19.5\nlines: 3 sum: 64.",
+ "next-files~solution": "lines: 5\nlargest: 9",
+ "next-errors": "ok: 21.5\nskipped: n/a\nok: 19\nthere is no missing.txt\nPower::infy: Infinite expression 1 / 0 encountered.\nresult: $Failed\nstill running",
+ "next-errors~solution": "2.5\ncan't divide by zero",
+ "next-types": "kitchen 21.5 ok\noven 180. HIGH\nkitchen is now HIGH",
+ "next-types~solution": "12",
+ "next-sort": "sorted: {19., 21.5, 23., 26.5}\nlargest first: {26.5, 23., 21.5, 19.}\ncellar 14\nkitchen 21\nattic 27\nabove 20: {kitchen, attic}\nhottest: attic",
+ "next-sort~solution": "fig\npear\nmelon\nbanana",
+ "next-project": "line 4 skipped: oops\nattic: 28. HIGH (2 readings)\nkitchen: 22. ok (2 readings)",
+ "next-project~solution": "highest: 29.0 in the attic"
 };

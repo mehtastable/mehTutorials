@@ -1,7 +1,7 @@
 window.GUIDE = {
   id: "r", name: "R", lang: "r",
   headline: "Learn R from zero",
-  intro: "Seven short lessons in the language made for statistics and charts. They run right in your browser.",
+  intro: "Fourteen short lessons in the language made for statistics and charts. They run right in your browser.",
   footnote: "Tested with R 4.3. The editor on this page uses R 4.6.",
   tools: [
     ["RStudio", "https://posit.co/download/rstudio-desktop/", "The usual choice. Free. Install R itself first, from r-project.org."],

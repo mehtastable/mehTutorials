@@ -6,7 +6,7 @@ window.GUIDES = [
   { id: "java", group: "General programming", name: "Java", glyph: "jv", desc: "Everything lives in classes, and the compiler catches many mistakes for you." },
   { id: "bash", group: "General programming", name: "Bash", glyph: "$_", desc: "The language of the terminal: every line is a command you could type yourself." },
   { id: "rust", group: "General programming", name: "Rust", glyph: "rs", desc: "Fast like C, but the compiler stops you from making memory mistakes. Strict, so better as a second language." },
-  { id: "sql", group: "Data and statistics", name: "SQL", glyph: "sql", first: "sql-first", lessons: 8, desc: "Ask questions of a database. Short to learn, and useful next to any other language." },
+  { id: "sql", group: "Data and statistics", name: "SQL", glyph: "sql", first: "sql-first", lessons: 14, desc: "Ask questions of a database. Short to learn, and useful next to any other language." },
   { id: "r", group: "Data and statistics", name: "R", glyph: "R", desc: "Made for statistics and charts. Popular in research." },
   { id: "matlab", group: "Math and engineering", name: "MATLAB", glyph: "M", desc: "Matrices, signals and simulations. Common in engineering classes." },
   { id: "mathematica", group: "Math and engineering", name: "Mathematica", glyph: "∫", desc: "Solves equations with letters in them, not just numbers." },
